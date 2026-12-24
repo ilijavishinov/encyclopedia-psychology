@@ -102,7 +102,7 @@ Working memory | Baddeley and Hitch's model with a phonological loop, a visuospa
 The serial position effect | why the first and last items in a list are remembered best
 Levels of processing and encoding | deeper, meaning-based processing produces better memory than shallow processing
 The forgetting curve | Ebbinghaus's discovery that forgetting is fast at first and then slows, and how relearning saves time
-Spacing and retrieval practice | spreading study out and testing yourself beat cramming and rereading, two of the most robust findings in psychology
+Spacing and retrieval practice | spreading study out and testing yourself beat cramming and rereading, two of the most robust findings in psychology | spacing-testing
 Interference | proactive and retroactive interference as a main cause of forgetting
 Retrieval cues and context | encoding specificity and context-dependent memory, including the famous divers study that later failed to replicate
 Memory systems and amnesia | explicit and implicit memory, the hippocampus and the patient H.M., and skills that survive amnesia
@@ -120,16 +120,16 @@ Language and thought | linguistic relativity, from the strong Whorf hypothesis (
 Bilingualism | how two languages coexist and compete in one mind, and why the claimed executive-function "bilingual advantage" largely failed to replicate
 Concepts and categories | prototypes versus exemplars, and why a robin seems a better bird than a penguin
 Mental imagery and mental rotation | images in the mind behave like spatial representations that take time to rotate
-Problem solving | problem spaces, algorithms and heuristics, means-end analysis, insight and functional fixedness
+Problem solving | problem spaces, algorithms and heuristics, means-end analysis, insight and functional fixedness | problem-solving
 Deductive reasoning | how people handle conditional logic, the Wason selection task and belief bias
 Creativity | divergent thinking, remote associations and incubation
 
 ## Judgment and decision-making
 Quick decisions as accumulating evidence | the drift-diffusion model, the speed-accuracy trade-off and what reaction-time distributions reveal
 Expected utility and risk | how a rational chooser weighs outcomes by probability, and why diminishing value makes people risk-averse
-Prospect theory and loss aversion | people judge gains and losses from a reference point, losses loom larger and small probabilities are overweighted (with the ongoing debate about how large loss aversion is)
+Prospect theory and loss aversion | people judge gains and losses from a reference point, losses loom larger and small probabilities are overweighted (with the ongoing debate about how large loss aversion is) | prospect-theory
 Framing effects | logically equal choices described as gains or losses lead to different decisions, a well-replicated finding
-Availability and representativeness | Tversky and Kahneman's heuristics: judging by what comes to mind and by resemblance
+Availability and representativeness | Tversky and Kahneman's heuristics: judging by what comes to mind and by resemblance | availability-representativeness
 Anchoring | estimates drift toward an arbitrary starting number (robust for classic anchors; incidental and subliminal anchors did not replicate)
 Base rates and Bayes | why a positive screening test for a rare condition is often a false alarm, and how natural frequencies fix the confusion
 The conjunction fallacy | the "Linda problem": a detailed story feels more likely than a simpler one that includes it
@@ -147,7 +147,7 @@ Intrinsic motivation and self-determination | autonomy, competence and relatedne
 Needs and the hierarchy question | Maslow's hierarchy as an idea, and what large surveys show: needs matter, but not in a strict order
 Goals and self-regulation | goal setting, feedback loops and implementation intentions
 Self-control and the replication story | delay of gratification and ego depletion: the original claims, the near-zero multilab ego-depletion result, and the much smaller marshmallow-test link once family background is controlled
-What emotions are: the classic theories | emotions as linked appraisal, body change, expression and feeling, and the James-Lange, Cannon-Bard and two-factor theories
+What emotions are: the classic theories | emotions as linked appraisal, body change, expression and feeling, and the James-Lange, Cannon-Bard and two-factor theories | emotion-theories
 Facial expressions and emotion universality | Ekman's universal expressions, the constructed-emotion challenge, and facial feedback (robust for voluntary smiling, inconclusive for the pen-in-mouth task)
 Emotion regulation | reappraisal, suppression and distraction, and how timing in the process model decides what works
 Fear and the amygdala | the fast "low road" and slower "high road" to fear, and why the amygdala is not just a fear centre

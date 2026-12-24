@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem solving</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="problem-solving">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You are in a hedge maze and want to reach the tower in the middle. You could try every path in order: slow, but sure. You could always take the path that points towards the tower: quick, until it ends in a dead end and the way out leads backwards. Or you could reason from the goal: "to reach the tower I must pass the gate; to pass the gate I need the key; so first the key." Most human problem solving is of the second and third kind. We do not search everything; we use rules of thumb. And sometimes no path in the maze works, because we have drawn the wrong map. Then we need a new way to see the problem.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Describe the problem: where you are, where you want to be, and which moves are allowed. All states you could reach form the <b>problem space</b>.</li>
+    <li>Search it. An <b>algorithm</b> follows a rule that guarantees a solution; a <b>heuristic</b> is a shortcut that usually helps but can fail.</li>
+    <li>Means-ends analysis: compare the present state with the goal and pick the biggest difference.</li>
+    <li>If the move that would remove this difference is blocked, make "remove the block" a new subgoal, and so on, until some move is possible.</li>
+    <li>Make the move and repeat, even when a step seems to lead away from the goal.</li>
+    <li>If you stay stuck, the picture of the problem may be wrong. Seeing an object or a rule in a new way can open the space: an insight.</li>
+  </ol>
+</div>
+<h2>From Gestalt puzzles to thinking programs</h2>
+<p>In the 1920s and 1930s Karl Duncker gave people practical puzzles and asked them to think aloud. In his most famous one you get a candle, matches and a box of tacks, and must fix the candle to the wall. For Duncker and other Gestalt psychologists the key was to see the situation in a new way. From 1957 Allen Newell, Cliff Shaw and Herbert Simon took another road. They wrote a computer program, the General Problem Solver, that worked with goals, differences and operators, and compared its steps with the spoken thoughts of students. Their book "Human Problem Solving" (1972) made the <b>problem space</b> a basic idea of cognitive psychology and artificial intelligence.</p>
+<p>The lab uses a puzzle published by the mathematician Édouard Lucas in 1883, the <b>Tower of Hanoi</b>. A stack of disks must go from the left peg to the right one. You may move one disk at a time, and never put a larger disk on a smaller one. It is easy to state and its space can be drawn completely:</p>
+$$ N = 3^{\,n}, \qquad M = 2^{\,n} - 1 $$
+<span class="fx"><b>In words:</b> each disk can be on one of three pegs, so every extra disk triples the number of states. The shortest solution roughly doubles with every disk: to move the largest disk, you must first move the whole smaller tower out of the way and then move it back on top. Three disks give 27 states and 7 moves; ten disks give 59,049 states and 1,023 moves.<span class="sym">$N$ — number of legal states; $M$ — moves in the shortest solution; $n$ — number of disks</span></span>
+<h2>Shortcuts and how they fail</h2>
+<p>The simplest heuristic is <b>hill climbing</b>, or difference reduction: always choose the move that makes things look more like the goal. It fails when the way to the goal leads through states that look worse. People dislike such steps. John Anderson (1993) describes them as "very reluctant" to pursue paths that take them away from the goal for a while. <b>Means-ends analysis</b> does better because it asks what stands in the way. It has a price: you have to keep a stack of unfinished goals in mind. In the Tower of Hanoi, people pause longest before those moves for which they must set up the most subgoals.</p>
+<p>Past experience is usually the best guide, but it can also trap you. In <b>functional fixedness</b> an object's usual job hides its other uses: in the candle problem the box of tacks looks like packaging, not like a shelf that can be tacked to the wall. In the <b>Einstellung effect</b>, or mental set, a method that has worked before hides a simpler one. Abraham Luchins (1942) gave people water-jar puzzles that all needed the same long recipe. Then came a puzzle with jars of 15, 39 and 3 units and the task to measure 18. Most kept to the recipe, 39 − 15 − 3 − 3; hardly anyone in a comparison group missed 15 + 3.</p>
+<h2>What holds up, and how big the effects are</h2>
+<ul>
+  <li><b>The problem-space view</b> is a framework more than a single finding. For well-defined puzzles it predicts choices, errors and pauses in detail. Everyday problems, where the goal itself is unclear, fit it less well.</li>
+  <li><b>Functional fixedness replicates, but its size varies.</b> Robert Adamson repeated three of Duncker's experiments in 1952. With the candle problem, people who got the box empty were about twice as likely to solve it as those who got it full of tacks. Two other problems showed the effect only in the time people took. Children of 6 and 7 are slowed by seeing the box used as a container; five-year-olds are not (Tim German and Margaret Defeyter, 2000).</li>
+  <li><b>Mental set</b> has been found in many kinds of tasks and also in experts. Expert chess players who had found a familiar solution said they were looking for a better one, but their eyes stayed on the squares of the first (Merim Bilalić and colleagues, 2008).</li>
+  <li><b>Insight feels sudden.</b> Janet Metcalfe and David Wiebe (1987) let people rate how "warm" they were every few seconds. On routine problems warmth rose steadily; on insight problems it jumped just before the solution. A later comparison found that such ratings agree poorly with people's own reports of an "aha!" (Ruben Laukkonen and Jason Tangen, 2018), so how to measure insight is still debated.</li>
+  <li><b>An "aha!" is a good sign but no proof.</b> In four experiments, solutions that came with insight were on average more often correct than those worked out step by step (Carola Salvi and colleagues, 2016). But wrong solutions also come with an "aha!" (Amory Danek and Jennifer Wiley, 2017).</li>
+  <li><b>Taking a break helps a little.</b> A meta-analysis of 117 studies found a small average benefit of setting a problem aside, $d = 0.29$ with a 95 % interval from 0.21 to 0.39 (Ut Na Sio and Thomas Ormerod, 2009). It was larger when people had worked longer before the break.</li>
+</ul>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Good problem solvers try more possibilities."</b> They try fewer. Knowledge lets them see at once which moves are worth a look.</li>
+  <li><b>"A heuristic is a mistake."</b> A heuristic is a trade: less search for less certainty. Without heuristics most real problems could not be solved at all.</li>
+  <li><b>"If a step looks like going backwards, it is wrong."</b> Every shortest solution of the Tower of Hanoi with two or more disks contains steps that look like a detour.</li>
+</ul></div>
+<p>The stack of subgoals has to be held in <a href="../../07-memory/working-memory/index.html">working memory</a>. Heuristics for judging chances rather than for planning moves are the topic of <a href="../../09-judgment-decisions/availability-representativeness/index.html">availability and representativeness</a>. Learning a chain of actions step by step without planning it is <a href="../../06-learning/shaping-reinforcement/index.html">shaping</a>.</p>
+<p><b>About the model.</b> The three solvers are <b>simple programs</b>, not models fitted to people. The random solver picks any legal move. The greedy solver picks a move after which most disks are on the goal peg; ties are broken by chance, and it never takes back the move it has just made. The means-ends solver keeps a stack of subgoals and never forgets one, which real people do. The success rates in the readouts come from 400 simulated runs, each stopped after 300 moves. If you solve the puzzle yourself, the page counts your moves; it is a game, not a test of intelligence.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press "Solve" with the defaults: means-ends analysis solves three disks in 7 moves. One of them takes a disk off the goal peg, the step that looks wrong and is needed.</li>
+  <li>Switch to the greedy strategy and solve again. Only 47 % of its runs reach the goal within 300 moves. The first run you see goes round and round through the same 10 states; "Another run" brings other luck. With four disks no run succeeds.</li>
+  <li>Try the random strategy: with three disks 89 % of the runs finish within 300 moves, with a median of 105. With four disks only 25 % do. Search without a plan does not survive a growing space.</li>
+  <li>Solve it yourself: press "Start again" and click the pegs. Then set five disks: the space grows from 27 to 243 states, and the shortest solution from 7 to 31 moves.</li>
+</ul></div>
+<div class="refs">References: K. Duncker, "Zur Psychologie des produktiven Denkens" (Springer, 1935), in English as "On problem-solving", Psychological Monographs 58, no. 5 (1945); A. Newell, J. C. Shaw and H. A. Simon, "Report on a general problem-solving program", Proceedings of the International Conference on Information Processing, 256–264 (1959); A. Newell and H. A. Simon, "Human Problem Solving" (Prentice-Hall, 1972); J. R. Anderson, "Problem solving and learning", American Psychologist 48, 35–44 (1993); A. S. Luchins, "Mechanization in problem solving: the effect of Einstellung", Psychological Monographs 54, no. 6 (1942); R. E. Adamson, "Functional fixedness as related to problem solving: a repetition of three experiments", Journal of Experimental Psychology 44, 288–291 (1952); T. P. German and M. A. Defeyter, "Immunity to functional fixedness in young children", Psychonomic Bulletin &amp; Review 7, 707–712 (2000); M. Bilalić, P. McLeod and F. Gobet, "Why good thoughts block better ones", Cognition 108, 652–661 (2008); J. Metcalfe and D. Wiebe, "Intuition in insight and noninsight problem solving", Memory &amp; Cognition 15, 238–246 (1987); R. E. Laukkonen and J. M. Tangen, "How to detect insight moments in problem solving experiments", Frontiers in Psychology 9, 282 (2018); C. Salvi, E. Bricolo, J. Kounios, E. Bowden and M. Beeman, "Insight solutions are correct more often than analytic solutions", Thinking &amp; Reasoning 22, 443–460 (2016); A. H. Danek and J. Wiley, "What about false insights?", Frontiers in Psychology 7, 2077 (2017); U. N. Sio and T. C. Ormerod, "Does incubation enhance problem solving? A meta-analytic review", Psychological Bulletin 135, 94–120 (2009).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2" style="cursor:pointer"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const CAP = 300, RUNS = 400;
+const P = new L.Plot("#c", { height: 330, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const PG = new L.Plot("#c2", { height: 170, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const STR = { means: "means-ends (subgoals)", greedy: "greedy (best-looking move)", random: "random (any legal move)" };
+const ui = L.controls("#ctl", {
+  n: { label: "number of disks", min: 2, max: 5, step: 1, value: 3 },
+  s: { type: "select", label: "strategy", options: STR, value: "means" },
+  btns: { type: "buttons", items: [{ label: "▶ Solve", primary: true, id: "play" }, { label: "One move", id: "one", onClick: () => { step(); draw(); } }, { label: "Start again", onClick: () => { init(); draw(); } }, { label: "Another run", onClick: () => { seed++; init(); draw(); } }] },
+}, () => { init(); draw(); });
+let seed = 3, R = null, st = [], path = [], back = 0, byHand = false, pick = -1, note = "";
+// state: st[d] = peg of disk d (0 = smallest); pegs 0, 1, 2; goal peg 2
+const key = (s) => s.reduce((a, v, d) => a + v * 3 ** d, 0), unkey = (k, n) => L.range(n).map((d) => Math.floor(k / 3 ** d) % 3);
+function legal(s) { const top = [-1, -1, -1]; for (let d = s.length - 1; d >= 0; d--) top[s[d]] = d; const out = []; for (let a = 0; a < 3; a++) if (top[a] >= 0) for (let b = 0; b < 3; b++) if (b !== a && (top[b] < 0 || top[b] > top[a])) out.push([top[a], a, b]); return out; }
+const apply = (s, m) => s.map((v, d) => (d === m[0] ? m[2] : v)), looks = (s) => s.filter((v) => v === 2).length, solved = (s) => s.every((v) => v === 2);
+// means-ends: largest disk not on its target; smaller ones must first go to the third peg. Returns the stack of goals, the last one can be done now
+function goals(s) { let g = 2; const out = []; for (let d = s.length - 1; d >= 0; d--) if (s[d] !== g) { out.push([d, s[d], g]); g = 3 - s[d] - g; } return out; }
+function choose(s, prev, strat, rnd) { if (strat === "means") return goals(s).pop(); let ms = legal(s); if (strat === "random") return rnd.choice(ms);
+  if (prev) { const k = key(prev), f = ms.filter((m) => key(apply(s, m)) !== k); if (f.length) ms = f; } const v = ms.map((m) => looks(apply(s, m))), b = Math.max(...v); return rnd.choice(ms.filter((_, i) => v[i] === b)); }
+// batch of simulated runs
+const cache = {};
+function batch(n, strat) { const k = n + strat; if (cache[k]) return cache[k]; const rnd = L.Random(77 + n), len = []; for (let r = 0; r < (strat === "means" ? 1 : RUNS); r++) { let s = Array(n).fill(0), prev = null, c = 0; while (!solved(s) && c < CAP) { const m = choose(s, prev, strat, rnd); prev = s; s = apply(s, m); c++; } len.push(solved(s) ? c : Infinity); } len.sort((a, b) => a - b); return (cache[k] = { ok: len.filter((v) => v < Infinity).length / len.length, med: len[Math.floor(len.length / 2)] }); }
+// problem-space graph: recursive triangle layout, cached per n
+const lay = {};
+function layout(n) { if (lay[n]) return lay[n]; const pos = Array(3 ** n), C = [[0.5, 1], [0, 0], [1, 0]];
+  const rec = (s, d, cs) => { if (d < 0) { pos[key(s)] = [L.mean(cs.map((c) => c[0])), L.mean(cs.map((c) => c[1]))]; return; } const f = (2 ** d - 1) / (2 ** (d + 1) - 1); for (let q = 0; q < 3; q++) { const sub = [0, 1, 2].map((p) => { if (p === q) return cs[q]; const r = 3 - p - q; return [cs[q][0] + (cs[r][0] - cs[q][0]) * f, cs[q][1] + (cs[r][1] - cs[q][1]) * f]; }), t = s.slice(); t[d] = q; rec(t, d - 1, sub); } };
+  rec(Array(n).fill(0), n - 1, C); const edges = []; for (let k = 0; k < 3 ** n; k++) legal(unkey(k, n)).forEach((m) => { const j = key(apply(unkey(k, n), m)); if (j > k) edges.push([k, j]); });
+  const dist = Array(3 ** n).fill(-1), goal = 3 ** n - 1, qu = [goal]; dist[goal] = 0; while (qu.length) { const k = qu.shift(); legal(unkey(k, n)).forEach((m) => { const j = key(apply(unkey(k, n), m)); if (dist[j] < 0) { dist[j] = dist[k] + 1; qu.push(j); } }); }
+  return (lay[n] = { pos, edges, dist }); }
+function init() { st = Array(ui.v.n).fill(0); path = [key(st)]; back = 0; byHand = false; pick = -1; note = ""; R = L.Random(100 * seed + ui.v.n); }
+function doMove(m) { const b = looks(st); st = apply(st, m); path.push(key(st)); if (looks(st) < b) back++; }
+function step() { if (solved(st) || path.length > CAP) return false; pick = -1; note = ""; const prev = path.length > 1 ? unkey(path[path.length - 2], ui.v.n) : null; doMove(choose(st, prev, ui.v.s, R)); return !(solved(st) || path.length > CAP); }
+function clickPeg(p) { if (solved(st)) { note = "Solved. Press \"Start again\" for a new try."; return; } const top = st.indexOf(p); note = ""; if (pick < 0) { if (top >= 0) pick = p; else note = "This peg is empty."; return; } if (p === pick) { pick = -1; return; }
+  const m = legal(st).find((q) => q[1] === pick && q[2] === p); if (m) { if (!byHand && path.length === 1) byHand = true; doMove(m); pick = -1; } else { note = "Not allowed: a larger disk may not lie on a smaller one."; pick = -1; } }
+PG.interact({ down: (x) => { if (loop.running) return false; clickPeg(L.clamp(Math.floor(x * 3), 0, 2)); draw(); return false; } });
+const TONES = ["s1", "s2", "s3", "s7", "s5"];
+function drawPegs() { PG.clear(); const c = PG.ctx, W = PG.W, H = PG.H, n = ui.v.n, base = H - 34, dh = Math.min(20, (H - 78) / n), cw = W / 3, name = ["start", "", "goal"];
+  for (let p = 0; p < 3; p++) { const x = cw * (p + 0.5); if (pick === p) { c.fillStyle = L.rgba(L.col("accent"), 0.12); c.fillRect(cw * p + 4, 22, cw - 8, H - 30); } c.fillStyle = L.col("axis"); c.fillRect(x - 2.5, base - dh * n - 14, 5, dh * n + 14); c.fillRect(x - cw * 0.42, base, cw * 0.84, 4); PG.text("peg " + "ABC"[p] + (name[p] ? " (" + name[p] + ")" : ""), x, base + 18, { px: true, size: 12, align: "center", color: L.col("ink2") });
+    const on = L.range(n).filter((d) => st[d] === p).sort((a, b) => b - a); on.forEach((d, i) => { const w = cw * (0.26 + 0.54 * (n > 1 ? d / (n - 1) : 0)), y = base - dh * (i + 1), up = pick === p && i === on.length - 1 ? 8 : 0; c.fillStyle = L.rgba(L.col(TONES[d]), 0.35); c.strokeStyle = L.col(TONES[d]); c.lineWidth = 1.6; c.fillRect(x - w / 2, y + 1 - up, w, dh - 2); c.strokeRect(x - w / 2, y + 1 - up, w, dh - 2); PG.text(String(d + 1), x, y + dh / 2 - up, { px: true, size: 11.5, weight: 700, align: "center", baseline: "middle", halo: false, color: L.col("ink") }); }); }
+  PG.text(note || (solved(st) ? "Solved in " + (path.length - 1) + " moves; the shortest way is " + (2 ** n - 1) + "." : pick >= 0 ? "Now click the peg where the disk should go." : "Click a peg to lift its top disk, then another to put it down."), W / 2, 12, { px: true, size: 12, align: "center", color: L.col(note ? "s8" : "ink2") }); }
+function draw() {
+  const n = ui.v.n, G = layout(n), W = P.W, H = P.H, h = Math.min(H - 58, (W - 90) * 0.866), w = h / 0.866, X = (k) => W / 2 + (G.pos[k][0] - 0.5) * w, Y = (k) => 30 + (1 - G.pos[k][1]) * h, c = P.ctx; P.clear();
+  c.strokeStyle = L.rgba(L.col("ink2"), 0.4); c.lineWidth = 1.1; c.beginPath(); G.edges.forEach(([a, b]) => { c.moveTo(X(a), Y(a)); c.lineTo(X(b), Y(b)); }); c.stroke();
+  c.strokeStyle = L.col("s2"); c.lineWidth = n > 4 ? 2.4 : 3.4; c.lineJoin = "round"; c.beginPath(); path.forEach((k, i) => (i ? c.lineTo(X(k), Y(k)) : c.moveTo(X(k), Y(k)))); c.stroke();
+  const seen = new Set(path), r = [0, 0, 8, 6, 3.6, 2.4][n]; G.pos.forEach((_, k) => { c.beginPath(); c.arc(X(k), Y(k), r, 0, 7); c.fillStyle = seen.has(k) ? L.col("s2") : L.col("surface"); c.fill(); c.lineWidth = 1.2; c.strokeStyle = L.col(seen.has(k) ? "s2" : "ink2"); c.stroke(); });
+  const gk = 3 ** n - 1, dot = (k, col, rr) => { c.beginPath(); c.arc(X(k), Y(k), rr, 0, 7); c.fillStyle = L.col(col); c.fill(); c.lineWidth = 2; c.strokeStyle = L.col("surface"); c.stroke(); }; dot(gk, "s3", r + 3); dot(key(st), "s1", r + 3.5);
+  P.text("start: all disks on A", X(0), 14, { px: true, size: 12.5, weight: 600, align: "center", color: L.col("ink") }); P.text("goal: all on C", X(gk), Y(gk) + 18, { px: true, size: 12.5, weight: 600, align: "right", dx: 14, color: L.col("ink") }); P.text("all on B", X((gk) / 2), Y(gk / 2) + 18, { px: true, size: 12.5, align: "left", dx: -14, color: L.col("ink2") }); P.text(3 ** n + " states", 12, 16, { px: true, size: 12, align: "left", color: L.col("ink2") });
+  drawPegs(); const b = batch(n, ui.v.s);
+  L.readout("#ro", { "moves so far": path.length - 1 + (byHand ? " (yours)" : ""), "shortest solution": 2 ** n - 1 + " moves", "moves still needed": G.dist[key(st)], "different states visited": seen.size + " of " + 3 ** n, "moves that took a disk off the goal peg": back, "this strategy: solved within 300 moves": Math.round(100 * b.ok) + " %", "this strategy: median moves": b.med < Infinity ? b.med : "over 300" });
+}
+P.ondraw = draw; PG.ondraw = draw;
+L.legend("#leg", [{ label: "a state of the puzzle", color: L.col("ink2"), kind: "dot" }, { label: "path so far", color: L.col("s2"), kind: "line" }, { label: "now", color: L.col("s1"), kind: "dot" }, { label: "goal", color: L.col("s3"), kind: "dot" }]);
+let acc = 0; const loop = L.loop((dt) => { acc += dt; const every = ui.v.s === "means" ? 0.45 : 0.08; let go = true; while (acc > every && go) { acc -= every; go = step(); } draw(); if (!go) return false; });
+L.playButton(ui.els.play, loop, ["▶ Solve", "⏸ Pause"]);
+
+// mechanism flow: three disks, means-ends analysis
+(() => {
+  const N3 = 3, names = ["small", "middle", "large"], G = layout(3), seqS = [[0, 0, 0]], stacks = []; for (let i = 0; i < 7; i++) { const s = seqS[i], gs = goals(s); stacks.push(gs); seqS.push(apply(s, gs[gs.length - 1])); }
+  const peg = "ABC", say = ([d, , g]) => names[d] + " disk to " + peg[g];
+  const pegs = (g, x, y, w, h, s, o = {}) => { const cw = w / 3, dh = Math.min(20, (h - 26) / 3); for (let p = 0; p < 3; p++) { const cx = x + cw * (p + 0.5); g.line([[cx, y], [cx, y + h - 18]], { color: "axis", lw: 4 }); g.line([[cx - cw * 0.42, y + h - 18], [cx + cw * 0.42, y + h - 18]], { color: "axis", lw: 4 }); g.text(cx, y + h - 5, peg[p], { size: 12, color: "ink2" }); let i = 0; for (let d = 2; d >= 0; d--) if (s[d] === p && !(o.mv && o.mv[0] === d)) { const dw = cw * (0.36 + 0.24 * d); g.box(cx - dw / 2, y + h - 20 - dh * (i + 1), dw, dh - 2, { tone: TONES[d], glow: o.hl === d ? 1 : 0, r: 3 }); i++; } }
+    if (o.mv) { const [d, a, b] = o.mv, u = o.u, ca = x + cw * (a + 0.5), cb = x + cw * (b + 0.5), ha = y + h - 20 - dh * (s.filter((v, k) => v === a && k > d).length + 1), hb = y + h - 20 - dh * (s.filter((v, k) => v === b && k > d).length + 1), top = y - 14, dw = cw * (0.36 + 0.24 * d); let X, Y; if (u < 0.3) { X = ca; Y = g.lerp(ha, top, u / 0.3); } else if (u < 0.7) { X = g.lerp(ca, cb, (u - 0.3) / 0.4); Y = top; } else { X = cb; Y = g.lerp(top, hb, (u - 0.7) / 0.3); } g.box(X - dw / 2, Y, dw, dh - 2, { tone: TONES[d], glow: 1, r: 3 }); } };
+  const tri = (g, x, y, w, shown, cur) => { const h = w * 0.866, X = (k) => x + G.pos[k][0] * w, Y = (k) => y + (1 - G.pos[k][1]) * h; G.edges.forEach(([a, b]) => { if (G.dist[a] !== undefined && shown.lv >= Math.max(lev[a], lev[b])) g.line([[X(a), Y(a)], [X(b), Y(b)]], { color: "axis", lw: 1.3 }); }); if (shown.path) g.line(shown.path.map((k) => [X(k), Y(k)]), { color: "s2", lw: 3.4 }); G.pos.forEach((_, k) => { if (lev[k] <= shown.lv) g.dot(X(k), Y(k), k === cur ? 7 : 4.2, { tone: k === cur ? "s1" : k === 26 ? "s3" : shown.path && shown.path.includes(k) ? "s2" : "ink2" }); }); };
+  const lev = (() => { const d = Array(27).fill(-1), q = [0]; d[0] = 0; while (q.length) { const k = q.shift(); legal(unkey(k, 3)).forEach((m) => { const j = key(apply(unkey(k, 3), m)); if (d[j] < 0) { d[j] = d[k] + 1; q.push(j); } }); } return d; })();
+  const stack = (g, x, y, w, gs, k, extra) => { g.text(x, y - 14, "goals in mind", { size: 12, bold: true, align: "left" }); gs.slice(0, k).forEach((q, i) => { const last = i === gs.length - 1; g.box(x + i * 10, y + i * 40, w - i * 10, 32, { tone: last ? "s3" : TONES[q[0]], text: say(q), size: 12.5, glow: last && extra ? 1 : 0 }); }); };
+  const steps = [
+    { how: 0, title: "The problem space", dur: 5, text: "Start: all three disks on peg A. Goal: all on peg C. From the start there are two legal moves, from there more, until all 27 states are drawn. Solving the puzzle means finding a way from the top corner to the lower right one.", draw(g, p) { const w = Math.min(g.W * 0.4, (g.H - 40) / 0.866); pegs(g, g.W * 0.03, g.H * 0.3, g.W * 0.44, g.H * 0.46, [0, 0, 0]); tri(g, g.W * 0.55, 24, w, { lv: Math.floor(p * 7.99) }, 0); g.text(g.W * 0.25, g.H * 0.16, "one disk at a time, never large on small", { size: 12, color: "ink2", max: g.W * 0.46 }); } },
+    { how: 1, title: "Two ways to search", dur: 5, text: "Wandering at random needs " + batch(3, "random").med + " moves in a typical run of this puzzle (median). A solver that always takes the best-looking move can be quick, but only " + Math.round(100 * batch(3, "greedy").ok) + " % of its runs reach the goal within 300 moves; the others go round in circles.", draw(g, p) { const rows = [["random", batch(3, "random"), "ink2"], ["greedy", batch(3, "greedy"), "s2"], ["means-ends", batch(3, "means"), "s3"]], x0 = g.W * 0.24, mw = g.W * 0.48; g.text(x0, 26, "runs that reach the goal within 300 moves", { size: 12.5, bold: true, align: "left" }); rows.forEach(([t, b, c], i) => { const u = g.seg(p, 0.1 + 0.25 * i, 0.4 + 0.25 * i), y = 50 + i * (g.H - 80) / 3; g.text(x0 - 10, y + 15, t, { size: 13, align: "right", bold: true }); g.box(x0, y, mw, 30, { stroke: "axis", fill: "surface", r: 4 }); g.box(x0, y, Math.max(3, mw * b.ok * u), 30, { fill: c, stroke: c, alpha: 0.75, r: 4 }); g.text(x0 + mw + 8, y + 9, Math.round(100 * b.ok) + " %", { size: 12.5, bold: true, align: "left", alpha: u }); g.text(x0 + mw + 8, y + 25, "median " + (b.med < Infinity ? b.med : "over 300"), { size: 11.5, align: "left", color: "ink2", alpha: u }); }); } },
+    { how: 2, title: "Find the biggest difference", dur: 4, text: "Means-ends analysis compares the state with the goal. The biggest difference is the large disk: it is on A and belongs on C. That becomes the first goal.", draw(g, p) { pegs(g, g.W * 0.03, g.H * 0.3, g.W * 0.52, g.H * 0.5, [0, 0, 0], { hl: 2 }); stack(g, g.W * 0.62, 60, g.W * 0.34, stacks[0], p > 0.4 ? 1 : 0); g.arrow(g.W * 0.16, g.H * 0.24, g.W * 0.44, g.H * 0.24, { p: g.seg(p, 0.3, 0.9), bend: -0.15, color: TONES[2], lw: 2.4 }); } },
+    { how: 3, title: "Blocked? Make a subgoal", dur: 5, text: "The large disk is covered. To free it, the middle disk must go to B, and to free that one, the small disk must go to C. This last goal can be done at once. Three goals are now held in mind.", draw(g, p) { const k = 1 + (p > 0.25 ? 1 : 0) + (p > 0.55 ? 1 : 0); pegs(g, g.W * 0.03, g.H * 0.3, g.W * 0.52, g.H * 0.5, [0, 0, 0], { hl: 3 - k }); stack(g, g.W * 0.62, 60, g.W * 0.34, stacks[0], k, true); g.text(g.W * 0.62, 60 + 3 * 40 + 14, "possible now", { size: 12, align: "left", bold: true, color: "s3", alpha: g.seg(p, 0.65, 0.85) }); } },
+    { how: 4, title: "Move, and accept a detour", dur: 9, text: "Now the moves follow one after another. Move 3 takes the small disk off the goal peg again. It looks like a step back, but it clears C for the large disk in move 4. After 7 moves the puzzle is solved, the shortest way possible.", draw(g, p) { const t = Math.min(6.999, p * 7.2), i = Math.floor(t), u = t - i, done = p > 0.975; pegs(g, g.W * 0.03, g.H * 0.34, g.W * 0.52, g.H * 0.46, done ? seqS[7] : seqS[i], done ? {} : { mv: stacks[i][stacks[i].length - 1], u }); const w = Math.min(g.W * 0.36, (g.H - 70) / 0.866), ks = seqS.slice(0, done ? 8 : i + 1).map(key); tri(g, g.W * 0.6, 50, w, { lv: 99, path: ks }, ks[ks.length - 1]); g.text(g.W * 0.29, 20, done ? "solved in 7 moves" : "move " + (i + 1) + ": " + say(stacks[i][stacks[i].length - 1]) + (i === 2 ? " (a step back?)" : ""), { size: 13, bold: true, color: i === 2 && !done ? "s8" : "ink", max: g.W * 0.54 }); } },
+    { how: 5, title: "When the picture is wrong", dur: 6, text: "Another puzzle: fix a candle to the wall with matches and a box of tacks. As long as the box is \"the thing that holds the tacks\", no move helps. See it as a small shelf, tack it to the wall, and the candle stands on it.", draw(g, p) { const v = g.seg(p, 0.45, 0.8), wx = g.W * 0.72, by = g.H * 0.6; g.text(g.W * 0.24, 22, "box = container", { size: 13, bold: true, alpha: 1 - 0.55 * v }); g.text(wx, 22, "box = shelf", { size: 13, bold: true, color: "s3", alpha: v });
+      const bx = g.W * 0.12, bw = g.W * 0.2; g.box(bx, by, bw, 46, { tone: "s4", text: "box of tacks", size: 12.5 }); for (let i = 0; i < 6; i++) { const x = bx + bw * (0.14 + 0.144 * i); g.line([[x, by - 13], [x, by - 2]], { color: "ink2", lw: 2 }); g.line([[x - 4, by - 13], [x + 4, by - 13]], { color: "ink2", lw: 3 }); } g.box(g.W * 0.38, by - 52, 20, 98, { tone: "s1" }); g.text(g.W * 0.38 + 10, by + 62, "candle", { size: 12 });
+      g.arrow(bx + bw / 2, by - 24, wx - 60, by - 30, { p: g.seg(p, 0.3, 0.6), bend: -0.35, color: "s3", lw: 2.4 });
+      g.line([[wx + g.W * 0.1, 40], [wx + g.W * 0.1, g.H - 20]], { color: "axis", lw: 5 }); g.text(wx + g.W * 0.1 + 10, g.H * 0.3, "wall", { size: 12, align: "left", color: "ink2" }); if (v > 0) { const sx = wx + g.W * 0.1 - bw - 2; g.box(sx, by, bw, 34, { tone: "s4", alpha: v, text: "box", size: 12.5 }); g.box(sx + bw * 0.4, by - 90, 20, 88, { tone: "s1", alpha: v }); g.dot(sx + bw * 0.4 + 10, by - 100, 7, { tone: "s2", alpha: v }); } } },
+  ];
+  L.flow({ title: "Watch a problem being solved", steps, height: (w) => Math.max(270, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+L.preview(ui.els.play, () => { while (step()); }, init);
+</script>
+</body></html>

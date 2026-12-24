@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospect theory and loss aversion</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.two{grid-template-columns:1fr}}</style>
+</head>
+<body data-topic="prospect-theory">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Put one hand in warm water and the other in cold, then both in the same lukewarm bowl. One hand feels cold, the other warm. We sense changes, not absolute levels. Money and other outcomes work in a similar way: a salary of 3,000 is a joy if you expected 2,500 and a blow if you expected 3,500. <b>Prospect theory</b> starts here. It says that we judge outcomes as gains or losses from a <b>reference point</b>. The first step away from this point is felt most, and later steps less and less. A loss usually hurts more than an equal gain pleases. And chances are not felt at face value: a 1 % chance feels like more than 1 %, and 99 % feels clearly less than sure.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Set the reference point, often what you have now or what you expect.</li>
+    <li>Describe each outcome as a gain or a loss $x$ from that point.</li>
+    <li>Turn each into a felt value $v(x)$: flatter the larger it gets, and steeper for losses.</li>
+    <li>Turn each probability $p$ into a decision weight $w(p)$: small chances count too much, large ones too little.</li>
+    <li>Multiply and add. The option with the higher total is chosen.</li>
+    <li>Move the reference point, and the same facts can lead to the opposite choice.</li>
+  </ol>
+</div>
+<h2>Fourteen questions that changed economics</h2>
+<p>Since the 18th century the standard advice for risky choices has been to weigh the usefulness of each final state of wealth by its probability: expected utility. In 1979 Daniel Kahneman and Amos Tversky published a paper with short questions to students, all hypothetical, with sums in Israeli pounds, when a family earned a median of about 3,000 a month. Problem 3: would you rather have an 80 % chance of 4,000, or 3,000 for sure? 80 % of 95 people took the sure 3,000, although the gamble is worth 3,200 on average. Then the same with losses: 92 % preferred an 80 % risk of losing 4,000 to a sure loss of 3,000. People avoid risk for gains and seek it for losses. The authors called this mirror image the <b>reflection effect</b>. It cannot come from one attitude to risk applied to final wealth.</p>
+<p>The theory they built needs two curves. The first gives the felt value of a gain or loss:</p>
+$$ v(x) = \begin{cases} x^{\alpha} &amp; x \ge 0 \\ -\lambda\,(-x)^{\alpha} &amp; x &lt; 0 \end{cases} $$
+<span class="fx"><b>In words:</b> the value grows with the size of the gain or loss, but ever more slowly: the step from 0 to 100 feels larger than the step from 1,000 to 1,100. For losses the whole curve is stretched downwards by the factor $\lambda$, the loss-aversion coefficient. With $\lambda = 1$ gains and losses count alike; with $\lambda = 2$ a loss weighs as much as two equal gains.<span class="sym">$x$ — gain or loss from the reference point (money); $\alpha$ — curvature, 0.88 in 1992; $\lambda$ — loss aversion, 2.25 in 1992</span></span>
+<p>The second turns probabilities into weights:</p>
+$$ w(p) = \frac{p^{\gamma}}{\big(p^{\gamma} + (1-p)^{\gamma}\big)^{1/\gamma}}, \qquad V = \sum_i w(p_i)\,v(x_i) $$
+<span class="fx"><b>In words:</b> with $\gamma = 1$ the weight equals the probability. With a smaller $\gamma$ the curve bends into an inverted S: 1 % counts like 5.5 %, but 99 % only like 91 %. This is why people buy lottery tickets and insurance at the same time. The total $V$ of an option is the sum of felt values times weights.<span class="sym">$p$ — probability; $w$ — decision weight; $\gamma$ — bend, 0.61 for gains and 0.69 for losses in 1992; $V$ — felt worth of the option</span></span>
+<p>The numbers for 1992 are the medians of a small group of students in Tversky and Kahneman's later version, cumulative prospect theory. It handles options with many outcomes; for the simple options on this page both versions give the same sum, except that the 1979 paper treated a sure part of an option separately. Kahneman received the 2002 prize in economic sciences in memory of Alfred Nobel; Tversky had died in 1996.</p>
+<h2>What holds up, and what is debated</h2>
+<ul>
+  <li><b>The choice patterns replicate very well.</b> Kai Ruggeri and colleagues (2020) gave the 1979 questions to 4,098 people in 19 countries and 13 languages. The result was the same for 94 % of the items and for 12 of 13 theoretical contrasts, though the effects were often somewhat weaker than in 1979.</li>
+  <li><b>How large is loss aversion? This is debated.</b> The famous 2.25 is one estimate from 1992. A meta-analysis of 607 estimates from 150 articles gave a mean of $\lambda = 1.96$, with a 95 % interval from 1.82 to 2.10 (Alexander Brown and colleagues, 2024). Another, limited to choices between risky options fitted person by person, gave only 1.31, with an interval from 1.10 to 1.53, and complained about the quality of the data (Lukasz Walasek and colleagues, 2024).</li>
+  <li><b>It depends on the method.</b> Eldad Yechiam and Dana Zeif (2025) reanalysed the larger data set. Studies that offered gains and losses of the same range, in no particular order, gave about 1.07, hardly any loss aversion. For small sums many studies find none. Others defend the effect: in five samples with 17,720 people it appeared throughout, though weaker in people who knew the product or field well (Kellen Mrkva and colleagues, 2020).</li>
+  <li><b>Overweighting of small chances holds for described risks.</b> When people learn the odds from experience, by drawing samples, they act as if rare events counted too little (Ralph Hertwig and colleagues, 2004). Part of the reason is that small samples often miss the rare event.</li>
+</ul>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Losses hurt exactly twice as much."</b> There is no such constant. Estimates run from about 1 to more than 2, depending on the sums, the task and the person.</li>
+  <li><b>"Prospect theory says people avoid risk."</b> It predicts four patterns: caution with likely gains, risk-taking with likely losses, and the reverse for small chances, as in lotteries and insurance.</li>
+  <li><b>"The theory shows people are stupid."</b> It describes choices. Whether a choice is unwise depends on the goals and the stakes; fear of a ruinous loss is reasonable.</li>
+</ul></div>
+<p>The idea that equal steps feel smaller at higher levels comes from the study of the senses: see <a href="../../04-sensation-perception/weber-fechner-stevens/index.html">Weber, Fechner and Stevens</a>. How chances are guessed when nobody tells you the numbers is the topic of <a href="../../09-judgment-decisions/availability-representativeness/index.html">availability and representativeness</a>. Why one well-known estimate can be too high is explained in <a href="../../02-statistics-measurement/replication-crisis/index.html">the replication crisis</a>.</p>
+<p><b>About the lab.</b> The lab computes $V$ for the two options and predicts the one with the higher total; it is a formula, not a simulated crowd, so it cannot say how large the majority will be. For losses the bend is set 0.08 higher than for gains, as in the 1992 medians. "Feels like a sure" converts $V$ back into money, so it can be compared with the average payoff. The percentages for the numbered problems are those printed in the 1979 paper. The coin flip is an example of ours.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>The coin flip with the 1992 values: win 150 or lose 100. On average it pays 25, but it feels like a sure loss of about 15, so the prediction is no bet. The win has to rise to 275 before the flip is accepted.</li>
+  <li>Now try the disputed numbers for loss aversion. With $\lambda = 1.96$ a win of 235 is enough; with 1.31 it takes only 149, so the bet with 150 is just accepted.</li>
+  <li>Choose problem 3: the sure 3,000 wins. In problem 4 both chances are cut to a quarter, and the prediction flips to the gamble, as it did for 65 % of the people. The step from 80 % to 100 % feels larger than the step from 20 % to 25 %.</li>
+  <li>Press "Pure averages": only 4 of the 9 majorities from 1979 are predicted. The 1992 values get 8. They miss problem 7 by a hair: 2,089 against 2,038, while 86 % of the people took the 90 % chance. Lower $\alpha$ to 0.80 and all 9 fit, a reminder that no single set of numbers is exact.</li>
+</ul></div>
+<div class="refs">References: D. Kahneman and A. Tversky, "Prospect theory: an analysis of decision under risk", Econometrica 47, 263–291 (1979); A. Tversky and D. Kahneman, "Advances in prospect theory: cumulative representation of uncertainty", Journal of Risk and Uncertainty 5, 297–323 (1992); K. Ruggeri and colleagues, "Replicating patterns of prospect theory for decision under risk", Nature Human Behaviour 4, 622–633 (2020); A. L. Brown, T. Imai, F. M. Vieider and C. F. Camerer, "Meta-analysis of empirical estimates of loss aversion", Journal of Economic Literature 62, 485–516 (2024); L. Walasek, T. L. Mullett and N. Stewart, "A meta-analysis of loss aversion in risky contexts", Journal of Economic Psychology 103, 102740 (2024); E. Yechiam and D. Zeif, "Loss aversion is not robust: a re-meta-analysis", Journal of Economic Psychology 107, 102801 (2025); E. Yechiam, "Acceptable losses: the debatable origins of loss aversion", Psychological Research 83, 1327–1339 (2019); K. Mrkva, E. J. Johnson, S. Gächter and A. Herrmann, "Moderating loss aversion: loss aversion has moderators, but reports of its death are greatly exaggerated", Journal of Consumer Psychology 30, 407–428 (2020); R. Hertwig, G. Barron, E. U. Weber and I. Erev, "Decisions from experience and the effect of rare events in risky choice", Psychological Science 15, 534–539 (2004).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="two"><div class="viz"><canvas id="c2"></canvas></div><div class="viz"><canvas id="c3"></canvas></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// options: lists of [change from the reference point, probability]; maj: percentages choosing A in 1979
+const PR = {
+  coin: { name: "Coin flip: win or lose 100, or no bet", A: null, B: [[0, 1]], ta: "coin flip", tb: "no bet" },
+  p3: { name: "Problem 3: likely gain or a sure one", A: [[4000, 0.8]], B: [[3000, 1]], maj: 20, n: 95 },
+  p3l: { name: "Problem 3′: the same with losses", A: [[-4000, 0.8]], B: [[-3000, 1]], maj: 92, n: 95 },
+  p4: { name: "Problem 4: both chances cut to a quarter", A: [[4000, 0.2]], B: [[3000, 0.25]], maj: 65, n: 95 },
+  p7: { name: "Problem 7: 45 % or 90 %", A: [[6000, 0.45]], B: [[3000, 0.9]], maj: 14, n: 66 },
+  p8: { name: "Problem 8: tiny chances", A: [[6000, 0.001]], B: [[3000, 0.002]], maj: 73, n: 66 },
+  p14: { name: "Problem 14: a lottery ticket", A: [[5000, 0.001]], B: [[5, 1]], maj: 72, n: 72 },
+  p14l: { name: "Problem 14′: insurance", A: [[-5000, 0.001]], B: [[-5, 1]], maj: 17, n: 72 },
+  p11: { name: "Problem 11: given 1,000 first, then choose", A: [[1000, 0.5]], B: [[500, 1]], maj: 16, n: 70 },
+  p12: { name: "Problem 12: given 2,000 first, then choose", A: [[-1000, 0.5]], B: [[-500, 1]], maj: 69, n: 68 },
+};
+const num = (v) => (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) < 20 ? 1 : 0 });
+const say = (o) => o.map(([x, p]) => (p === 1 ? (x === 0 ? "nothing changes" : num(x) + " for sure") : +(100 * p).toFixed(1) + " %: " + num(x))).join(", ");
+const PA = new L.Plot("#c", { height: 178, xlim: [-1, 1], ylim: [0, 2], pad: { l: 14, r: 14, t: 8, b: 30 } });
+const PV = new L.Plot("#c2", { height: 230, xlim: [-1, 1], ylim: [-1, 1], pad: { l: 46, b: 32, r: 10, t: 22 } });
+const PW = new L.Plot("#c3", { height: 230, xlim: [0, 1], ylim: [0, 1], pad: { l: 46, b: 32, r: 10, t: 22 } });
+const ui = L.controls("#ctl", {
+  q: { type: "select", label: "choice", options: Object.fromEntries(Object.entries(PR).map(([k, v]) => [k, v.name])), value: "coin" },
+  G: { label: "coin flip: amount to win", min: 50, max: 400, step: 5, value: 150 },
+  lam: { label: "loss aversion λ", min: 0.8, max: 3, step: 0.01, value: 2.25, fmt: (v) => v.toFixed(2) },
+  a: { label: "curvature α (1 = straight)", min: 0.4, max: 1, step: 0.01, value: 0.88, fmt: (v) => v.toFixed(2) },
+  gam: { label: "bend of the chances γ (1 = straight)", min: 0.4, max: 1, step: 0.01, value: 0.61, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "1992 values", id: "std", onClick: () => setAll(2.25, 0.88, 0.61) }, { label: "Pure averages (all 1)", id: "flat", onClick: () => setAll(1, 1, 1) }] },
+}, () => draw());
+function setAll(l, a, g) { ui.set("lam", l, false); ui.set("a", a, false); ui.set("gam", g, false); draw(); }
+const val = (x, a = ui.v.a, l = ui.v.lam) => (x >= 0 ? x ** a : -l * (-x) ** a), inv = (V, a = ui.v.a, l = ui.v.lam) => (V >= 0 ? V ** (1 / a) : -((-V / l) ** (1 / a)));
+const wt = (p, loss, g0 = ui.v.gam) => { if (p <= 0 || p >= 1) return p; const g = Math.min(1, loss ? g0 + 0.08 : g0); return p ** g / (p ** g + (1 - p) ** g) ** (1 / g); };
+const worth = (o) => L.sum(o.map(([x, p]) => wt(p, x < 0) * val(x))), avg = (o) => L.sum(o.map(([x, p]) => x * p));
+const opt = (k) => (k === "coin" ? { ...PR.coin, A: [[ui.v.G, 0.5], [-100, 0.5]] } : PR[k]);
+const pickA = (k) => { const o = opt(k); return worth(o.A) > worth(o.B) + 1e-9; };
+const hits = () => { const ks = Object.keys(PR).filter((k) => PR[k].maj != null); return [ks.filter((k) => pickA(k) === PR[k].maj > 50).length, ks.length]; };
+const minWin = () => { let lo = 0, hi = 1e6; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (worth([[m, 0.5], [-100, 0.5]]) > 0) hi = m; else lo = m; } return hi; };
+function draw() {
+  const o = opt(ui.v.q), rows = [["A", o.A], ["B", o.B]].map(([t, x]) => ({ t, x, ev: avg(x), ce: inv(worth(x)) })), choice = pickA(ui.v.q) ? 0 : 1, m = Math.max(1, ...rows.flatMap((r) => [Math.abs(r.ev), Math.abs(r.ce)])) * 1.12, neg = rows.some((r) => r.ev < 0 || r.ce < 0), pos = rows.some((r) => r.ev > 0 || r.ce > 0);
+  PA.setLimits([neg ? -m : 0, pos || !neg ? m : 0], [0, 2]); PA.clear().axes({ yticks: [], grid: true, xfmt: num, xlabel: "money" });
+  rows.forEach((r, i) => { const y = 1.42 - i; PA.rect(0, y - 0.22, r.ev, y - 0.04, { fill: L.col("ink2"), alpha: 0.45, stroke: L.col("ink2"), width: 1 }); PA.rect(0, y - 0.44, r.ce, y - 0.26, { fill: L.col(i ? "s2" : "s1"), alpha: 0.75, stroke: L.col(i ? "s2" : "s1"), width: 1 }); PA.text((i === choice ? "✓ " : "") + r.t + ": " + (ui.v.q === "coin" ? (i ? "no bet" : "50 %: win " + num(ui.v.G) + ", 50 %: lose 100") : say(r.x)), 18, PA.Y(y + 0.2), { px: true, size: 12.5, weight: i === choice ? 700 : 500, align: "left", color: L.col("ink") }); });
+  PA.vline(0, { color: L.col("ink"), width: 1.4 });
+  // value curve
+  const xm = Math.max(...o.A.concat(o.B).map(([x]) => Math.abs(x))) * 1.1, ym = Math.max(val(xm), -val(-xm)); PV.setLimits([-xm, xm], [-ym * 1.05, ym * 1.05]); PV.clear().axes({ xlabel: "loss or gain", ylabel: "", xticks: [-xm / 1.1, 0, xm / 1.1], xfmt: num, yfmt: num, xAxisAt0: false }); PV.hline(0, { color: L.col("axis") }); PV.vline(0, { color: L.col("axis") });
+  const xs = L.linspace(-1, 1, 121).map((u) => Math.sign(u) * u * u * xm); PV.line(xs, xs.map((x) => val(x)), { color: L.col("s7"), width: 2.8 }); PV.text("felt value v(x)", PV.X(-xm) + 4, 12, { px: true, size: 12, weight: 700, align: "left", color: L.col("ink") });
+  // weights
+  PW.clear().axes({ xlabel: "chance p", xticks: [0, 0.5, 1], yticks: [0, 0.5, 1], xfmt: (v) => 100 * v + " %", yfmt: (v) => 100 * v + " %" }); PW.line([0, 1], [0, 1], { color: L.col("ink2"), width: 1.3, dash: [5, 4] }); const ps = L.linspace(0, 1, 121), loss = o.A.concat(o.B).some(([x]) => x < 0), gain = o.A.concat(o.B).some(([x]) => x > 0);
+  if (gain || !loss) PW.line(ps, ps.map((p) => wt(p, false)), { color: L.col("s3"), width: 2.8 }); if (loss) PW.line(ps, ps.map((p) => wt(p, true)), { color: L.col("s8"), width: 2.4 }); PW.text("felt weight w(p)", PW.X(0) + 4, 12, { px: true, size: 12, weight: 700, align: "left", color: L.col("ink") });
+  [[o.A, "s1"], [o.B, "s2"]].forEach(([op, c]) => op.forEach(([x, p]) => { PV.dot(x, val(x), { r: 5, color: L.col(c) }); PW.dot(p, wt(p, x < 0), { r: 5, color: L.col(c) }); }));
+  const [h, all] = hits(), ro = { "average of A": num(rows[0].ev), "A feels like a sure": num(rows[0].ce), "B feels like a sure": num(rows[1].ce), "predicted choice": choice ? "B" : "A" };
+  if (o.maj != null) ro["chose A in 1979"] = o.maj + " % of " + o.n; else ro["smallest win to accept"] = num(Math.ceil(minWin())); ro["1979 majorities predicted"] = h + " of " + all; L.readout("#ro", ro);
+}
+[PA, PV, PW].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "average payoff", color: L.col("ink2"), kind: "box" }, { label: "option A as it feels", color: L.col("s1"), kind: "box" }, { label: "option B as it feels", color: L.col("s2"), kind: "box" }, { label: "weights for gains", color: L.col("s3"), kind: "line" }, { label: "for losses", color: L.col("s8"), kind: "line" }]);
+function init() {}
+
+// mechanism flow: a coin flip, win 150 or lose 100, with the 1992 values
+(() => {
+  const a = 0.88, l = 2.25, v = (x) => val(x, a, l), wg = wt(0.5, false, 0.61), wl = wt(0.5, true, 0.61), v1 = v(150), v2 = v(-100), V = wg * v1 + wl * v2, f1 = (x) => num(Math.round(x));
+  const axisY = (g) => g.H * 0.5, line = (g, y, u = 1) => { g.line([[g.W * 0.08, y], [g.W * 0.08 + g.W * 0.84 * u, y]], { color: "axis", lw: 2 }); };
+  const X = (g, x) => g.W / 2 + x * g.W * 0.38 / 160;
+  const curve = (g, o) => { const x0 = g.W * 0.5, y0 = g.H * 0.4, sx = Math.min(g.W * 0.36, 260) / 160, sy = g.H * 0.36 / 130; g.line([[x0 - 160 * sx, y0], [x0 + 160 * sx, y0]], { color: "axis", lw: 1.4 }); g.line([[x0, y0 - 100 * sy], [x0, y0 + 140 * sy]], { color: "axis", lw: 1.4 }); g.line(L.linspace(-160, 160 * o.u * 2 - 160, 90).map((x) => [x0 + x * sx, y0 - v(x) * sy]), { color: "s7", lw: 3 }); return { X: (x) => x0 + x * sx, Y: (y) => y0 - y * sy, y0, x0 }; };
+  const steps = [
+    { how: 0, title: "Where you stand", dur: 4, text: "Someone offers a coin flip: heads you win 150, tails you lose 100. On average it pays 25. Your reference point is what you have now. It counts as zero, however rich or poor you are.", draw(g, p) { const y = axisY(g); line(g, y, g.seg(p, 0, 0.5)); const u = g.seg(p, 0.35, 0.75); g.dot(X(g, 0), y, 8 * u + 0.1, { tone: "s7" }); g.text(X(g, 0), y + 28, "what you have now = 0", { size: 13, bold: true, color: "s7", alpha: u }); g.box(g.W / 2 - 120, 24, 240, 46, { tone: "ink2", text: "heads +150, tails −100", sub: "average +25", size: 13.5 }); } },
+    { how: 1, title: "Gains and losses", dur: 4, text: "The two results are described as changes from that point: a gain of 150 to the right, a loss of 100 to the left.", draw(g, p) { const y = axisY(g), u = g.seg(p, 0.1, 0.5), w = g.seg(p, 0.45, 0.9); line(g, y); g.dot(X(g, 0), y, 8, { tone: "s7" }); g.text(X(g, 0), y + 28, "now", { size: 13, bold: true, color: "s7" }); g.arrow(X(g, 6), y - 24, X(g, 150), y - 24, { p: u, color: "s3", lw: 4, head: 13 }); g.arrow(X(g, -6), y - 24, X(g, -100), y - 24, { p: w, color: "s8", lw: 4, head: 13 }); g.chip(X(g, 80), y - 54, "gain 150", { tone: "s3", alpha: u }); g.chip(X(g, -52), y - 54, "loss 100", { tone: "s8", alpha: w }); } },
+    { how: 2, title: "How each one feels", dur: 5, text: "The value curve turns money into felt value. With the 1992 values the gain of 150 is worth +" + f1(v1) + ", but the loss of 100 counts " + f1(v2) + ". The curve is steeper on the side of the losses.", draw(g, p) { const k = curve(g, { u: g.seg(p, 0, 0.45) }), u = g.seg(p, 0.45, 0.65), w = g.seg(p, 0.65, 0.9); [[150, v1, "s3", u, 1], [-100, v2, "s8", w, -1]].forEach(([x, y, c, al, s]) => { g.line([[k.X(x), k.y0], [k.X(x), k.Y(y)]], { color: c, lw: 1.6, dash: [4, 4], fill: null }); if (al > 0) { g.dot(k.X(x), k.Y(y), 6, { tone: c, alpha: al }); g.chip(k.X(x) + (s > 0 ? 0 : -14), k.Y(y) + (s > 0 ? -18 : 0), (s > 0 ? "+" : "") + f1(y), { tone: c, alpha: al, align: s > 0 ? "center" : "right" }); } }); g.text(k.X(-158), k.y0 - 12, "losses", { size: 12, align: "left", color: "ink2" }); g.text(k.X(158), k.y0 + 14, "gains", { size: 12, align: "right", color: "ink2" }); } },
+    { how: 3, title: "How the chances feel", dur: 4.5, text: "The chances get weights too. A half counts as " + wg.toFixed(2) + " for the gain and " + wl.toFixed(2) + " for the loss. Small chances are inflated instead: 1 % would count as " + (100 * wt(0.01, false, 0.61)).toFixed(1) + " %.", draw(g, p) { const x0 = g.W * 0.3, mw = g.W * 0.5; [["win, 50 %", 0.5, wg, "s3"], ["lose, 50 %", 0.5, wl, "s8"], ["for comparison: 1 %", 0.01, wt(0.01, false, 0.61), "s4"]].forEach(([t, q, w, c], i) => { const y = 38 + i * (g.H - 60) / 3, u = g.seg(p, 0.1 + 0.25 * i, 0.4 + 0.25 * i), z = q + (w - q) * u; g.text(x0 - 12, y + 14, t, { size: 13, align: "right", bold: true, max: x0 - 18 }); g.box(x0, y, mw, 28, { stroke: "axis", fill: "surface", r: 4 }); g.box(x0, y, Math.max(3, mw * z), 28, { fill: c, stroke: c, alpha: 0.7, r: 4 }); g.line([[x0 + mw * q, y - 5], [x0 + mw * q, y + 33]], { color: "ink", lw: 2 }); g.text(x0 + mw + 10, y + 14, (100 * z).toFixed(i === 2 ? 1 : 0) + " %", { size: 13, align: "left", bold: true }); }); g.text(x0, g.H - 12, "black mark: the real chance", { size: 12, align: "left", color: "ink2" }); } },
+    { how: 4, title: "Add up and choose", dur: 5, text: "Gain: " + wg.toFixed(2) + " × " + f1(v1) + " = +" + f1(wg * v1) + ". Loss: " + wl.toFixed(2) + " × " + f1(v2) + " = " + f1(wl * v2) + ". Together " + f1(V) + ", less than the 0 of not betting. The bet is refused although it pays 25 on average.", draw(g, p) { const y = g.H * 0.62, cx = g.W / 2, s = Math.min(1.5, g.H * 0.36 / 62), t = g.seg(p, 0.55, 0.95), u = g.seg(p, 0.05, 0.3), w = g.seg(p, 0.3, 0.55), ang = 0.13 * t, len = Math.min(190, g.W * 0.3), dy = Math.sin(ang) * len; g.line([[cx - len, y + dy], [cx + len, y - dy]], { color: "ink2", lw: 5 }); g.line([[cx, y], [cx - 22, y + 42], [cx + 22, y + 42]], { color: "axis", lw: 2, fill: "axis", close: true });
+      const hA = wg * v1 * s * u, hB = -wl * v2 * s * w; g.box(cx + len - 60, y - dy - hA - 3, 60, Math.max(2, hA), { tone: "s3", text: u > 0.8 ? "+" + f1(wg * v1) : null, size: 14 }); g.box(cx - len, y + dy - hB - 3, 60, Math.max(2, hB), { tone: "s8", text: w > 0.8 ? f1(wl * v2) : null, size: 14 }); g.text(cx + len - 30, y + 28, "gain", { size: 12.5, color: "ink2" }); g.text(cx - len + 30, y + 46, "loss", { size: 12.5, color: "ink2" }); g.chip(cx, 24, "total " + f1(V) + ": no bet", { tone: "s8", alpha: g.seg(p, 0.85, 1) }); } },
+    { how: 5, title: "Move the reference point", dur: 6, text: "Two problems from 1979. You get 1,000 and may add 500 for sure or flip for 1,000: 84 % took the sure 500. Or you get 2,000 and must give up 500 for sure or flip for losing 1,000: 69 % gambled. Both offer the same end states: 1,500 for sure, or 1,000 or 2,000.", draw(g, p) { const x0 = g.W * 0.12, x1 = g.W * 0.88, XX = (m) => x0 + (x1 - x0) * (m - 800) / 1400; [[1000, "s3", "given 1,000: a gain of 500 or a flip for 1,000", "84 % play safe", 0.27], [2000, "s8", "given 2,000: a loss of 500 or a flip for 1,000", "69 % gamble", 0.74]].forEach(([ref, c, t, r, fy], i) => { const y = g.H * fy, u = g.seg(p, 0.05 + 0.42 * i, 0.3 + 0.42 * i), w = g.seg(p, 0.3 + 0.42 * i, 0.47 + 0.42 * i); g.text(x0, y - 48, t, { size: 13, bold: true, align: "left", max: g.W * 0.56 }); g.chip(x1, y - 48, r, { tone: c, align: "right", alpha: w }); g.line([[x0, y], [x1, y]], { color: "axis", lw: 2 }); [1000, 1500, 2000].forEach((m) => { g.dot(XX(m), y, m === ref ? 9 : 5, { tone: m === ref ? "s7" : "ink2" }); g.text(XX(m), y + 22, m.toLocaleString("en-US"), { size: 12, color: "ink2" }); }); g.arrow(XX(ref), y - 12, XX(1500), y - 12, { p: u, color: c, lw: 4, head: 13 }); }); } },
+  ];
+  L.flow({ title: "Watch a bet being judged", steps, height: (w) => Math.max(270, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

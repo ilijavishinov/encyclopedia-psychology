@@ -10,7 +10,7 @@
 
   G("levels of analysis|level of analysis", "Describing one behaviour at several complementary levels at once: biological (genes, hormones, brain), psychological (thoughts, memories, habits), social and cultural.", "what-is-psychology");
   G("biopsychosocial model|biopsychosocial", "George Engel's 1977 view that health and behaviour arise from biological, psychological and social factors acting together, not from one of them alone.", "what-is-psychology");
-  G("availability heuristic", "Judging how common or likely something is by how easily examples come to mind; vivid or recent cases make events seem more frequent than they are.", "what-is-psychology");
+  G("availability heuristic", "Judging how common or likely something is by how easily examples come to mind; vivid or recent cases make events seem more frequent than they are.", "availability-representativeness");
   G("hindsight bias|knew-it-all-along effect", "After learning an outcome, people overestimate how predictable it was (\"I knew it all along\"); one of the best-replicated biases in judgment.", "what-is-psychology");
   G("behaviourism|behaviorism", "The school of psychology, founded by John B. Watson in 1913, that studies only observable behaviour and how it is shaped by the environment, not inner mental states.", "what-is-psychology");
   G("cognitive revolution", "The shift in the 1950s and 1960s back to studying the mind (memory, attention, language, reasoning) as information processing that can be tested with experiments.", "what-is-psychology");
@@ -163,6 +163,47 @@
   G("memory span", "The longest list of items (digits, letters, words) that a person can repeat back in the right order, usually defined as the length recalled correctly half of the time.", "working-memory");
   G("phonological similarity effect", "Lists of similar-sounding items (B, V, P or man, cap, map) are harder to recall in order than lists of dissimilar ones, a sign that the items are stored as sounds.", "working-memory");
   G("subvocal rehearsal|silent rehearsal", "Repeating items silently to oneself to keep them in mind; in the working-memory model it refreshes fading traces in the phonological loop.", "working-memory");
+
+  G("forgetting curve", "How the chance of recalling something falls with time since learning: fast at first, then ever more slowly; first measured by Hermann Ebbinghaus in the 1880s.", "spacing-testing");
+  G("spacing effect|distributed practice|spaced practice", "The same amount of study leads to better long-term memory when it is spread over separate sessions than when it is packed together.", "spacing-testing");
+  G("testing effect|retrieval practice", "Recalling something from memory strengthens it more than studying it again for the same time, especially when the final test is days or weeks away.", "spacing-testing");
+  G("savings method|method of savings", "Ebbinghaus's way to measure memory: how much less time or how many fewer repetitions are needed to learn the same material again.", "spacing-testing");
+  G("expanding schedule|expanding schedules", "A review plan in which each gap is longer than the one before, for example 1, 3, 7 and 14 days.", "spacing-testing");
+
+  G("problem space|state space", "All states a problem can be in, together with the moves that lead from one to another; solving the problem means finding a path from the start to the goal.", "problem-solving");
+  G("heuristic", "A rule of thumb that finds a good answer quickly and with little search, but without a guarantee that the answer is right.", "problem-solving");
+  G("algorithm", "A step-by-step rule that is guaranteed to give the solution if it is followed correctly and long enough.", "problem-solving");
+  G("means-ends analysis", "A problem-solving heuristic: find the biggest difference between where you are and the goal, and work on a move that removes it, setting subgoals when that move is blocked.", "problem-solving");
+  G("subgoal", "An intermediate goal you must reach before the main goal becomes possible.", "problem-solving");
+  G("hill climbing|difference reduction", "Always choosing the step that makes the situation look most like the goal; it fails when the way leads through states that look worse.", "problem-solving");
+  G("functional fixedness", "Seeing an object only in its usual role, which hides other uses that would solve the problem, such as a tack box used as a shelf.", "problem-solving");
+  G("Einstellung effect|mental set", "The tendency to keep using a method that worked before, even when a simpler one is available.", "problem-solving");
+  G("Tower of Hanoi", "A puzzle published in 1883: move a stack of disks to another peg, one disk at a time, never placing a larger disk on a smaller one.", "problem-solving");
+  G("incubation effect", "A better chance of solving a problem after setting it aside for a while; small on average, with d of about 0.3.", "problem-solving");
+  G("General Problem Solver", "A computer program begun in 1957 by Allen Newell, Cliff Shaw and Herbert Simon that solved puzzles by comparing states with goals and setting subgoals.", "problem-solving");
+
+  G("prospect theory", "Kahneman and Tversky's description of risky choice: outcomes are judged as gains or losses from a reference point, losses usually weigh more, and small chances are overweighted.", "prospect-theory");
+  G("reference point", "The level that counts as zero when an outcome is judged as a gain or a loss, often what you have now or what you expected.", "prospect-theory");
+  G("loss aversion", "The tendency for a loss to weigh more than an equal gain; how strong it is, and when it appears at all, is debated.", "prospect-theory");
+  G("expected utility|expected utility theory", "The classic rule for risky choices: weigh the usefulness of each possible final state by its probability and choose the option with the highest total.", "prospect-theory");
+  G("reflection effect", "The mirror pattern of risk attitudes: people tend to avoid risk when gains are likely and to seek it when losses are likely.", "prospect-theory");
+  G("probability weighting|decision weight", "The way felt chances differ from stated ones: small probabilities count for too much and large ones for too little in choices between described options.", "prospect-theory");
+  G("framing effect", "A change in choice caused only by describing the same outcomes differently, for example as gains or as losses.", "prospect-theory");
+
+  G("representativeness heuristic", "Judging how probable something is by how well it matches a typical picture of the group, often without asking how common the group is.", "availability-representativeness");
+  G("conjunction fallacy|conjunction rule", "Judging that two things together are more probable than one of them alone, which is impossible: a part cannot be more probable than the whole.", "availability-representativeness");
+  G("base rate|base rates", "How common something is in general, before any evidence about the single case, for example the share of blue cabs in a city.", "availability-representativeness");
+  G("base-rate neglect|base rate neglect", "Giving too little weight to how common something is when judging a single case with a description or a piece of evidence.", "availability-representativeness");
+  G("Bayes' rule|Bayes' theorem|Bayes rule", "The rule for updating a probability: the odds after the evidence are the odds before it times the strength of the evidence.", "availability-representativeness");
+  G("cognitive bias|cognitive biases", "A systematic error in judgment that shows up in the same direction in many people, as opposed to random mistakes.", "availability-representativeness");
+
+  G("James-Lange theory|James–Lange", "The view that an emotional feeling is the perception of one's own bodily changes: we are afraid because we tremble, not the other way round.", "emotion-theories");
+  G("Cannon-Bard theory|Cannon–Bard", "The view that the brain starts the emotional feeling and the bodily reaction at the same time, so that neither causes the other.", "emotion-theories");
+  G("two-factor theory of emotion|two-factor theory|Schachter-Singer theory", "The view that an emotion needs bodily arousal, which sets its strength, and a label taken from the situation, which sets its kind; its classic experiment has not replicated well.", "emotion-theories");
+  G("appraisal|appraisals", "The quick, often unconscious judgment of what an event means for you: is it good or bad, who caused it, and can you cope?", "emotion-theories");
+  G("bodily arousal|physiological arousal", "How strongly the body is activated: faster heart, deeper breathing, sweating, tense muscles.", "emotion-theories");
+  G("misattribution of arousal|misattribution", "Taking arousal that comes from one source, such as exercise, coffee or fear, for a reaction to something else.", "emotion-theories");
+  G("facial feedback hypothesis|facial feedback", "The idea that one's own facial expression influences what one feels; the effect exists but is small.", "emotion-theories");
 
   window.GLOSSARY = out;
 })();

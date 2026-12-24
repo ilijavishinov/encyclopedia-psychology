@@ -84,6 +84,21 @@ window.TOPICS = [
   { slug: "working-memory", cat: "mem", year: 1974, title: "Working memory and the phonological loop",
     who: "Alan Baddeley and Graham Hitch (1974); Baddeley, Thomson and Buchanan (1975)", paper: "Working memory (The Psychology of Learning and Motivation, vol. 8, 1974)",
     blurb: "A small workspace with parts: an inner voice keeps words alive by repeating them, which is why long words are harder to hold and why saying \"the, the, the\" wipes out the difference." },
+  { slug: "spacing-testing", cat: "mem", year: 2006, title: "Spacing and retrieval practice",
+    who: "Hermann Ebbinghaus (1885), Nicholas Cepeda and colleagues (2006), Henry Roediger and Jeffrey Karpicke (2006)", paper: "H. L. Roediger and J. D. Karpicke, Test-enhanced learning, Psychological Science 17 (2006)",
+    blurb: "The same study time lasts far longer when it is spread over days and spent recalling the material instead of rereading it." },
+  { slug: "problem-solving", cat: "lang", year: 1972, title: "Problem solving",
+    who: "Karl Duncker (1935), Allen Newell and Herbert Simon (1972)", paper: "A. Newell and H. A. Simon, Human Problem Solving (1972)",
+    blurb: "Solving a problem is a search through a space of possible states; good shortcuts guide the search, and habits can hide the way out." },
+  { slug: "prospect-theory", cat: "jdm", year: 1979, title: "Prospect theory and loss aversion",
+    who: "Daniel Kahneman and Amos Tversky (1979, 1992)", paper: "D. Kahneman and A. Tversky, Prospect theory: an analysis of decision under risk, Econometrica 47 (1979)",
+    blurb: "We judge outcomes as gains or losses from a reference point, usually feel losses more than equal gains, and give small chances too much weight." },
+  { slug: "availability-representativeness", cat: "jdm", year: 1974, title: "Availability and representativeness",
+    who: "Amos Tversky and Daniel Kahneman (1973, 1974)", paper: "A. Tversky and D. Kahneman, Judgment under uncertainty: heuristics and biases, Science 185 (1974)",
+    blurb: "We often judge how likely something is by how easily examples come to mind or by how well it fits a stereotype; quick, useful, and sometimes far off." },
+  { slug: "emotion-theories", cat: "emo", year: 1884, title: "What emotions are: the classic theories",
+    who: "William James (1884), Carl Lange (1885), Walter Cannon (1927), Stanley Schachter and Jerome Singer (1962)", paper: "W. James, What is an emotion?, Mind 9 (1884)",
+    blurb: "Do we tremble because we are afraid, or feel afraid because we tremble? Four theories put meaning, body and feeling in a different order." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

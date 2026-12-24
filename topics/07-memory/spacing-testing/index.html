@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing and retrieval practice</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="spacing-testing">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a path through tall grass. If you walk it ten times this afternoon, the grass springs back within weeks. If you walk it once every few days, each time when it has begun to close and you have to look for it, it turns into a lasting track. Memory behaves much the same way. Going over your notes five times in one evening feels smooth, but the smoothness is a poor sign: nothing had time to fade, so little was rebuilt. Two habits change this. <b>Spacing</b> means coming back after a gap. <b>Retrieval practice</b> means closing the book and trying to recall. Both feel harder, and both make memories last longer.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>You learn something. From that moment recall begins to fall, fast at first and then more slowly: the forgetting curve.</li>
+    <li>You come back after a gap, when the memory has partly faded but can still be found.</li>
+    <li>You recall it from memory before you look. The effortful success strengthens it more than another reading would.</li>
+    <li>You check the answer. What you failed to recall is learned again and does not stay lost.</li>
+    <li>The strengthened memory now fades more slowly, so the next gap can be longer.</li>
+    <li>The best gap depends on the test: the longer you want to remember, the longer the gaps should be, up to a point.</li>
+  </ol>
+</div>
+<h2>From Ebbinghaus to the classroom</h2>
+<p>In the early 1880s Hermann Ebbinghaus learned long lists of nonsense syllables, with himself as the only subject, and measured how much time he saved when he learned them again later. His book of 1885 gave psychology the <b>forgetting curve</b>, and it already noted that repetitions spread over several days work better than the same number packed together. Jaap Murre and Joeri Dros repeated the forgetting experiment in 2015: one person spent 70 hours learning and relearning lists after delays from 20 minutes to 31 days, and the curve came out much like the original.</p>
+<p>The advantage of spread-out study is called the <b>spacing effect</b>. In 2006 Nicholas Cepeda and colleagues collected 839 measurements from 317 experiments. They found that the gap and the delay until the test work together: the later the test, the longer the best gap. In a follow-up, 1,354 people learned 32 obscure facts, reviewed them after a gap of up to 105 days, and were tested 7 to 350 days after the review. Total practice was kept the same. For each delay, recall first rose with the gap and then slowly fell. The authors described the whole pattern with one formula:</p>
+$$ R(g,t) = A(g)\,(b\,t + 1)^{-r(g)}, \qquad A(g) = p + (1-p)\,e^{-a g}, \qquad r(g) = 1 + c\,\big(\ln(g+1) - d\big)^2 $$
+<span class="fx"><b>In words:</b> recall starts at the level $A$ right after the review and then falls as the test moves away. A longer gap lowers the starting level a little, because more was forgotten before the review. But it also changes how fast the memory fades: the fading rate $r$ is lowest at a gap of about a month and higher on both sides. Early tests are therefore won by short gaps, late tests by longer ones.<span class="sym">$R$ — share of facts recalled; $g$ — gap between the two sessions (days); $t$ — delay from the review to the test (days); fitted constants: $p = 0.760$, $a = 0.017$, $b = 0.011$ per day, $c = 0.092$, $d = 3.453$</span></span>
+<h2>Testing is not only measuring</h2>
+<p>Also in 2006, Henry Roediger and Jeffrey Karpicke let students read a short science passage. Some then read it again; others wrote down all they could remember, with no feedback. After five minutes, rereading looked better: 81 % against 75 % of the ideas. After two days the order had flipped, 54 % against 68 %, and after a week it was 42 % against 56 % ($d = 0.83$). In a second experiment, one group studied four times and another studied once and recalled three times. The rereaders were more confident that they would remember, and one week later they recalled 40 %, the self-testers 61 %. This is the <b>testing effect</b>, also called retrieval practice.</p>
+<p>The lab adds many sessions to the picture with a simple simulated learner. Each fact has a stability: the larger it is, the more slowly the fact fades.</p>
+$$ P(t) = \Big(1 + \frac{t}{S}\Big)^{-0.8}, \qquad S_{\text{new}} = S\,\big(1 + G\,(1 - P) + h\big) $$
+<span class="fx"><b>In words:</b> the chance of recalling a fact falls with time, slowly if its stability is high. A successful session multiplies the stability. The bonus is largest when recall had become difficult, and it is larger for recalling than for rereading. A fact that has already slipped away earns no bonus: with rereading or feedback it starts again from the beginning, without feedback it is lost.<span class="sym">$P$ — chance of recall; $t$ — days since the last session; $S$ — stability (days), 8 at the start for an average fact; $G$ — bonus for difficulty, 12 for self-testing and 5 for rereading; $h$ — fixed bonus, 0.4 for self-testing and 0 for rereading</span></span>
+<h2>What holds up, and how big the effects are</h2>
+<ul>
+  <li><b>Both effects are among the most robust in psychology.</b> They have been found for words, facts, texts and skills, in laboratories and in classrooms, by many independent teams over more than a century.</li>
+  <li><b>Spacing.</b> In the study of 1,354 people, the best gap improved recall over no gap by 10 % at a test after 7 days, 59 % after 35 days, 111 % after 70 days and 77 % after 350 days. These are relative gains; the average effect was $d = 1.1$. Of the gaps tried, the best were 1, 11, 21 and 21 days.</li>
+  <li><b>Testing against restudy.</b> A meta-analysis of 159 comparisons (Christopher Rowland, 2014) found an average advantage of $g = 0.50$, with a 95 % interval from 0.42 to 0.58, larger when people had to recall than when they only recognised the answer. There were signs of some publication bias.</li>
+  <li><b>In real classrooms.</b> A meta-analysis of 222 studies with 48,478 students (Chunliang Yang and colleagues, 2021) found that quizzes raise achievement by $g = 0.50$. The comparison is often with doing nothing extra, so part of the gain is simply more contact with the material.</li>
+  <li><b>What is less settled.</b> Whether gaps should grow (expanding schedules) or stay equal matters much less than spacing at all. The explanation is also open: ease of retrieval, varied contexts and reminding all fit part of the data. Facts and procedures are studied far more than deep understanding.</li>
+</ul>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"If it feels easy, I know it."</b> Rereading makes a text familiar, and familiarity is easily mistaken for knowledge. In a survey of 177 college students, most said they reread their notes, and few tested themselves (Karpicke and colleagues, 2009).</li>
+  <li><b>"Cramming does not work."</b> It works for tomorrow. In the first experiment above, rereading won after five minutes. It fails for next month.</li>
+  <li><b>"Tests only measure."</b> Each act of recall changes the memory it measures. Low-stakes self-tests give this benefit without marks or stress.</li>
+  <li><b>"There is one perfect gap."</b> There is not. As a rough guide, the best gap was about 20 to 40 % of a delay of one week, but only 5 to 10 % of a delay of one year.</li>
+</ul></div>
+<p>Spacing also matters in <a href="../../06-learning/classical-conditioning/index.html">classical conditioning</a>. The store that keeps a fact alive for seconds while you rehearse it is a different system: see <a href="../../07-memory/working-memory/index.html">working memory</a>. What $d$ and $g$ mean is explained in <a href="../../02-statistics-measurement/effect-size-power/index.html">effect size and power</a>.</p>
+<p><b>About the model.</b> The upper chart is a <b>simulated learner</b>, not data. It follows the second formula for facts of five levels of difficulty. Its constants were chosen by hand so that it shows the known patterns, and its percentages are not predictions for you. The dashed learner does the same number of sessions with the same method, but all on the day of the last session, so both wait equally long for the test. The lower chart is the formula that Cepeda and colleagues fitted to real people. It describes the shape well but overstates the loss with no gap: for a test after 350 days it gives about 4 % against 19 % at the best gap, a much larger ratio than the measured gain of 77 %.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (four sessions, 3-day gaps, recall and check, test after 35 days): the spaced learner recalls 75 % of the facts, the learner who did all four sessions on one day 47 %.</li>
+  <li>Set the test to 1 day: 98 % against 96 %. For tomorrow's test, cramming is almost as good, which is why it is so tempting.</li>
+  <li>Back at 35 days, compare the methods. Rereading gives 52 %, recalling without ever checking 57 %. Now set the test to 5 minutes: rereading wins, 100 % against 69 %. The order flips with time, as in the 2006 experiment.</li>
+  <li>Choose recall and check again with a test after 350 days. Gaps of 3 days give 30 %; let each gap double and you get 37 %. Equal gaps of 10 days also give 37 %, but gaps of 60 days only 24 %: too much is forgotten in between.</li>
+</ul></div>
+<div class="refs">References: H. Ebbinghaus, "Über das Gedächtnis" (Duncker &amp; Humblot, 1885); J. M. J. Murre and J. Dros, "Replication and analysis of Ebbinghaus' forgetting curve", PLoS ONE 10, e0120644 (2015); N. J. Cepeda, H. Pashler, E. Vul, J. T. Wixted and D. Rohrer, "Distributed practice in verbal recall tasks: a review and quantitative synthesis", Psychological Bulletin 132, 354–380 (2006); N. J. Cepeda, E. Vul, D. Rohrer, J. T. Wixted and H. Pashler, "Spacing effects in learning: a temporal ridgeline of optimal retention", Psychological Science 19, 1095–1102 (2008); H. L. Roediger and J. D. Karpicke, "Test-enhanced learning: taking memory tests improves long-term retention", Psychological Science 17, 249–255 (2006); J. D. Karpicke and H. L. Roediger, "The critical importance of retrieval for learning", Science 319, 966–968 (2008); J. D. Karpicke, A. C. Butler and H. L. Roediger, "Metacognitive strategies in student learning", Memory 17, 471–479 (2009); J. Dunlosky, K. A. Rawson, E. J. Marsh, M. J. Nathan and D. T. Willingham, "Improving students' learning with effective learning techniques", Psychological Science in the Public Interest 14, 4–58 (2013); C. A. Rowland, "The effect of testing versus restudy on retention: a meta-analytic review of the testing effect", Psychological Bulletin 140, 1432–1463 (2014); C. Yang, L. Luo, M. A. Vadillo, R. Yu and D. R. Shanks, "Testing (quizzing) boosts classroom learning: a systematic and meta-analytic review", Psychological Bulletin 147, 399–435 (2021).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const DAY5 = 5 / 1440, TS = [DAY5, 1, 2, 7, 14, 35, 70, 180, 350], GS = [0, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90];
+const fmtT = (d) => (d < 0.5 ? "5 minutes" : d === 1 ? "1 day" : +d.toFixed(0) + " days"), S0 = 8, B = 0.8, MET = { study: { G: 5, h: 0 }, test: { G: 12, h: 0.4 }, feed: { G: 12, h: 0.4 } };
+const EASE = [-1.6, -0.8, 0, 0.8, 1.6].map((z) => Math.exp(0.6 * z)), EW = [0.09, 0.23, 0.36, 0.23, 0.09];
+const P = new L.Plot("#c", { height: 290, xlim: [0, 10], ylim: [0, 1.04], pad: { l: 50, b: 34, r: 14, t: 26 } });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, Math.log(106)], ylim: [0, 1], pad: { l: 50, b: 34, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  m: { type: "select", label: "what you do in each review", options: { feed: "recall, then check the answer", test: "recall, never check", study: "reread" }, value: "feed" },
+  n: { label: "sessions in total (the first is learning)", min: 2, max: 6, step: 1, value: 4 },
+  g: { label: "first gap", min: 0, max: GS.length - 1, step: 1, value: 3, fmt: (i) => (GS[i] === 0 ? "no gap" : fmtT(GS[i])) },
+  k: { label: "each gap grows by", min: 1, max: 3, step: 0.25, value: 1, fmt: (v) => (v === 1 ? "× 1 (equal gaps)" : "× " + v) },
+  T: { label: "test after the last session", min: 0, max: TS.length - 1, step: 1, value: 5, fmt: (i) => fmtT(TS[i]) },
+  btns: { type: "buttons", items: [{ label: "▶ Run the schedule", primary: true, id: "play" }] },
+}, () => { frac = 1; draw(); });
+let frac = 1;
+// simulated learner: for each difficulty level a list of [share, stability] states; stability 0 = lost
+const rec = (S, t) => (S > 0 ? (1 + t / S) ** -B : 0);
+const recall = (st, t) => L.sum(st.map((l, i) => EW[i] * L.sum(l.map(([q, S]) => q * rec(S, t)))));
+const fresh = () => EASE.map((e) => [[1, S0 * e]]);
+function review(st, gap, m) { const { G, h } = MET[m], dt = Math.max(gap, DAY5); return st.map((l, i) => { const out = new Map(), add = (q, S) => out.set(S, (out.get(S) || 0) + q);
+  l.forEach(([q, S]) => { if (S <= 0) { add(q, 0); return; } const p = rec(S, dt); add(q * p, S * (1 + G * (1 - p) + h)); add(q * (1 - p), m === "test" ? 0 : S0 * EASE[i]); }); return [...out].map(([S, q]) => [q, S]); }); }
+const times = (n, g, k) => { const ts = [0]; for (let i = 1; i < n; i++) ts.push(ts[i - 1] + g * k ** (i - 1)); return ts; };
+function states(ts, m) { const sts = [fresh()]; for (let i = 1; i < ts.length; i++) sts.push(review(sts[i - 1], ts[i] - ts[i - 1], m)); return sts; }
+const result = (n, g, k, m, T) => recall(states(times(n, g, k), m)[n - 1], T);
+// Cepeda et al. (2008): fitted retention surface
+const surf = (g, t) => (0.76 + 0.24 * Math.exp(-0.017 * g)) * (0.011 * t + 1) ** -(1 + 0.092 * (Math.log(g + 1) - 3.453) ** 2);
+const bestGap = (t) => { let b = 0; for (let g = 0; g <= 105; g += 0.5) if (surf(g, t) > surf(b, t)) b = g; return b; };
+function draw() {
+  const { m, n, k } = ui.v, g = GS[ui.v.g], T = TS[ui.v.T], ts = times(n, g, k), sts = states(ts, m), last = ts[n - 1], end = last + T, zero = states(times(n, 0, 1), m)[n - 1], now = end * frac;
+  P.setLimits([-end * 0.015, end * 1.015], [0, 1.04]); P.clear().axes({ xlabel: end < 1 ? "days since learning (test after 5 minutes)" : "days since learning", ylabel: "facts recalled", yfmt: (v) => Math.round(100 * v) + " %", yticks: [0, 0.25, 0.5, 0.75, 1] });
+  ts.forEach((t, i) => { if (t <= now + 1e-9) P.vline(t, { color: L.col("s3"), width: 1.2, dash: [3, 3] }); });
+  for (let i = 0; i < n; i++) { const a = ts[i], b = i < n - 1 ? ts[i + 1] : end, hi = Math.min(b, now); if (hi <= a) continue; const xs = L.linspace(0, 1, 60).map((u) => a + (hi - a) * u * u), ys = xs.map((x) => recall(sts[i], x - a));
+    if (i > 0 && a - ts[i - 1] > 0) P.line([a, a], [recall(sts[i - 1], a - ts[i - 1]), ys[0]], { color: L.col("s1"), width: 2.6 }); P.line(xs, ys, { color: L.col("s1"), width: 2.8 }); }
+  if (now > last) { const xs = L.linspace(0, 1, 60).map((u) => last + (now - last) * u * u); P.line(xs, xs.map((x) => recall(zero, x - last)), { color: L.col("s2"), width: 2.4, dash: [6, 4] }); }
+  const rs = recall(sts[n - 1], T), rc = recall(zero, T);
+  P.vline(end, { color: L.col("ink"), width: 1.6 }); P.text("test", P.X(end) - 4, 14, { px: true, size: 12, weight: 700, align: "right", color: L.col("ink") }); P.text(n + " sessions" + (g ? ", gaps " + ts.slice(1).map((t, i) => +(t - ts[i]).toFixed(1)).join(", ") + (n === 2 && g === 1 ? " day" : " days") : " without a gap"), P.X(0), 14, { px: true, size: 12, align: "left", color: L.col("ink2") });
+  if (frac >= 1) { P.dot(end, rs, { r: 5.5, color: L.col("s1") }); P.dot(end, rc, { r: 5.5, color: L.col("s2") }); }
+  // lower chart: the published surface
+  const tk = [0, 1, 3, 7, 21, 50, 105], sel = [7, 35, 70, 350]; P2.clear().axes({ xlabel: "gap (days)", ylabel: "facts recalled", xticks: tk.map((v) => Math.log(v + 1)), xfmt: (v) => String(Math.round(Math.exp(v) - 1)), yfmt: (v) => Math.round(100 * v) + " %", yticks: [0, 0.25, 0.5, 0.75, 1] });
+  const xs = L.linspace(0, Math.log(106), 90); sel.forEach((t, i) => { const on = t === T, c = L.series([0, 2, 3, 4][i]); P2.line(xs, xs.map((x) => surf(Math.exp(x) - 1, t)), { color: c, width: on ? 3.6 : 1.8 }); const b = bestGap(t); P2.dot(Math.log(b + 1), surf(b, t), { r: on ? 6 : 4.5, color: c }); P2.text(t + "-day test", Math.log(1.25), surf(0.25, t), { dy: -9, size: 11.5, weight: on ? 700 : 400, align: "left", color: L.col("ink") }); });
+  L.readout("#ro", { "your schedule, at the test": L.pct(rs, 0), "same sessions without gaps": L.pct(rc, 0), "gain from spacing": (rs >= rc ? "+" : "−") + Math.round(100 * Math.abs(rs - rc)) + " points", "learning to test": end < 1 ? fmtT(end) : +end.toFixed(1) + " days", "best single gap in the 2008 formula": T >= 1 ? bestGap(T).toFixed(0) + " days" : "–" });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "your schedule (simulated)", color: L.col("s1"), kind: "line" }, { label: "same sessions, no gaps (simulated)", color: L.col("s2"), kind: "dash" }, { label: "review", color: L.col("s3"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "two sessions: formula fitted to 1,354 people (2008)", color: L.col("ink2"), kind: "line" }, { label: "best gap", color: L.col("ink2"), kind: "dot" }]);
+const loop = L.loop((dt) => { frac = Math.min(1, frac + dt / 5); draw(); if (frac >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run the schedule", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (frac >= 1) frac = 0; });
+function init() { frac = 1; }
+
+// mechanism flow: one fact, reviewed at 3-day gaps with recall and feedback
+(() => {
+  const G3 = 3; let S = 8; const Ss = [8], Ps = []; for (let i = 0; i < 3; i++) { const p = rec(S, G3); Ps.push(p); S = S * (1 + 12 * (1 - p) + 0.4); Ss.push(S); }
+  const pc = (v) => Math.round(100 * v) + " %";
+  // curve picture: i0 = number of sessions done, u = how far the last stretch is drawn, tEnd = days on the axis
+  const pic = (g, o) => { const x0 = 56, x1 = g.W - 20, y0 = g.H - 36, y1 = 34, X = (d) => x0 + (x1 - x0) * d / o.tEnd, Y = (v) => y0 - (y0 - y1) * v;
+    g.line([[x0, y1 - 6], [x0, y0], [x1, y0]], { color: "axis", lw: 1.4 }); [0, 0.5, 1].forEach((v) => g.text(x0 - 8, Y(v), pc(v), { size: 11, align: "right", color: "ink2" }));
+    const step = o.tEnd > 20 ? 10 : 3; for (let d = 0; d <= o.tEnd; d += step) g.text(X(d), y0 + 14, d + (d === 0 ? " days" : ""), { size: 11, color: "ink2", align: d === 0 ? "left" : "center" });
+    const curve = (S, a, b, c, dash, lw = 2.6) => { const pts = L.linspace(0, 1, 40).map((u) => { const d = a + (b - a) * u; return [X(d), Y(rec(S, d - a))]; }); g.line(pts, { color: c, lw, dash }); return pts[39]; };
+    return { X, Y, curve, x0, x1, y0, y1 }; };
+  const steps = [
+    { how: 0, title: "Learning, then forgetting", dur: 4, text: "You learn a fact on day 0. An average fact in this toy has a stability of 8 days: after 3 days the chance to recall it has dropped to " + pc(Ps[0]) + ", after 12 days to " + pc(rec(8, 12)) + ".", draw(g, p) { const k = pic(g, { tEnd: 12 }), e = k.curve(8, 0, Math.max(0.05, 12 * g.seg(p, 0.05, 0.85)), "s1"); g.dot(e[0], e[1], 6, { tone: "s1" }); g.text(k.X(4), k.y1 + 8, "nobody reviews: the memory fades", { size: 12.5, bold: true, align: "left" }); } },
+    { how: 1, title: "Come back after a gap", dur: 4, text: "On day 3 you return. The fact is not gone, but it no longer comes at once: the chance of recall is " + pc(Ps[0]) + ". Straight after learning it would have been 100 %, and there would have been little to rebuild.", draw(g, p) { const k = pic(g, { tEnd: 12 }), e = k.curve(8, 0, 3, "s1"), u = g.seg(p, 0.2, 0.7); g.line([[k.X(3), k.y0], [k.X(3), k.y0 + (k.y1 - k.y0) * u]], { color: "s3", lw: 2, dash: [4, 4] }); g.dot(e[0], e[1], 6, { tone: "s1" }); g.chip(k.X(3) + 12, k.Y(Ps[0]) + 2, pc(Ps[0]) + " left", { tone: "s1", align: "left", alpha: u }); g.text(k.X(3) + 12, k.y0 - 22, "day 3: review", { size: 12.5, bold: true, align: "left", color: "s3", alpha: u }); } },
+    { how: 2, title: "Recall before you look", dur: 5, text: "You close the book and try to remember. Success after a real search raises the stability from 8 to " + Ss[1].toFixed(0) + " days. In this toy, reading the answer instead would raise it only to " + (8 * (1 + 5 * (1 - Ps[0]))).toFixed(0) + " days.", draw(g, p) { const w = Math.min(170, g.W * 0.27), y = g.H * 0.22, xs = [g.W * 0.04, (g.W - w) / 2, g.W * 0.96 - w], u = g.seg(p, 0.1, 0.35), v = g.seg(p, 0.4, 0.65), b = g.seg(p, 0.65, 1);
+      g.box(xs[0], y, w, 58, { tone: "ink2", text: "question", sub: "book closed", size: 13 }); g.box(xs[1], y, w, 58, { tone: "s1", text: "search memory", sub: "takes effort", size: 13, alpha: 0.35 + 0.65 * u }); g.box(xs[2], y, w, 58, { tone: "s3", text: "found it", sub: "memory is rebuilt", size: 13, alpha: 0.35 + 0.65 * v });
+      g.arrow(xs[0] + w + 4, y + 29, xs[1] - 4, y + 29, { p: u, color: "s1", lw: 2.4 }); g.arrow(xs[1] + w + 4, y + 29, xs[2] - 4, y + 29, { p: v, color: "s3", lw: 2.4 });
+      const x0 = g.W * 0.3, mw = g.W * 0.52, st = 8 * (1 + 5 * (1 - Ps[0])); [["before", 8, "ink2"], ["after rereading", st, "s2"], ["after recalling", Ss[1], "s1"]].forEach(([t, s, c], i) => { const yy = g.H * 0.58 + i * 30; g.text(x0 - 10, yy + 9, t, { size: 12.5, align: "right" }); const L1 = mw * s / Ss[1] * (i ? b : 1); g.box(x0, yy, Math.max(3, L1), 18, { fill: c, stroke: c, alpha: 0.8, r: 3 }); g.text(x0 + L1 + 8, yy + 9, s.toFixed(0) + " days", { size: 12, align: "left", bold: true, alpha: i ? b : 1 }); }); } },
+    { how: 3, title: "Check the answer", dur: 4.5, text: "Of 100 such facts, about " + Math.round(100 * Ps[0]) + " come back and get stronger. The other " + Math.round(100 * (1 - Ps[0])) + " do not. Checking the answer teaches them again; without the check they would be lost.", draw(g, p) { const n = 100, cols = 20, sz = Math.min(20, (g.W - 80) / cols), x0 = (g.W - cols * sz) / 2, y0 = 44, ok = Math.round(100 * Ps[0]), u = g.seg(p, 0.05, 0.4), v = g.seg(p, 0.5, 0.95); g.text(g.W / 2, 22, "100 facts on day 3", { size: 13, bold: true });
+      for (let i = 0; i < n; i++) { const x = x0 + (i % cols + 0.5) * sz, y = y0 + (Math.floor(i / cols) + 0.5) * sz, hit = i < ok; g.dot(x, y, sz * 0.36, { tone: hit ? "s1" : v > (i - ok + 1) / (n - ok + 1) ? "s3" : "s8", alpha: hit ? 0.25 + 0.75 * u : 1 }); }
+      const yy = y0 + 5 * sz + 30; g.chip(g.W * 0.27, yy, ok + " recalled: stronger", { tone: "s1" }); g.chip(g.W * 0.73, yy, v < 0.5 ? (n - ok) + " not recalled" : (n - ok) + " learned again", { tone: v < 0.5 ? "s8" : "s3" }); g.text(g.W / 2, yy + 36, "without checking, the second group stays lost", { size: 12, color: "ink2", alpha: v }); } },
+    { how: 4, title: "Each review slows the fading", dur: 6, text: "Reviews on days 3, 6 and 9 raise the stability from 8 to " + Ss.slice(1).map((s) => s.toFixed(0)).join(", then ") + " days. The curve gets flatter each time: 3 days later the chance is " + pc(Ps[0]) + ", " + pc(Ps[1]) + " and " + pc(Ps[2]) + ". The later reviews are easy and multiply the stability by less, so the next gaps can be longer.", draw(g, p) { const k = pic(g, { tEnd: 40 }), now = 40 * g.seg(p, 0.02, 0.92); k.curve(8, 0, 40, "ink2", [4, 4], 1.6); g.text(k.x1 - 4, k.Y(rec(8, 40)) + 16, "never reviewed", { size: 11.5, align: "right", color: "ink2" });
+      for (let i = 0; i < 4; i++) { const a = 3 * i, b = i < 3 ? 3 * (i + 1) : 40; if (now <= a) break; k.curve(Ss[i], a, Math.min(b, now), "s1"); if (i < 3 && now > b) { g.line([[k.X(b), k.Y(rec(Ss[i], 3))], [k.X(b), k.Y(1)]], { color: "s1", lw: 2.6 }); g.dot(k.X(b), k.y0 - 4, 4, { tone: "s3" }); } } if (now > 38) g.text(k.x1 - 4, k.Y(rec(Ss[3], 31)) + 18, "reviewed on days 3, 6, 9", { size: 11.5, align: "right", bold: true, color: "s1" }); } },
+    { how: 5, title: "The best gap depends on the test", dur: 5, text: "For two sessions, the formula fitted to 1,354 people puts the best gap at " + [7, 35, 70, 350].map((t) => bestGap(t).toFixed(0)).join(", ") + " days for tests after 7, 35, 70 and 350 days. The gap grows, but its share of the delay shrinks to about " + Math.round(100 * bestGap(350) / 350) + " %. For the 7-day test the curve is almost flat; among the gaps really tried, 1 day was best.", draw(g, p) { const T4 = [7, 35, 70, 350], x0 = g.W * 0.2, mw = g.W * 0.56; g.text(g.W / 2, 22, "best gap between two sessions", { size: 13, bold: true }); T4.forEach((t, i) => { const u = g.seg(p, 0.05 + 0.2 * i, 0.3 + 0.2 * i), y = 50 + i * (g.H - 80) / 4, b = bestGap(t), w = mw * b / 24; g.text(x0 - 10, y + 13, "test after " + t + " days", { size: 12, align: "right", max: x0 - 14 }); g.box(x0, y, Math.max(3, w * u), 26, { fill: "s1", stroke: "s1", alpha: 0.8, r: 4 }); g.text(x0 + w * u + 8, y + 13, b.toFixed(0) + " days (" + Math.round(100 * b / t) + " % of the delay)", { size: 12, align: "left", bold: true, alpha: u }); }); } },
+  ];
+  L.flow({ title: "Watch a memory being rebuilt", steps, height: (w) => Math.max(270, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
