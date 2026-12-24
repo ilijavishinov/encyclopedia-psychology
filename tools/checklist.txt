@@ -3,7 +3,7 @@
 
 ## Foundations: what psychology is and how it finds out
 What psychology is and why common sense is not enough | psychology is the science of mind and behaviour, explained at biological, mental, social and cultural levels, and it needs data because vivid anecdotes and hindsight mislead | what-is-psychology
-From philosophy to the first laboratory | how questions from Aristotle, Descartes and Locke became measurable when Wundt opened his Leipzig lab, and what structuralism and functionalism tried to do
+From philosophy to the first laboratory | how questions from Aristotle, Descartes and Locke became measurable when Wundt opened his Leipzig lab, and what structuralism and functionalism tried to do | history-first-lab
 Schools and perspectives | behaviourism, psychoanalysis, Gestalt, humanistic, cognitive, biological and sociocultural views and the biopsychosocial synthesis, as different questions about the same behaviour
 Theories, hypotheses and operational definitions | how a vague idea becomes a falsifiable prediction, and how the choice of measure (self-report, heart rate, behaviour) changes what a study can find
 Observation and case studies | naturalistic and laboratory observation, observer effects, coding schemes and why two observers must agree
@@ -232,7 +232,7 @@ Addiction | substance use disorders, learning and incentive-sensitisation models
 ADHD | attention and impulsivity as dimensions, reaction-time variability, and diagnosis trends
 Autism | the autism spectrum, how criteria and awareness raised recorded prevalence, and the retracted vaccine claim
 Personality disorders | enduring patterns that cause distress, borderline personality disorder and the ICD-11 dimensional model
-How therapies are tested | randomised trials, control conditions, dropout, common factors and what "evidence-based" means
+How therapies are tested | randomised trials, control conditions, dropout, common factors and what "evidence-based" means | therapy-evidence
 Cognitive behavioural therapy | the cognitive model, thought records and behavioural experiments
 Exposure therapy and inhibitory learning | how facing fears gradually builds new safety learning, and why variety and dropping safety behaviours help
 Other therapy approaches | behavioural activation, ACT, DBT, psychodynamic, humanistic, family and group therapy, and what evidence supports each
@@ -247,7 +247,7 @@ Human error and safety systems | slips, lapses and mistakes, and the Swiss chees
 Vigilance | why watch-keepers miss rare signals after the first half hour
 Learning science in education | desirable difficulties and retrieval practice in class, and why matching teaching to "learning styles" has no support
 Growth mindset in school | what mindset interventions claim and the evidence that effects are small and depend on context
-Eyewitness identification | why mistaken identification drives wrongful convictions, and how double-blind lineups and initial confidence help
+Eyewitness identification | why mistaken identification drives wrongful convictions, and how double-blind lineups and initial confidence help | eyewitness-lineups
 Lie detection and false confessions | why people and polygraphs detect lies poorly, and how interrogation produces false confessions
 Sport psychology and the hot hand | choking under pressure, imagery, and the hot hand that was "debunked" and then partly revived
 Environmental psychology and the commons | the tragedy of the commons, how norms and communication help, and restorative environments

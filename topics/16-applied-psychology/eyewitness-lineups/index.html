@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyewitness identification</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="eyewitness-lineups">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You wait for a friend at a busy station. A stranger with the same coat and the same walk comes towards you, and for a second you are sure it is her. Your memory did not lie. It held a rough sketch, and the stranger fitted the sketch better than anybody else around. A witness who looks at a police lineup is in the same spot. Somebody in the row always looks <i>most</i> like the memory, even when the right person is not there. The danger is picking the best match instead of a true match.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The witness sees the crime, often briefly and in bad light. A sketchy memory stays behind.</li>
+    <li>The police place one suspect among five others, the <b>fillers</b>, who fit the same description. The suspect may be innocent.</li>
+    <li>The lineup is run by somebody who does not know who the suspect is. They say: "The person may or may not be here."</li>
+    <li>The witness compares each face with the memory and picks the best match, if it feels strong enough. Otherwise nobody is picked.</li>
+    <li>The witness says at once, in their own words, how sure they are. This is written down or filmed.</li>
+    <li>Later praise, news and retelling make witnesses surer. Confidence in the courtroom says little.</li>
+  </ol>
+</div>
+<h2>What went wrong in real cases</h2>
+<p>Behind each number here is a person who lost years of life, and often a family and a victim who were given the wrong answer. The Innocence Project counted 375 people in the United States who were cleared by DNA tests between 1989 and 2020. In 69 % of these cases a witness had pointed at the wrong person. In 32 % of those misidentification cases, two or more witnesses had picked the same innocent person. On average, the 375 people had served 14 years. Most of these witnesses did not lie. They were mistaken.</p>
+<p>These cases do not tell us how often witnesses err in general. They are a special group: serious crimes in which testable DNA was left and kept.</p>
+<h2>Gary Wells (1978) → a new way to ask the question</h2>
+<p>Gary Wells sorted the causes of error into two boxes. <b>Estimator variables</b>, such as light, distance or fear, can only be estimated afterwards. <b>System variables</b>, such as who stands in the lineup and what the officer says, are in the hands of the justice system. Those can be repaired before the error happens. Today's rules for lineups grew out of this idea.</p>
+<h2>A lineup is a signal detection problem</h2>
+<p>Every face in the row gives the witness a feeling of familiarity. We treat it as a number, the <b>match strength</b>. This is the picture from <a href="../../04-sensation-perception/signal-detection/index.html">signal detection theory</a>: the guilty person's face is stronger on average, but the curves overlap.</p>
+$$ x_{\text{guilty}} \sim N(m,\,1) \qquad x_{\text{innocent}},\ x_{\text{filler}} \sim N(0,\,1) $$
+<span class="fx"><b>In words:</b> faces that the witness has never seen scatter around zero. The face from the crime scatters around a higher value. The better the memory, the greater the distance. In a fair lineup an innocent suspect is just one more unfamiliar face.<span class="sym">$x$ — match strength (no unit); $m$ — memory strength, the distance between the two curves in standard deviations; $N(m, 1)$ — bell curve with centre $m$ and spread 1</span></span>
+$$ P(\text{suspect picked}) = \int_{c}^{\infty} \varphi(x - \mu)\,\Phi(x)^5\,dx $$
+<span class="fx"><b>In words:</b> the suspect is picked when two things happen together. The suspect's match must pass the witness's bar, and all five fillers must be weaker. Good fillers protect an innocent suspect, because they draw many of the wrong picks. Police know that a filler is innocent, so such an error is noticed.<span class="sym">$c$ — the bar for picking anybody; $\mu$ — average strength of the suspect ($m$ if guilty, 0 if innocent); $\varphi$ — bell curve; $\Phi(x)$ — chance that one filler is weaker than $x$; the 5 stands for five fillers</span></span>
+<h2>How sure is sure?</h2>
+<p>For a long time courts were told that confidence says little about accuracy. Then John Wixted and Gary Wells (2017) went through three decades of studies and separated good lineups from bad ones. Their result has two halves:</p>
+<ul>
+  <li><b>First test, fair lineup, no influence, immediate statement:</b> confidence and accuracy go strongly together in adults, and highly confident picks of the suspect are "remarkably accurate". A field study with real witnesses in Houston agrees.</li>
+  <li><b>If any of these conditions fails,</b> even high confidence can be badly wrong. In an experiment with 8,925 people, unfair lineups lowered accuracy at every level of confidence.</li>
+</ul>
+$$ P(\text{guilty} \mid \text{picked}) = \frac{b\,H}{b\,H + (1 - b)\,F} $$
+<span class="fx"><b>In words:</b> of all suspects who are picked, which share is really guilty? It depends on the quality of the memory test, and also on how often the police put the right person in the lineup in the first place. This is <a href="../../09-judgment-decisions/availability-representativeness/index.html">the base rate</a> at work.<span class="sym">$b$ — share of lineups in which the suspect is guilty; $H$ — chance that a guilty suspect is picked; $F$ — chance that an innocent suspect is picked (both can be taken for one level of confidence)</span></span>
+<h2>What is still debated</h2>
+<ul>
+  <li><b>Confidence in a single case.</b> James Sauer, Matthew Palmer and Neil Brewer (2019) accept the pattern for the average. They warn against reading it into one case: a court often cannot know whether the lineup was fair. Shari Berkowitz and colleagues (2022) add that witnesses with high first confidence are also wrong under many conditions, and that its role in the DNA cases has been overstated. There is broad agreement that confidence in court is a poor guide.</li>
+  <li><b>All at once or one by one?</b> Showing faces one after another was long advised. Later work with <a href="../../04-sensation-perception/signal-detection/index.html">ROC curves</a> found the simultaneous lineup equal or better at telling guilty from innocent. By 2016 up to 30 % of US police agencies had adopted the one-by-one method.</li>
+</ul>
+<h2>What helps</h2>
+<ul>
+  <li><b>Double-blind.</b> In one experiment with 234 pairs of witnesses and lineup officers, a picked suspect was twice as strong evidence of guilt when the officer did not know who the suspect was. Knowing did most harm when the instructions were biased as well.</li>
+  <li><b>No praise.</b> "Good, you identified the suspect" makes people remember having been sure all along. A summary of 20 articles puts the rise in remembered certainty at $d = 0.98$, a <a href="../../02-statistics-measurement/effect-size-power/index.html">large effect</a>. A later meta-analysis with 7,000 participants confirms that the effect is large.</li>
+  <li><b>Test only once.</b> A face from the first lineup looks familiar in the second, even if the person is innocent. The courtroom, too, is a repeated test.</li>
+  <li><b>Evidence first.</b> A panel of six leading researchers (2020) gives nine recommendations. One is to have real grounds for suspecting somebody before placing them in a lineup. Another is to film the whole procedure.</li>
+</ul>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"I will never forget that face."</b> Strong emotion does not turn memory into a photograph.</li>
+  <li><b>"Two witnesses cannot both be wrong."</b> They can, if the same innocent person resembles the culprit or stands out in the same lineup.</li>
+  <li><b>"Eyewitnesses are useless."</b> No. A careful first test with a fair lineup carries real information. Like a fingerprint, memory evidence can be spoiled by the way it is collected.</li>
+</ul></div>
+<p><b>About the model.</b> The witnesses are <b>simulated</b>. We chose the bar for picking (1.4) and the steps to medium (2.0) and high confidence (2.6); they are not fitted to data. An innocent suspect who stands out gains the full amount, a guilty one half, because the right face matches the memory anyway. A hint from the officer strengthens the suspect's match whether guilty or not. Praise lifts every confidence statement by one step. Real witnesses differ in how they use the words "very sure". The percentages in the lab must not be applied to a real case.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li><b>A fair lineup.</b> At the start a guilty suspect is picked in 48 % of the lineups, an innocent one in 6.6 %. Look at the lowest picture: 80 % of the picks with low confidence are right, 91 % with medium and 97 % with high confidence.</li>
+  <li><b>Let the suspect stand out.</b> Set "stands out" to 1.0. The guilty are picked more often (66 %), but the innocent far more often: 29.7 % instead of 6.6 %. Accuracy falls at every level, even at high confidence (from 97 % to 83 %).</li>
+  <li><b>Hints.</b> Back to fair, now set the hints to 1.0. The innocent suspect is again picked in 29.7 % of the lineups. Only 49 % of the picks with low confidence are right: a coin toss.</li>
+  <li><b>Praise.</b> Back to 0 hints, ask for confidence after the praise. Not one pick changes, but "high confidence" now means 93 % and "medium" 80 %. The words have lost part of their information.</li>
+  <li><b>Arrest on thin evidence.</b> Ask at once again and lower the share of guilty suspects to 20 %. The lineup is as fair as before, yet only 64 % of the picked suspects are guilty, and 88 % among the highly confident picks.</li>
+</ul></div>
+<div class="refs">References: G. L. Wells, "Applied eyewitness-testimony research: System variables and estimator variables", Journal of Personality and Social Psychology 36, 1546–1557 (1978); J. T. Wixted and G. L. Wells, "The relationship between eyewitness confidence and identification accuracy: a new synthesis", Psychological Science in the Public Interest 18, 10–65 (2017); J. T. Wixted and others, "Estimating the reliability of eyewitness identifications from police lineups", PNAS 113, 304–309 (2016); J. D. Sauer, M. A. Palmer and N. Brewer, "Pitfalls in using eyewitness confidence to diagnose the accuracy of an individual identification decision", Psychology, Public Policy, and Law 25, 147–165 (2019); S. R. Berkowitz and others, "Convicting with confidence? Why we should not over-rely on eyewitness confidence", Memory 30, 10–15 (2022); M. F. Colloff, K. A. Wade and D. Strange, "Unfair lineups make witnesses more likely to confuse innocent and guilty suspects", Psychological Science 27, 1227–1239 (2016); L. Mickes, H. D. Flowe and J. T. Wixted, "Receiver operating characteristic analysis of eyewitness memory", Journal of Experimental Psychology: Applied 18, 361–376 (2012); S. M. Greathouse and M. B. Kovera, "Instruction bias and lineup presentation moderate the effects of administrator knowledge on eyewitness identification", Law and Human Behavior 33, 70–82 (2009); N. K. Steblay, G. L. Wells and A. B. Douglass, "The eyewitness post identification feedback effect 15 years later", Psychology, Public Policy, and Law (2014), and a slide summary of the earlier meta-analysis on the website of the US National Academies; J. T. Wixted and others, "Test a witness's memory of a suspect only once", Psychological Science in the Public Interest 22, 1S–18S (2021); G. L. Wells and others, "Policy and procedure recommendations for the collection and preservation of eyewitness identification evidence", Law and Human Behavior 44, 3–36 (2020); Innocence Project, "DNA exonerations in the United States (1989–2020)".</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div><canvas id="c3"></canvas><div id="leg3"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const BAR = [1.4, 2.0, 2.6], NAMES = ["low", "medium", "high"], NW = 3000;
+const P = new L.Plot("#c", { height: 200, xlim: [-3, 6], ylim: [0, 0.5], pad: { l: 16, b: 34, t: 24, r: 12 } });
+const P2 = new L.Plot("#c2", { height: 120, xlim: [0, 100], ylim: [0, 2], pad: { l: 118, b: 34, t: 8, r: 16 } });
+const P3 = new L.Plot("#c3", { height: 220, xlim: [-0.4, 2.4], ylim: [0, 105], pad: { l: 48, b: 34, t: 24, r: 16 } });
+const ui = L.controls("#ctl", {
+  m: { label: "memory strength (standard deviations)", min: 0.5, max: 3, step: 0.1, value: 1.5, fmt: (v) => v.toFixed(1) },
+  out: { label: "how much the suspect stands out", min: 0, max: 1.5, step: 0.1, value: 0, fmt: (v) => (v ? v.toFixed(1) : "0 (fair)") },
+  hint: { label: "hints from the officer", min: 0, max: 1, step: 0.1, value: 0, fmt: (v) => (v ? v.toFixed(1) : "0 (blind)") },
+  base: { label: "lineups in which the suspect is guilty", min: 0.1, max: 0.9, step: 0.05, value: 0.5, fmt: (v) => Math.round(100 * v) + " %" },
+  ask: { type: "select", label: "confidence is asked", options: { now: "at once", later: "after \"Good, you got him\"" }, value: "now" },
+  btns: { type: "buttons", items: [{ label: "▶ Question witnesses", primary: true, id: "play" }, { label: "One witness", id: "one", onClick: () => { loop.stop(); if (seen >= NW) seen = 0; seen++; draw(); } }] },
+}, () => { compute(); seen = NW; draw(); });
+let M = null, FAIR = null, W = [], seen = NW;
+// exact lineup probabilities by integration; s = average strength of the suspect, bars = confidence criteria
+function lineup(s, bars) {
+  const f = (x) => L.normPdf(x, s, 1) * Math.pow(L.normCdf(x, 0, 1), 5), top = 9;
+  const pick = bars.map((lo, k) => (k + 1 < bars.length && bars[k + 1] <= lo ? 0 : L.integrate(f, lo, k + 1 < bars.length ? bars[k + 1] : top, 120)));
+  const filler = 5 * L.integrate((x) => L.normPdf(x, 0, 1) * Math.pow(L.normCdf(x, 0, 1), 4) * L.normCdf(x, s, 1), bars[0], top, 160);
+  return { pick, sus: L.sum(pick), filler, none: 1 - L.sum(pick) - filler };
+}
+function model(m, out, hint, base, later) {
+  const bars = later ? [BAR[0], BAR[0], BAR[1]] : BAR;      // praise lifts every statement by one step
+  const g = lineup(m + out / 2 + hint, bars), i = lineup(out + hint, bars);
+  return { g, i, right: g.pick.map((h, k) => { const a = base * h, b = (1 - base) * i.pick[k]; return a + b > 1e-9 ? a / (a + b) : null; }), all: base * g.sus / (base * g.sus + (1 - base) * i.sus) };
+}
+function compute() {
+  const v = ui.v, R = L.Random(77), later = v.ask === "later";
+  M = model(v.m, v.out, v.hint, v.base, later); FAIR = model(v.m, 0, 0, v.base, false);
+  W = L.range(NW).map(() => {
+    const guilty = R.u() < v.base, x = [R.n() + (guilty ? v.m + v.out / 2 : v.out) + v.hint]; for (let k = 0; k < 5; k++) x.push(R.n());
+    const j = L.argmax(x), c = x[j] >= BAR[2] ? 2 : x[j] >= BAR[1] ? 1 : x[j] >= BAR[0] ? 0 : -1;
+    return { guilty, x, j: c < 0 ? -1 : j, c: c < 0 ? -1 : later ? Math.min(2, c + 1) : c };
+  });
+}
+function draw() {
+  const v = ui.v, w = W[Math.max(0, seen - 1)], cg = L.col("s8"), ci = L.col("s1"), cf = L.col("ink2"), later = v.ask === "later";
+  P.clear().axes({ xlabel: "match with the memory", yticks: [], grid: false });
+  const mg = v.m + v.out / 2 + v.hint, mi = v.out + v.hint;
+  P.fnArea((x) => L.normPdf(x, mg, 1), -3, 6, { color: cg, alpha: 0.12 }).fn((x) => L.normPdf(x, mg, 1), { color: cg, width: 2.5 });
+  P.fnArea((x) => L.normPdf(x, mi, 1), -3, 6, { color: ci, alpha: 0.12 }).fn((x) => L.normPdf(x, mi, 1), { color: ci, width: 2.5 });
+  P.fn((x) => L.normPdf(x, 0, 1), { color: cf, width: 2, dash: [5, 4] });
+  BAR.forEach((b, k) => { P.vline(b, { color: L.col("ink"), width: k ? 1 : 2, dash: k ? [3, 3] : null }); });
+  P.text("no pick", BAR[0], 0.5, { dx: -6, dy: -10, align: "right", size: 11.5, color: L.col("ink2") });
+  ["low", "med.", "high confidence"].forEach((s, k) => P.text(s, BAR[k], 0.5, { dx: 3, dy: -10, size: 11.5, color: L.col("ink2") }));
+  w.x.forEach((x, k) => P.dot(L.clamp(x, -2.95, 5.95), 0.02, { r: k ? 4 : 6, color: k ? cf : w.guilty ? cg : ci }));
+  if (w.j >= 0) P.marker(L.clamp(w.x[w.j], -2.95, 5.95), 0.02, { r: 10, color: L.col("ink") });
+  P2.clear().axes({ xlabel: "out of 100 lineups", yticks: [], grid: false });
+  [["suspect innocent", M.i, 0, ci], ["suspect guilty", M.g, 1, cg]].forEach(([s, r, y, c]) => {
+    let x0 = 0;
+    [[r.sus, c, 0.85], [r.filler, L.col("s4"), 0.7], [r.none, L.col("neutral"), 0.8]].forEach(([p, col, al]) => { P2.rect(x0, y + 0.14, x0 + 100 * p, y + 0.86, { color: col, alpha: al }); if (p > 0.05) P2.text(Math.round(100 * p) + "", x0 + 50 * p, y + 0.5, { align: "center", baseline: "middle", size: 12, weight: 600 }); x0 += 100 * p; });
+    P2.text(s, 0, y + 0.5, { dx: -8, align: "right", baseline: "middle", size: 12, color: c, weight: 600 });
+  });
+  P3.clear().axes({ xlabel: "", ylabel: "picked suspects who are guilty (%)", xticks: [] });
+  NAMES.forEach((s, k) => P3.text(s + " confidence" + (later && !k ? "" : ": " + Math.round(100 * M.right[k]) + " %"), k, 0, { dy: 18, align: "center", size: 12 }));
+  P3.line([0, 1, 2], FAIR.right.map((r) => 100 * r), { color: cf, width: 2, dash: [5, 4] });
+  const pts = M.right.map((r, k) => [k, r]).filter((p) => p[1] != null && !(later && p[0] === 0)).map((p) => [p[0], 100 * p[1]]);
+  P3.polyline(pts, { color: L.col("s7"), width: 2.5 });
+  const n = [0, 0, 0], ok = [0, 0, 0];
+  for (let k = 0; k < seen; k++) { const q = W[k]; if (q.j === 0) { n[q.c]++; if (q.guilty) ok[q.c]++; } }
+  n.forEach((t, k) => { if (!t) return; const r = 100 * ok[k] / t; P3.dot(k, r, { r: 6, color: L.col("s2") }); P3.text(ok[k] + " of " + t, k, r, { dx: 0, dy: r > 25 ? 20 : -16, align: "center", size: 12 }); });
+  P3.text(seen + " simulated witnesses questioned", -0.4, 105, { dx: 2, dy: -10, size: 12, color: L.col("ink2") });
+  const f = (x) => (100 * x).toFixed(0) + " %";
+  L.readout("#ro", { "guilty suspect picked": f(M.g.sus), "innocent suspect picked": (100 * M.i.sus).toFixed(1) + " %", "picked suspects who are guilty": f(M.all), "… among highly confident picks": f(M.right[2]) });
+}
+[P, P2, P3].forEach((p) => { p.ondraw = draw; });
+L.legend("#leg", [{ label: "guilty suspect", color: L.col("s8"), kind: "line" }, { label: "innocent suspect", color: L.col("s1"), kind: "line" }, { label: "fillers", color: L.col("ink2"), kind: "dash" }, { label: "the six faces for the latest witness (circle = pick)", color: L.col("ink2"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "guilty suspect picked", color: L.col("s8"), kind: "box" }, { label: "innocent suspect picked", color: L.col("s1"), kind: "box" }, { label: "filler picked", color: L.col("s4"), kind: "box" }, { label: "nobody picked", color: L.col("neutral"), kind: "box" }]);
+L.legend("#leg3", [{ label: "this lineup, exact", color: L.col("s7"), kind: "line" }, { label: "simulated witnesses", color: L.col("s2"), kind: "dot" }, { label: "same memory, fair, blind, asked at once", color: L.col("ink2"), kind: "dash" }]);
+let acc = 0;
+const loop = L.loop((dt) => {
+  if (seen >= NW) { seen = 0; acc = 0; }
+  acc += dt * (seen < 8 ? 2 : seen < 200 ? 40 : 700);
+  while (acc >= 1 && seen < NW) { acc -= 1; seen++; }
+  draw(); if (seen >= NW) return false;
+});
+L.playButton(ui.els.play, loop, ["▶ Question witnesses", "⏸ Pause"]);
+function init() { seen = NW; compute(); }
+
+// mechanism flow: one witness, two possible lineups
+(() => {
+  // face shapes: width, hair style, brow, mouth, beard
+  const F = [[0.80, 1, 0, 0, 1], [0.74, 0, 1, 1, 1], [0.86, 2, 0, 0, 1], [0.78, 1, 1, 0, 1], [0.84, 0, 0, 1, 1], [0.76, 2, 1, 0, 1]], CULP = [0.79, 1, 0, 0, 1];
+  const face = (g, x, y, r, f, o = {}) => {
+    const c = g.ctx, tone = o.color || "ink", col = g.c(tone); c.save(); c.globalAlpha = o.alpha ?? 1; c.lineWidth = Math.max(1.4, r / 14); c.strokeStyle = col; c.fillStyle = g.a(tone, 0.08);
+    c.beginPath(); c.ellipse(x, y, r * f[0], r, 0, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = g.a(tone, 0.55); c.beginPath();                                              // hair
+    if (f[1] === 0) c.ellipse(x, y - r * 0.72, r * f[0] * 0.78, r * 0.32, 0, Math.PI, 0); else if (f[1] === 1) c.ellipse(x, y - r * 0.62, r * f[0] * 0.92, r * 0.48, 0, Math.PI, 0); else c.ellipse(x - r * 0.1, y - r * 0.66, r * f[0] * 0.9, r * 0.42, -0.18, Math.PI, 0);
+    c.fill();
+    c.fillStyle = col; [-1, 1].forEach((s) => { c.beginPath(); c.arc(x + s * r * 0.3, y - r * 0.08, r * 0.07, 0, 7); c.fill(); c.beginPath(); c.moveTo(x + s * r * 0.17, y - r * (f[2] ? 0.28 : 0.25)); c.lineTo(x + s * r * 0.44, y - r * (f[2] ? 0.26 : 0.25)); c.stroke(); });
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x - r * 0.07, y + r * 0.2); c.lineTo(x + r * 0.05, y + r * 0.2); c.stroke();
+    c.beginPath(); c.moveTo(x - r * 0.2, y + r * 0.45); c.quadraticCurveTo(x, y + r * (f[3] ? 0.54 : 0.45), x + r * 0.2, y + r * 0.45); c.stroke();
+    if (f[4]) { c.fillStyle = g.a(tone, 0.3); c.beginPath(); c.ellipse(x, y + r * 0.62, r * f[0] * 0.62, r * 0.34, 0, 0, Math.PI); c.fill(); }
+    c.restore();
+  };
+  const S = 3, XG = [0.3, -0.6, 1.1, 2.7, 0.7, -0.2], XI = [0.3, -0.6, 1.1, 0.5, 1.6, -0.2];   // match strengths with a guilty / an innocent suspect in place 4
+  const cx = (g, k) => g.W * (0.1 + 0.16 * k), R0 = (g) => Math.min(g.W * 0.055, 34);
+  const row = (g, y, o = {}) => { for (let k = 0; k < 6; k++) { face(g, cx(g, k), y, R0(g), F[k], { alpha: o.a ? o.a(k) : 1 }); g.text(cx(g, k), y + R0(g) + 14, String(k + 1), { align: "center", size: 11.5, color: "ink2" }); } };
+  const bars = (g, X, p, tone) => { const y0 = g.H * 0.86, sc = g.H * 0.4 / 3.2 * 0.85; X.forEach((x, k) => { const u = g.seg(p, k * 0.07, k * 0.07 + 0.35), h = (x + 0.8) * sc * u; g.box(cx(g, k) - 13, y0 - h, 26, Math.max(1, h), { tone: k === S ? tone : "ink2" }); g.text(cx(g, k) + 17, Math.min(y0 - 4, y0 - h + (x > 1.4 && x < 2 ? 24 : 6)), x.toFixed(1).replace("-", "−"), { align: "left", size: 11, alpha: u }); }); const yb = y0 - (1.4 + 0.8) * sc; g.line([[g.W * 0.03, yb], [g.W * 0.97, yb]], { color: "s4", lw: 2, dash: [6, 4] }); g.text(g.W * 0.03, yb - 9, "bar for picking: 1.4", { align: "left", size: 11.5, color: "s4", bold: true }); };
+  const say = (g, x, y, s, tone, a, w) => { g.box(x - w / 2, y - 16, w, 32, { tone, alpha: a }); g.text(x, y, s, { align: "center", base: "middle", size: 12.5, bold: true, alpha: a, max: w - 10 }); };
+  const steps = [
+    { how: 0, title: "A short look", dur: 3.5, text: "The witness sees the culprit for a few seconds. What remains is a sketch: dark hair, a beard, roughly this shape of face.",
+      draw(g, p) { const r = Math.min(g.H * 0.24, 76), u = g.seg(p, 0.45, 0.9); face(g, g.W * 0.27, g.H * 0.46, r, CULP, { color: "s8" }); g.text(g.W * 0.27, g.H * 0.86, "what happened", { align: "center", size: 12.5, color: "s8", bold: true }); g.arrow(g.W * 0.42, g.H * 0.46, g.W * 0.57, g.H * 0.46, { p: g.seg(p, 0.2, 0.5), color: "ink2", lw: 2 }); for (let k = 0; k < 4; k++) face(g, g.W * 0.73 + (k % 2 ? 5 : -5), g.H * 0.46 + (k > 1 ? 4 : -4), r, [CULP[0] + (k - 1.5) * 0.05, 1, k % 2, 0, 1], { alpha: 0.28 * u }); g.text(g.W * 0.73, g.H * 0.86, "what memory keeps", { align: "center", size: 12.5, bold: true, alpha: u }); } },
+    { how: 1, title: "One suspect, five fillers", dur: 3.5, text: "The police suspect number 4 and add five people who fit the same description. Nobody stands out. Whether number 4 is guilty is what we do not know.",
+      draw(g, p) { row(g, g.H * 0.42, { a: (k) => (k === S ? 1 : g.seg(p, 0.2 + k * 0.08, 0.5 + k * 0.08)) }); g.ring(cx(g, S), g.H * 0.42, R0(g) + 7, { tone: "s1", lw: 2.5 }); g.text(cx(g, S), g.H * 0.42 - R0(g) - 20, "suspect", { align: "center", size: 12.5, bold: true, color: "s1" }); g.text(g.W / 2, g.H * 0.82, "the other five: fillers, known to be innocent", { align: "center", size: 12.5, color: "ink2", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 2, title: "A blind officer", dur: 3.5, text: "The officer does not know which number is the suspect, so no glance or tone can give a hint. The witness hears that the right person may not be there at all.",
+      draw(g, p) { row(g, g.H * 0.3); g.box(g.W * 0.08, g.H * 0.66, 116, 48, { tone: "s3", text: "officer", sub: "does not know" }); say(g, g.W * 0.64, g.H * 0.66 + 24, "\"The person may or may not be here.\"", "s3", g.seg(p, 0.3, 0.7), Math.min(300, g.W * 0.56)); } },
+    { how: 3, title: "If the suspect is guilty", dur: 4.5, text: "Each face gives a match with the memory. Number 4 reaches 2.7, far above the others and above the bar of 1.4. The witness picks number 4, and that is right.",
+      draw(g, p) { row(g, g.H * 0.18, { a: (k) => (p > 0.75 && k !== S ? 0.45 : 1) }); bars(g, XG, p, "s8"); if (p > 0.75) g.ring(cx(g, S), g.H * 0.18, R0(g) + 7, { tone: "s8", lw: 3 }); g.text(g.W / 2, g.H * 0.94, "match with the memory", { align: "center", size: 12, color: "ink2" }); } },
+    { how: 3, title: "If the suspect is innocent", dur: 4.5, text: "Now the real culprit is not in the row. Still, somebody matches best: number 5, a filler, with 1.6. It is a wrong pick, but the police know at once that it is wrong. Good fillers protect the innocent.",
+      draw(g, p) { row(g, g.H * 0.18, { a: (k) => (p > 0.75 && k !== 4 ? 0.45 : 1) }); bars(g, XI, p, "s1"); if (p > 0.75) g.ring(cx(g, 4), g.H * 0.18, R0(g) + 7, { tone: "s4", lw: 3 }); g.text(g.W / 2, g.H * 0.94, "match with the memory", { align: "center", size: 12, color: "ink2" }); } },
+    { how: 4, title: "How sure? Ask now", dur: 3.5, text: "A match of 1.6 is just over the bar, so an honest witness says \"not very sure\". A match of 2.7 gives \"very sure\". Right now the words still carry information.",
+      draw(g, p) { const y = g.H * 0.42, x0 = g.W * 0.1, x1 = g.W * 0.9, X = (v) => g.lerp(x0, x1, (v - 1) / 2.2); g.line([[x0, y], [x1, y]], { color: "axis", lw: 2 }); [[1.4, "low"], [2.0, "medium"], [2.6, "high"]].forEach(([v, s], k) => { g.line([[X(v), y - 12], [X(v), y + 12]], { color: "ink2", lw: 2 }); g.text((X(v) + (k < 2 ? X(v + 0.6) : x1)) / 2, y + 26, s, { align: "center", size: 12.5, color: "ink2" }); }); g.text((x0 + X(1.4)) / 2, y + 26, "no pick", { align: "center", size: 12.5, color: "ink2" }); [[1.6, "s4", "\"not very sure\"", 0.1], [2.7, "s8", "\"very sure\"", 0.45]].forEach(([v, c, s, t]) => { const a = g.seg(p, t, t + 0.3); g.dot(X(v), y, 8, { tone: c, alpha: a }); say(g, L.clamp(X(v), 62, g.W - 62), y - 50, s, c, a, 116); }); g.text(g.W / 2, g.H * 0.82, "written down or filmed, before anybody comments", { align: "center", size: 12.5, bold: true, alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 5, title: "What praise does", dur: 4.5, text: "\"Good, you got him!\" Now both witnesses are surer, and months later both sound certain in court. The difference between the weak and the strong memory can no longer be heard.",
+      draw(g, p) { const x0 = g.W * 0.16, x1 = g.W * 0.84, y = (v) => g.H * (0.76 - 0.56 * v), A = [0.25, 0.7, 0.88], B = [0.85, 0.95, 0.97], X = (k) => g.lerp(x0, x1, k / 2); g.line([[x0, g.H * 0.8], [x1, g.H * 0.8]], { color: "axis", lw: 1.5 }); ["at the lineup", "after praise", "in court"].forEach((s, k) => g.text(X(k), g.H * 0.9, s, { align: "center", size: 12.5, color: "ink2" })); [[A, "s4", "weak match"], [B, "s8", "strong match"]].forEach(([V, c, s], q) => { const u = p * 2, pts = [[X(0), y(V[0])]]; for (let k = 1; k < 3; k++) { const t = L.clamp(u - k + 1, 0, 1); if (t > 0) pts.push([g.lerp(X(k - 1), X(k), t), g.lerp(y(V[k - 1]), y(V[k]), t)]); } if (pts.length > 1) g.line(pts, { color: c, lw: 3 }); pts.forEach((t) => g.dot(t[0], t[1], 5, { tone: c })); g.text(X(0) + 8, y(V[0]) + (q ? -14 : 18), s, { align: "left", size: 12, bold: true, color: c }); }); g.text(g.W * 0.03, g.H * 0.08, "stated confidence ↑ (sketch)", { align: "left", size: 12, color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch one witness at a lineup", steps, height: (w) => Math.max(290, Math.min(370, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

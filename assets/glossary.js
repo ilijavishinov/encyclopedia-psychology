@@ -287,5 +287,28 @@
   G("behavioural activation|behavioral activation", "A treatment for depression in which people plan small, meaningful activities instead of waiting until they feel like it.", "depression");
   G("cognitive triad", "Aaron Beck's name for the dark view of oneself, the world and the future that is typical of depression.", "depression");
 
+  G("control condition|comparison condition", "What the comparison group of a trial receives instead of the tested treatment, for example a waiting list, usual care or an active treatment.", "therapy-evidence");
+  G("waiting-list control|waitlist control|waitlist", "A comparison group that gets the treatment only after the trial. It shows whether therapy beats waiting, but credits the method with attention and hope as well.", "therapy-evidence");
+  G("intention-to-treat analysis|intention-to-treat|intent-to-treat", "An analysis that counts every person in the group the lottery put them in, even if they left early.", "therapy-evidence");
+  G("common factors", "Ingredients shared by most therapies, such as a trusting relationship, a believable explanation and hope.", "therapy-evidence");
+  G("therapeutic alliance|working alliance", "How well client and therapist work together: their bond and their agreement on goals and tasks.", "therapy-evidence");
+  G("researcher allegiance", "A researcher's belief in one of the treatments being compared. It goes along with better results for that treatment.", "therapy-evidence");
+  G("evidence-based practice", "Combining the best available research with professional skill and the patient's characteristics, culture and wishes.", "therapy-evidence");
+
+  G("police lineup|identification lineup|photo lineup", "A test of a witness's memory: one suspect is shown together with several people known to be innocent.", "eyewitness-lineups");
+  G("fillers|lineup fillers", "The people in a lineup who are known to be innocent. They should fit the same description as the suspect.", "eyewitness-lineups");
+  G("estimator variable|estimator variables", "A condition that affects a witness's accuracy but that the justice system cannot control, such as light or distance.", "eyewitness-lineups");
+  G("system variable|system variables", "A condition that affects a witness's accuracy and that the justice system can control, such as how the lineup is run.", "eyewitness-lineups");
+  G("post-identification feedback|post-identification feedback effect", "A remark such as \"Good, you identified the suspect\" that makes witnesses surer afterwards, whether they were right or wrong.", "eyewitness-lineups");
+  G("simultaneous lineup|simultaneous lineups", "A lineup in which all faces are shown at once. In a sequential lineup they are shown one after another.", "eyewitness-lineups");
+
+  G("introspection", "Observing and describing one's own experience. Wundt accepted it only under strict experimental control.", "history-first-lab");
+  G("structuralism", "Titchener's programme of finding the simplest parts of conscious experience and how they combine.", "history-first-lab");
+  G("functionalism", "An early American school that asked what mental processes are for and how they help a living being to adapt.", "history-first-lab");
+  G("prior entry|law of prior entry", "The finding that something you attend to seems to happen slightly earlier than something you do not attend to.", "history-first-lab");
+  G("personal equation", "The steady difference between two observers who time the same event, first noticed by astronomers.", "history-first-lab");
+  G("subtraction method|subtractive method", "Measuring the duration of a mental step by comparing reaction times in a task with that step and one without it.", "history-first-lab");
+  G("complication experiment|complication clock", "Wundt's task of naming the place of a moving pointer at the moment a bell sounds.", "history-first-lab");
+
   window.GLOSSARY = out;
 })();

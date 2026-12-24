@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How therapies are tested</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="therapy-evidence">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>If you or somebody you know is struggling</b>Good help exists, and you do not have to understand research to ask for it. Talk to a doctor, a mental-health professional or somebody you trust. In a crisis call your local emergency number (for example 112 in the EU, 999 in the UK) or a crisis line (988 in the US by call or text). This page is education about how therapies are tested. It is not treatment advice, and nothing here is a reason to stop a therapy that you are in.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>You catch a cold, drink your grandmother's tea and feel better a week later. Was it the tea? A cold passes anyway, and being looked after feels good. To find out, you need people with the same cold who did <i>not</i> get the tea. Therapy research has the same puzzle. Many people improve after therapy, but some would have improved without it. So we never ask only "did they get better?" We ask "did they get better than similar people who got something else?" The answer then depends a lot on what that something else was.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>People with the same kind of problem agree to take part, and their symptoms are measured.</li>
+    <li>A lottery decides who gets which treatment. So the two groups start out alike, apart from chance.</li>
+    <li>One group gets the therapy. The other gets a comparison: a waiting list, usual care or another active treatment.</li>
+    <li>Some people leave early. A careful trial still counts everybody who started.</li>
+    <li>An assessor who does not know who got what measures the symptoms again.</li>
+    <li>The difference between the groups is the estimate. One trial is a single throw of the dice; many trials together show the pattern.</li>
+  </ol>
+</div>
+<h2>From a provocation to thousands of trials</h2>
+<p>In 1952 the psychologist Hans Eysenck claimed that there was no good evidence that psychotherapy works at all. Many patients, he said, recover without it. His figures were attacked, but the question was fair. It could not be answered by asking therapists or grateful patients, because neither can see what would have happened otherwise. In 1977 Mary Lee Smith and Gene Glass pooled the controlled studies of their time in one of the first <a href="../../02-statistics-measurement/replication-crisis/index.html">meta-analyses</a> and found a clear benefit. Since then the debate has moved from "does it work?" to "how much, compared with what, and for whom?"</p>
+$$ d = \frac{\bar{x}_T - \bar{x}_C}{s} $$
+<span class="fx"><b>In words:</b> take the average improvement in the therapy group, subtract the average improvement in the control group, and divide by the typical spread between people. The result has no unit, so trials with different questionnaires can be compared. A value of 0.2 is usually called small, 0.5 medium and 0.8 large (<a href="../../02-statistics-measurement/effect-size-power/index.html">more on effect sizes</a>).<span class="sym">$\bar{x}_T, \bar{x}_C$ — average improvement with therapy and in the control group; $s$ — standard deviation between people; $d$ — effect size</span></span>
+<h2>Compared with what?</h2>
+<p>The <b>control condition</b> decides which question a trial answers.</p>
+<ul>
+  <li><b>Waiting list.</b> The others get the therapy later. This asks: is therapy better than waiting? It credits the therapy with everything that comes along: attention, hope and a regular appointment. People on a list may even hold back from helping themselves. In a network meta-analysis of 49 trials, the odds of a response were 2.9 times as high with no treatment as on a waiting list. The authors warn that this did not hold up when they corrected for publication bias.</li>
+  <li><b>Usual care.</b> The others get what they would have got anyway. This is useful for health services, but usual care can mean a lot or almost nothing.</li>
+  <li><b>Active or placebo-like control.</b> The others also meet a kind listener, but without the ingredient that is being tested. This is the hardest test, and it asks: does <i>this method</i> add something?</li>
+</ul>
+<p>None of these is "the wrong one". A big effect against a waiting list and a small one against an active control can both be true for the same therapy.</p>
+<h2>Four ways to fool yourself</h2>
+$$ E[\hat d] \approx \delta + c + b_{\text{drop}} + b_{\text{rater}} $$
+<span class="fx"><b>In words:</b> what a trial finds on average is the effect of the method itself, plus whatever the design lets in. The attention term $c$ is zero when the control group gets the same attention. The dropout term is zero when everybody is counted. The rater term is zero when the assessor is blind.<span class="sym">$E[\hat d]$ — average result over many trials; $\delta$ — true effect of the method itself; $c$ — share of attention and hope; $b_{\text{drop}}$ — error from counting only those who stayed; $b_{\text{rater}}$ — error from hopeful assessors</span></span>
+<ul>
+  <li><b>Dropout.</b> About one client in five leaves therapy early: 19.7 % on average over 669 studies. If mostly those leave who are not getting better, the ones who stay look like a success. The remedy is an <b>intention-to-treat analysis</b>: everybody is counted in the group the lottery put them in.</li>
+  <li><b>Hopeful assessors.</b> In a therapy trial the patients and the therapists know who gets what. The assessor need not know. Asbjørn Hróbjartsson and colleagues (2013) looked at trials from all of medicine that had both kinds of assessor. Those who knew the groups gave effects that were larger by 0.23 standard deviations (95 % interval 0.06 to 0.40).</li>
+  <li><b>Small trials and empty drawers.</b> Small trials swing widely, and the disappointing ones are published less often.</li>
+  <li><b>Allegiance.</b> Researchers tend to find better results for the therapy they believe in. Over 30 meta-analyses the correlation was $r = 0.26$. This does not prove dishonesty; a good therapy also wins believers.</li>
+</ul>
+$$ 95\,\%\ \text{interval} \approx d \pm 1.96\,\sqrt{\frac{2}{n}} $$
+<span class="fx"><b>In words:</b> the smaller the groups, the wider the range of effects that fit the data. With 50 people per group the margin is about 0.39 on each side, larger than many real effects. Four times as many people halve it. A narrow interval does not repair a biased design: it only makes the wrong answer look certain.<span class="sym">$n$ — people in each group; $d$ — the effect found (the formula is good for small and medium effects)</span></span>
+<h2>What the evidence says</h2>
+<ul>
+  <li><b>Therapy helps.</b> For cognitive behavioural therapy (CBT) in depression, 409 trials with 52,702 patients give $g = 0.79$ against waitlist and usual care ($g$ is $d$ with a small correction).</li>
+  <li><b>But easy comparisons flatter it.</b> In 115 trials for adult <a href="../../15-mental-health/depression/index.html">depression</a> the few studies that met all eight quality criteria gave $d = 0.22$, the others 0.74. A later analysis went from $g = 0.70$ to 0.31 after correcting for several biases. The authors conclude that Eysenck was "probably wrong", yet that the effects are smaller than long believed.</li>
+  <li><b>It beats placebo in anxiety.</b> In 41 placebo-controlled trials CBT for <a href="../../15-mental-health/anxiety-disorders/index.html">anxiety and related disorders</a> reached $g = 0.56$, a medium effect.</li>
+  <li><b>Medicines are in the same range.</b> A review of 102 meta-analyses, leaving out weak comparisons, gives 0.34 for psychotherapies and 0.36 for medicines across the main disorders.</li>
+  <li><b>In people, not standard deviations:</b> two months into treatment for depression, 41 % had halved their symptoms with therapy, 17 % with usual care and 16 % on a waiting list. More than half of those in therapy did not reach that mark. Clear worsening was rarer with therapy: 5 %, against 12 to 13 %.</li>
+</ul>
+<h2>Is it the method or the relationship?</h2>
+<p>Different therapies often end up close together. CBT led other psychotherapies for depression by only $g = 0.06$. One explanation is <b>common factors</b>: things all good therapies share, such as a trusting working relationship, a believable explanation and hope. The quality of this <b>therapeutic alliance</b> goes along with better results ($r = 0.28$ over 295 studies). But this is a <a href="../../01-foundations-methods/correlation-causation/index.html">correlation</a>: people who start to feel better may also like their therapist more. A review by Pim Cuijpers and colleagues (2019) concludes that no factor, common or specific, has been proven to be the cause of change. The question is open.</p>
+<h2>What "evidence-based" means</h2>
+<p>It does not mean "guaranteed to work for you", and it does not mean following a manual blindly. The American Psychological Association adopted a policy in 2005 that names three parts: the best available research, the clinical skill of the professional, and the characteristics, culture and wishes of the patient. A trial speaks about averages. Which treatment fits a person is worked out together with a professional.</p>
+<div class="callout pro"><b>Job for a licensed professional</b>Diagnosing and treating a mental disorder belongs to trained and licensed people. This page explains how therapies are judged and gives no instructions for doing therapy. You may always ask a therapist what the treatment is called, what the research says about it, what else could be tried and how you will both notice whether it helps.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"I got better after it, so it works."</b> Perhaps. Symptoms go up and down, and people look for help at the worst moment, so many improve anyway.</li>
+  <li><b>"No evidence means it does not work."</b> It can also mean that nobody has tested it well.</li>
+  <li><b>"A small average effect means nobody gains much."</b> An average can hide some people who gain a lot and others who gain nothing.</li>
+</ul></div>
+<p><b>About the model.</b> All patients and trials in the lab are <b>simulated</b>. Each person improves by 0.4 standard deviations on their own, plus chance (standard deviation 1). Attention and hope add 0.3 in the therapy group and in the active control group; we chose this number, it is not measured. An assessor who knows the groups adds 0.23 to the therapy group, the figure from the review above. In the therapy group, people who improve little are more likely to leave. In the control group just as many leave, but by chance. Real people who leave are often hard to reach, so real trials must estimate the missing values. The lab simply knows them.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li><b>A weak design.</b> The lab opens with a real but small effect of 0.30. The 400 trials find 1.03 on average, more than three times as much. The coloured bar shows where the rest comes from.</li>
+  <li><b>A therapy that does nothing.</b> Set the true effect to 0. The average is still 0.72, and 88 % of the trials report a significant benefit of a method that has none.</li>
+  <li><b>Repair it step by step.</b> Stay at 0. A blind assessor brings the average down to 0.48. Counting everybody brings it to 0.31. The active control brings it to 0.01, and only 3 % of the trials raise a false alarm.</li>
+  <li><b>Honest, but too small.</b> Keep the three repairs and set the effect back to 0.3. The average is honest (0.31), but only 36 % of the trials with 50 people per group notice it. With 200 per group it is 85 %.</li>
+  <li><b>Size does not cure bias.</b> Leave 200 per group, go back to the waiting list and untick both boxes. Now the trials agree closely with each other, around 1.01. They are precise and wrong.</li>
+</ul></div>
+<div class="refs">References: H. J. Eysenck, "The effects of psychotherapy: an evaluation", Journal of Consulting Psychology 16, 319–324 (1952); M. L. Smith and G. V. Glass, "Meta-analysis of psychotherapy outcome studies", American Psychologist 32, 752–760 (1977); P. Cuijpers and others, "The effects of psychotherapy for adult depression are overestimated", Psychological Medicine 40, 211–223 (2010); P. Cuijpers and others, "Was Eysenck right after all?", Epidemiology and Psychiatric Sciences 28, 21–30 (2019); P. Cuijpers and others, "Cognitive behavior therapy vs. control conditions, other psychotherapies, pharmacotherapies and combined treatment for depression", World Psychiatry 22, 105–115 (2023); P. Cuijpers and others, "The effects of psychotherapies for depression on response, remission, reliable change, and deterioration", Acta Psychiatrica Scandinavica 144, 288–299 (2021); T. A. Furukawa and others, "Waiting list may be a nocebo condition in psychotherapy trials", Acta Psychiatrica Scandinavica 130, 181–192 (2014); J. K. Carpenter and others, "Cognitive behavioral therapy for anxiety and related disorders", Depression and Anxiety 35, 502–514 (2018); F. Leichsenring and others, "The efficacy of psychotherapies and pharmacotherapies for mental disorders in adults", World Psychiatry 21, 133–145 (2022); J. K. Swift and R. P. Greenberg, "Premature discontinuation in adult psychotherapy", Journal of Consulting and Clinical Psychology 80, 547–559 (2012); A. Hróbjartsson and others, "Observer bias in randomized clinical trials with measurement scale outcomes", CMAJ 185, E201–E211 (2013); T. Munder and others, "Researcher allegiance in psychotherapy outcome research", Clinical Psychology Review 33, 501–511 (2013); C. Flückiger and others, "The alliance in adult psychotherapy", Psychotherapy 55, 316–340 (2018); P. Cuijpers, M. Reijnders and M. J. H. Huibers, "The role of common factors in psychotherapy outcomes", Annual Review of Clinical Psychology 15, 207–231 (2019); APA Presidential Task Force on Evidence-Based Practice, "Evidence-based practice in psychology", American Psychologist 61, 271–285 (2006).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const T = 400, SELF = 0.4, ATT = 0.3, RATER = 0.23, LEAVE_NOISE = 2;
+const P = new L.Plot("#c", { height: 230, xlim: [0, 2], ylim: [-2.6, 4.2], pad: { l: 48, b: 26, t: 24, r: 12 } });
+const P2 = new L.Plot("#c2", { height: 104, xlim: [0, 1.8], ylim: [0, 1], pad: { l: 16, b: 34, t: 24, r: 16 } });
+const P3 = new L.Plot("#c3", { height: 190, xlim: [-0.6, 2], ylim: [0, 80], pad: { l: 48, b: 34, t: 24, r: 12 } });
+const ui = L.controls("#ctl", {
+  d: { label: "true effect of the method (standard deviations)", min: 0, max: 1, step: 0.1, value: 0.3, fmt: (v) => v.toFixed(1) },
+  ctrl: { type: "select", label: "control group gets", options: { wait: "a waiting list", active: "an active control (same attention)" }, value: "wait" },
+  drop: { label: "people who leave early", min: 0, max: 0.4, step: 0.05, value: 0.2, fmt: (v) => Math.round(100 * v) + " %" },
+  all: { type: "check", label: "count everybody who started", value: false },
+  blind: { type: "check", label: "assessor does not know the groups", value: false },
+  n: { label: "people per group", min: 20, max: 200, step: 10, value: 50, fmt: (v) => v },
+  btns: { type: "buttons", items: [{ label: "▶ Run 400 trials", primary: true, id: "play" }, { label: "Next trial", id: "one", onClick: () => { loop.stop(); cur = (cur + 1) % T; shown = Math.max(shown, cur + 1); draw(); } }] },
+}, () => { compute(); shown = T; draw(); });
+let est = [], cur = 0, shown = T, avg = 0;
+// one simulated trial; the seed is the trial's number, so the same people come back when a knob changes
+function trial(k) {
+  const v = ui.v, n = v.n, R = L.Random(1000 + k), out = Math.round(v.drop * n);
+  const arm = (th) => {
+    const ps = [];
+    for (let i = 0; i < n; i++) {
+      const e = R.n(), q = R.n(), j = R.u();
+      const y = SELF + e + (th || v.ctrl === "active" ? ATT : 0) + (th ? v.d : 0) + (th && !v.blind ? RATER : 0);
+      ps.push({ y, j, key: th ? -e + LEAVE_NOISE * q : q, left: false });
+    }
+    ps.slice().sort((a, b) => b.key - a.key).slice(0, out).forEach((p) => { p.left = true; });
+    const used = ps.filter((p) => v.all || !p.left).map((p) => p.y);
+    return { ps, m: L.mean(used), s2: L.variance(used, 1), k: used.length };
+  };
+  const a = arm(true), b = arm(false), s = Math.sqrt((a.s2 + b.s2) / 2), d = (a.m - b.m) / s;
+  const se = Math.sqrt(1 / a.k + 1 / b.k + d * d / (2 * (a.k + b.k)));
+  return { a, b, d, lo: d - 1.96 * se, hi: d + 1.96 * se, sig: (a.m - b.m) / (s * Math.sqrt(1 / a.k + 1 / b.k)) > 1.96 };
+}
+function compute() { est = L.range(T).map((k) => { const t = trial(k); return { d: t.d, sig: t.sig }; }); avg = L.mean(est.map((e) => e.d)); }
+function parts() {
+  const v = ui.v, z = v.drop > 0 ? L.normInv(v.drop) : -9;
+  return [["method itself", v.d, "s1"], ["attention and hope", v.ctrl === "wait" ? ATT : 0, "s4"],
+    ["leavers not counted", v.all || !v.drop ? 0 : L.normPdf(z, 0, 1) / (1 - v.drop) / Math.sqrt(1 + LEAVE_NOISE * LEAVE_NOISE), "s5"], ["hopeful assessor", v.blind ? 0 : RATER, "s8"]];
+}
+function draw() {
+  const v = ui.v, t = trial(cur), C = [L.col("s1"), L.col("s2")];
+  P.clear().axes({ ylabel: "improvement (SD)", xticks: [] });
+  P.hline(0, { color: L.col("ink2"), dash: [3, 3] });
+  [t.a, t.b].forEach((g, k) => {
+    const x = (p) => 0.5 + k + (p.j - 0.5) * 0.62, stay = g.ps.filter((p) => !p.left), left = g.ps.filter((p) => p.left);
+    P.points(stay.map((p) => [x(p), p.y]), { r: v.n > 100 ? 2.6 : 3.6, color: C[k], alpha: 0.75, ring: false });
+    left.forEach((p) => { if (v.all) P.dot(x(p), p.y, { r: 3, color: C[k], alpha: 0.75 }); P.marker(x(p), p.y, { r: 4, color: C[k] }); });
+    P.line([0.15 + k, 0.85 + k], [g.m, g.m], { color: L.col("ink"), width: 2.5 });
+    P.text(g.m.toFixed(2), 0.87 + k, g.m, { size: 12, weight: 600, baseline: "middle" });
+    P.text(k ? (v.ctrl === "wait" ? "waiting list" : "active control") : "therapy", 0.5 + k, -2.6, { align: "center", dy: 18, size: 12, color: C[k], weight: 600 });
+  });
+  P.text("Simulated trial no. " + (cur + 1) + ": one dot is one person", 0, 4.2, { dx: 2, dy: -10, size: 12, color: L.col("ink2") });
+  const pp = parts(); let x0 = 0;
+  P2.clear().axes({ xlabel: "expected result (effect size d)", yticks: [], grid: false });
+  pp.forEach(([, w, c]) => { if (w > 0.001) { P2.rect(x0, 0.12, x0 + w, 0.88, { color: L.col(c), alpha: 0.8 }); if (P2.sx(w) > 30) P2.text(w.toFixed(2), x0 + w / 2, 0.5, { align: "center", baseline: "middle", size: 12, weight: 600 }); x0 += w; } });
+  P2.text("What the average result is made of: total " + x0.toFixed(2), 0, 1, { dy: -9, size: 12, color: L.col("ink2") });
+  const h = L.histogram(est.slice(0, shown).map((e) => e.d), -0.6, 2, 52), top = Math.max(20, Math.max(...h.counts) * 1.18);
+  P3.setLimits([-0.6, 2], [0, top]);
+  P3.clear().axes({ xlabel: "effect found by each trial (d)", ylabel: "number of trials" });
+  P3.bars(h.centers, h.counts, h.width * 0.9, { color: L.col("s7"), alpha: 0.7 });
+  P3.vline(v.d, { color: L.col("s1"), width: 2.5 });
+  P3.vline(avg, { color: L.col("ink"), width: 2, dash: [5, 4] });
+  P3.dot(t.d, 0, { r: 5, color: L.col("s2") });
+  P3.text(shown + " simulated trials, same design", -0.6, top, { dx: 2, dy: -10, size: 12, color: L.col("ink2") });
+  L.readout("#ro", { "true effect": v.d.toFixed(2), "average of 400 trials": avg.toFixed(2), "this trial": t.d.toFixed(2), "its 95 % interval": t.lo.toFixed(2) + " to " + t.hi.toFixed(2), "trials that find a significant benefit": Math.round(100 * L.mean(est.map((e) => e.sig ? 1 : 0))) + " %" });
+}
+[P, P2, P3].forEach((p) => { p.ondraw = draw; });
+L.legend("#leg", [{ label: "therapy", color: L.col("s1"), kind: "dot" }, { label: "control", color: L.col("s2"), kind: "dot" }, { label: "ring: left early", color: L.col("ink2"), kind: "dot" }, { label: "average of those counted", color: L.col("ink"), kind: "line" }]);
+L.legend("#leg2", [{ label: "method itself = true effect", color: L.col("s1"), kind: "box" }, { label: "attention and hope", color: L.col("s4"), kind: "box" }, { label: "leavers not counted", color: L.col("s5"), kind: "box" }, { label: "hopeful assessor", color: L.col("s8"), kind: "box" }, { label: "average of 400 trials", color: L.col("ink"), kind: "dash" }, { label: "trial shown above", color: L.col("s2"), kind: "dot" }]);
+let acc = 0;
+const loop = L.loop((dt) => {
+  if (shown >= T) { shown = 0; acc = 0; }
+  acc += dt * (shown < 12 ? 4 : 90);
+  while (acc >= 1 && shown < T) { acc -= 1; shown++; }
+  cur = Math.max(0, shown - 1); draw();
+  if (shown >= T) return false;
+});
+L.playButton(ui.els.play, loop, ["▶ Run 400 trials", "⏸ Pause"]);
+function init() { cur = 0; shown = T; compute(); }
+
+// mechanism flow: a tiny trial with 20 people
+(() => {
+  const TH = [12, 10, 9, 9, 8, 7, 6, 4, 2, 1], CO = [8, 7, 6, 5, 4, 4, 3, 2, 1, 0], outT = [8, 9], outC = [1, 8];
+  const mean = L.mean, keep = (a, o) => a.filter((_, i) => !o.includes(i));
+  const mT = mean(TH), mC = mean(CO), kT = mean(keep(TH, outT)), kC = mean(keep(CO, outC));
+  const D0 = (mT - mC) / Math.sqrt((L.variance(TH, 1) + L.variance(CO, 1)) / 2), H0 = 1.96 * Math.sqrt(0.2 + D0 * D0 / 40);
+  const order = L.Random(5).shuffle(L.range(20));       // place in the crowd of person k
+  const crowd = (g, k) => [g.W / 2 + (order[k] % 5 - 2) * 44, g.H * 0.36 + Math.floor(order[k] / 5) * 34];
+  const seat = (g, k) => { const c = k < 10 ? 0 : 1, i = k % 10, cx = g.W * (c ? 0.75 : 0.25); return [cx + (i % 5 - 2) * Math.min(40, g.W * 0.07), g.H * 0.42 + Math.floor(i / 5) * 48]; };
+  const isOut = (k) => (k < 10 ? outT.includes(k) : outC.includes(k - 10));
+  const groups = (g, a = 1) => { [["therapy", "s1", 0.25], ["comparison", "s2", 0.75]].forEach(([s, c, x]) => { g.box(g.W * x - g.W * 0.21, g.H * 0.29, g.W * 0.42, g.H * 0.46, { tone: c, alpha: 0.35 * a }); g.text(g.W * x, g.H * 0.23, s, { align: "center", bold: true, color: c, size: 13, alpha: a }); }); };
+  const person = (g, k, pos, o = {}) => { g.dot(pos[0], pos[1], 11, { tone: o.tone || (k < 10 ? "s1" : "s2"), alpha: o.alpha ?? 1 }); if (o.val != null) g.text(pos[0], pos[1] + 22, "+" + o.val, { align: "center", size: 11, color: "ink", alpha: o.va ?? 1 }); };
+  const val = (k) => (k < 10 ? TH[k] : CO[k - 10]);
+  const steps = [
+    { how: 0, title: "Twenty people agree to take part", dur: 3, text: "They have the same kind of problem. Their symptoms are measured before anything starts.",
+      draw(g, p) { for (let k = 0; k < 20; k++) { const a = g.seg(p, k / 40, k / 40 + 0.4); person(g, k, crowd(g, k), { tone: "ink2", alpha: a }); } g.text(g.W / 2, g.H * 0.2, "20 people, measured once", { align: "center", size: 13, bold: true }); } },
+    { how: 1, title: "The lottery", dur: 4, text: "Chance alone puts ten people in each group. Nobody's hopes, looks or severity can steer it.",
+      draw(g, p) { groups(g, g.seg(p, 0, 0.3)); for (let k = 0; k < 20; k++) { const u = g.seg(p, 0.15 + 0.025 * order[k], 0.45 + 0.025 * order[k]), a = crowd(g, k), b = seat(g, k); person(g, k, [g.lerp(a[0], b[0], u), g.lerp(a[1], b[1], u)], { tone: u > 0.5 ? null : "ink2" }); } } },
+    { how: 2, title: "Two treatments", dur: 3.5, text: "One group gets the therapy. The other gets the comparison, here an active control with the same number of friendly meetings.",
+      draw(g, p) { groups(g); for (let k = 0; k < 20; k++) person(g, k, seat(g, k)); const n = Math.min(8, Math.ceil(p * 8)); [0.25, 0.75].forEach((x, c) => { for (let i = 0; i < 8; i++) g.box(g.W * x - 76 + i * 19, g.H * 0.83, 15, 15, { tone: c ? "s2" : "s1", alpha: i < n ? 1 : 0.2 }); g.text(g.W * x, g.H * 0.95, "week " + n + " of 8", { align: "center", size: 12, color: "ink2" }); }); } },
+    { how: 3, title: "Some leave early", dur: 4, text: "Two people leave each group. In the therapy group they are the two who improve least. They stay on the list and are measured too.",
+      draw(g, p) { groups(g); const u = g.seg(p, 0.2, 0.7); for (let k = 0; k < 20; k++) { const s = seat(g, k); person(g, k, s, { alpha: isOut(k) ? 1 - 0.65 * u : 1 }); if (isOut(k)) g.ring(s[0], s[1], 15, { tone: "s8", lw: 2 * u }); } g.text(g.W / 2, g.H * 0.88, "ringed: left early, still counted", { align: "center", size: 12, color: "s8", alpha: u }); } },
+    { how: 4, title: "A blind assessor measures again", dur: 4, text: "The assessor sees people, not groups, and notes how many points each has improved.",
+      draw(g, p) { groups(g, 0.6); const x = g.lerp(0.02, 0.98, p) * g.W; for (let k = 0; k < 20; k++) { const s = seat(g, k), seen = s[0] < x; person(g, k, s, { tone: "ink2", val: val(k), va: seen ? 1 : 0 }); if (isOut(k)) g.ring(s[0], s[1], 15, { tone: "s8", lw: 1.5 }); } if (p < 1) g.line([[x, g.H * 0.29], [x, g.H * 0.75]], { color: "accent", lw: 2.5 }); g.text(g.W / 2, g.H * 0.88, "points of improvement", { align: "center", size: 12, color: "ink2" }); } },
+    { how: 3, title: "Why the leavers count", dur: 4.5, text: `Count everybody and therapy is ahead by $${mT.toFixed(1)} - ${mC.toFixed(1)} = ${(mT - mC).toFixed(1)}$ points. Forget the leavers and the lead grows to ${(kT - kC).toFixed(1)} points, although nobody got any better.`,
+      draw(g, p) { const rows = [["everybody counted", mT, mC, "good", 0], ["only those who stayed", kT, kC, "bad", 0.45]], x0 = g.W * 0.12, sc = g.W * 0.62 / 9; rows.forEach(([s, a, b, c, t], r) => { const u = g.seg(p, t, t + 0.35), y = g.H * (0.2 + 0.4 * r); g.text(x0, y - 12, s, { align: "left", size: 13, bold: true, alpha: u }); g.box(x0, y, Math.max(1, a * sc * u), 24, { tone: "s1" }); g.box(x0, y + 30, Math.max(1, b * sc * u), 24, { tone: "s2" }); g.text(x0 + a * sc * u + 8, y + 12, a.toFixed(1), { align: "left", base: "middle", size: 12, alpha: u }); g.text(x0 + b * sc * u + 8, y + 42, b.toFixed(1), { align: "left", base: "middle", size: 12, alpha: u }); g.chip(g.W * 0.88, y + 27, "+" + (a - b).toFixed(1), { tone: c, align: "center", alpha: u }); }); } },
+    { how: 5, title: "One trial is one throw", dur: 4.5, text: "Our lead is $d = " + D0.toFixed(2) + "$, but with 20 people the margin is wide. Other trials (invented here) give other numbers. Pooled in a meta-analysis (diamond) they become more certain.",
+      draw(g, p) { const x0 = g.W * 0.5, sc = g.W * 0.24, ds = [D0, 0.1, 0.45, 0.62, 0.2, 0.38], hw = [H0, 0.55, 0.4, 0.62, 0.35, 0.28]; const w = hw.map((h) => 1 / (h * h)), pool = L.dot(ds, w) / L.sum(w), hp = 1 / Math.sqrt(L.sum(w)); g.line([[x0, g.H * 0.08], [x0, g.H * 0.86]], { color: "axis", dash: [4, 4] }); g.text(x0, g.H * 0.95, "no difference", { align: "center", size: 11.5, color: "ink2" }); g.text(x0 + sc * 1.1, g.H * 0.95, "therapy better →", { align: "center", size: 11.5, color: "ink2" }); ds.forEach((d, i) => { const a = g.seg(p, i * 0.1, i * 0.1 + 0.2), y = g.H * (0.13 + 0.105 * i); g.text(g.W * 0.06, y, i ? "trial " + (i + 1) : "our trial", { align: "left", base: "middle", size: 12, alpha: a, bold: !i }); g.ctx.globalAlpha = a; g.line([[x0 + (d - hw[i]) * sc, y], [x0 + (d + hw[i]) * sc, y]], { color: i ? "ink2" : "s1", lw: 2 }); g.ctx.globalAlpha = 1; g.dot(x0 + d * sc, y, 5, { tone: i ? "ink2" : "s1", alpha: a }); }); const a = g.seg(p, 0.7, 0.95), y = g.H * 0.8, X = x0 + pool * sc, r = hp * sc; g.text(g.W * 0.06, y, "together", { align: "left", base: "middle", size: 12, bold: true, alpha: a }); if (a > 0) g.line([[X - r, y], [X, y - 9 * a], [X + r, y], [X, y + 9 * a]], { color: "s1", fill: g.a("s1", 0.6 * a), close: true, lw: 2 }); } },
+  ];
+  L.flow({ title: "Watch a small trial run", steps, height: (w) => Math.max(290, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

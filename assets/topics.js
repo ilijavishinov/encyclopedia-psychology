@@ -42,6 +42,9 @@ window.TOPICS = [
   { slug: "what-is-psychology", cat: "found", year: null, title: "What psychology is and why common sense is not enough",
     who: "Wilhelm Wundt (1879), William James (1890)", paper: "W. James, The Principles of Psychology (1890)",
     blurb: "Psychology is the science of mind and behaviour; it measures people because the vivid cases we remember give a distorted picture." },
+  { slug: "history-first-lab", cat: "found", year: 1879, title: "From philosophy to the first laboratory",
+    who: "Wilhelm Wundt, Leipzig (1879)", paper: "",
+    blurb: "How old questions about the mind became measurable, shown with Wundt's favourite puzzle: where was the pointer when the bell rang?" },
   { slug: "correlation-causation", cat: "found", year: 1888, title: "Correlation is not causation",
     who: "Francis Galton (1888), Karl Pearson (1896), G. Udny Yule (1899)", paper: "F. Galton, Co-relations and their measurement, chiefly from anthropometric data (1888)",
     blurb: "Two things can rise and fall together because a hidden third factor drives both; holding that factor fixed shows what is left." },
@@ -129,6 +132,12 @@ window.TOPICS = [
   { slug: "depression", cat: "clin", year: null, title: "Depression",
     who: "Aaron Beck (2008), Peter Lewinsohn (1972), Susan Nolen-Hoeksema (2008)", paper: "A. T. Beck, The evolution of the cognitive model of depression and its neurobiological correlates, American Journal of Psychiatry 165 (2008)",
     blurb: "Low mood takes away exactly the things that would lift it. How a loop can hold a person down, what helps, and why \"a lack of serotonin\" is not the explanation." },
+  { slug: "therapy-evidence", cat: "clin", year: null, title: "How therapies are tested",
+    who: "Hans Eysenck's challenge (1952) and the trials that answered it", paper: "",
+    blurb: "Why a fair comparison is needed to know whether a therapy helps, and how waitlists, dropout and hopeful assessors can inflate the answer." },
+  { slug: "eyewitness-lineups", cat: "appl", year: 1978, title: "Eyewitness identification",
+    who: "Gary Wells (1978)", paper: "Applied eyewitness-testimony research: System variables and estimator variables (1978)",
+    blurb: "Why honest witnesses sometimes pick an innocent person, and how a fair, double-blind lineup and the first statement of confidence help." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.
