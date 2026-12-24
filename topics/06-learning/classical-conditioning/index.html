@@ -104,10 +104,10 @@ function draw() {
   P3.clear().axes({ xlabel: "pitch of the test tone (Hz)", ylabel: "response", yfmt: pct, yticks: [0, 0.5, 1], xticks: [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], xfmt: (v) => Math.round(1000 * 2 ** v).toLocaleString("en-US") });
   P3.vline(0, { color: L.col("s1"), width: 1.2, dash: [4, 3] }); if (two) P3.vline(SIM, { color: L.col("s2"), width: 1.2, dash: [4, 3] });
   if (n > marks.a) P3.fn((s) => g(s, after), { from: -1.6, to: 1.6, n: 90, color: L.col("ink2"), width: 2, dash: [6, 4] }); P3.fn((s) => g(s, cur), { from: -1.6, to: 1.6, n: 90, color: L.col("s7"), width: 2.6 });
+  L.legend("#leg", [{ label: "response to the 1,000 Hz tone", color: L.col("s1"), kind: "line" }, ...(two ? [{ label: "response to the 1,414 Hz tone", color: L.col("s2"), kind: "line" }] : []), { label: "excitation (old lesson)", color: L.col("s3"), kind: "line" }, { label: "inhibition (new lesson)", color: L.col("s8"), kind: "line" }, { label: "all tones, now", color: L.col("s7"), kind: "line" }, { label: "all tones, after the pairings", color: L.col("ink2"), kind: "dash" }]);
   L.readout("#ro", { "after the pairings": pct(marks.peak), "after extinction": pct(marks.end), "after the rest": pct(marks.back), "similar tone after the pairings": pct(marks.simAcq), "response now": pct(cur.v), "trial shown": n + " of " + N });
 }
 [P, P2, P3].forEach((q) => { q.ondraw = draw; });
-L.legend("#leg", [{ label: "response to the 1,000 Hz tone", color: L.col("s1"), kind: "line" }, { label: "response to the 1,414 Hz tone", color: L.col("s2"), kind: "line" }, { label: "excitation (old lesson)", color: L.col("s3"), kind: "line" }, { label: "inhibition (new lesson)", color: L.col("s8"), kind: "line" }, { label: "all tones, now", color: L.col("s7"), kind: "line" }, { label: "all tones, after the pairings", color: L.col("ink2"), kind: "dash" }]);
 const loop = L.loop((dt) => { if (shown >= tr.length) { shown = 1; acc = 1; } acc += dt * tr.length / 7; shown = Math.min(tr.length, Math.floor(acc)); draw(); if (shown >= tr.length) return false; });
 L.playButton(ui.els.play, loop, ["▶ Train the dog", "⏸ Pause"]);
 function init() { seed = 1; build(); shown = tr.length; }
