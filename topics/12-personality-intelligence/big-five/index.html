@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personality traits and the Big Five</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="big-five">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of all the words you use for people: chatty, tidy, anxious, kind, curious, bossy, dependable. There are thousands, yet they are not thousands of different things. Someone you call talkative you will probably also call outgoing and lively; someone organised is probably also punctual. If you let many people rate many people and look at which words travel together, they gather into a few big clusters. Again and again, there are about five. A <b>trait</b> is a position on such a dimension, and everyone has one on each, most of them near the middle. It describes how someone behaves <i>on average</i>, not what they will do next Tuesday.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Assume that differences between people which matter in daily life have found their way into language (the <b>lexical hypothesis</b>), and collect the words.</li>
+    <li>Let many people rate themselves or others on these words.</li>
+    <li>Correlate every word with every other: some rise and fall together.</li>
+    <li>Use <b>factor analysis</b> to find the few dimensions behind the clusters: openness, conscientiousness, extraversion, agreeableness and neuroticism.</li>
+    <li>Score a person on each dimension, compared with other people.</li>
+    <li>Relate the scores to later outcomes: the links are real, but most are small.</li>
+  </ol>
+</div>
+<h2>From the dictionary to five factors</h2>
+<p>In 1936 Gordon Allport and Henry Odbert searched an unabridged English dictionary and listed almost 18,000 words that can distinguish one person from another; about 4,500 of them name stable traits. Computing by hand was slow, so Raymond Cattell cut the list to 35 variables in the 1940s. In 1961 two researchers of the US Air Force, Ernest Tupes and Raymond Christal, analysed ratings on those variables from eight very different samples and found, in their words, "five relatively strong and recurrent factors and nothing more of any consequence". Lewis Goldberg named them the Big Five in 1981 and showed in 1990 that much larger sets of words, up to 1,431 adjectives, give the same structure.</p>
+<ul>
+  <li><b>Openness:</b> curious, imaginative, drawn to new ideas and art; at the other end practical and fond of the familiar.</li>
+  <li><b>Conscientiousness:</b> organised, reliable, persistent; at the other end spontaneous and careless.</li>
+  <li><b>Extraversion:</b> sociable, assertive, lively; at the other end quiet and reserved.</li>
+  <li><b>Agreeableness:</b> kind, trusting, cooperative; at the other end critical and competitive.</li>
+  <li><b>Neuroticism:</b> easily worried, upset or irritated; at the other end calm (emotional stability).</li>
+</ul>
+<p>The first letters spell OCEAN. No end of a scale is "the good one" in every situation, and "neuroticism" is the name of a normal trait, not of an illness.</p>
+<h2>What the traits predict</h2>
+$$ \hat z_y = r\,z_x $$
+<span class="fx"><b>In words:</b> the best guess for someone's outcome is their trait score, shrunk by the correlation. With $r = 0.22$, a person one standard deviation above average in conscientiousness is expected to have grades 0.22 standard deviations above average. That is a chance of 59 % of being in the better half, instead of 50 %.<span class="sym">$z_x$ — trait score, in standard deviations from the average; $\hat z_y$ — expected outcome, in standard deviations; $r$ — correlation of trait and outcome, from −1 to 1</span></span>
+$$ \text{share of the differences explained} = r^2 $$
+<span class="fx"><b>In words:</b> squaring the correlation gives the part of the variance in the outcome that goes along with the trait. For $r = 0.22$ it is 5 %. The other 95 % has other sources. For a single person that leaves nearly everything open; across thousands of people, for a school or a health service, it can still matter.<span class="sym">$r^2$ — explained share of the variance, from 0 to 1</span></span>
+<ul>
+  <li><b>School and university grades</b> (up to 70,926 students, 2009): conscientiousness 0.22, openness 0.12, agreeableness 0.07, the other two close to 0. Intelligence reached 0.25 in the same analysis.</li>
+  <li><b>Job performance</b> (2022 estimates): conscientiousness 0.19, extraversion and agreeableness 0.10, emotional stability 0.09, openness 0.05.</li>
+  <li><b>Life satisfaction</b> (rounded, from a meta-analysis of 2020): neuroticism −0.4, extraversion and conscientiousness 0.3, agreeableness 0.2, openness 0.1. Here both sides are questionnaires filled in by the same person, which makes the links look stronger.</li>
+</ul>
+<p>None of this shows that a trait <i>causes</i> the outcome: see <a href="../../01-foundations-methods/correlation-causation/index.html">correlation and causation</a>.</p>
+<h2>How solid is it?</h2>
+<ul>
+  <li><b>The links replicate well.</b> Christopher Soto (2019) repeated 78 published links between traits and life outcomes with a median of 1,504 people per study. 87 % came out in the expected direction and significant. The effects were typically 77 % as large as first published, with a median of $r = 0.19$. That is one of the best results in the <a href="../../02-statistics-measurement/replication-crisis/index.html">replication</a> projects.</li>
+  <li><b>Traits are fairly stable, not fixed.</b> Across 92 samples followed over time, people became more conscientious and emotionally stable, mostly between 20 and 40 (2006). In 207 studies of therapies and other programmes, trait scores changed by about $d = 0.37$ within half a year (2017).</li>
+  <li><b>Genes and environment.</b> A meta-analysis put the <a href="../../03-brain-biology/heritability-twins/index.html">heritability</a> at 40 % on average, higher in twin studies (47 %) than in family and adoption studies (22 %). The remaining 60 % is attributed to the environment.</li>
+  <li><b>Not proven universal.</b> Among 632 Tsimane adults in Bolivia, who live from farming and foraging, the five factors could not be found (2013). In face-to-face surveys with 94,751 people in 23 low- and middle-income countries the usual questions did not measure the intended traits well (2019), while internet samples from the same countries looked much better. Education, translation and the way of asking all matter.</li>
+  <li><b>Not proven complete.</b> Word lists from several languages suggest six factors. The sixth is honesty-humility, in a model called HEXACO.</li>
+</ul>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"People come in personality types."</b> Scores form a hill with most people in the middle, not separate groups. The Myers-Briggs indicator cuts such scales in two. A study of 468 adults (1989) found no support for real types in it, only four dimensions that resemble four of the Big Five. People near a cut easily get another type when they repeat the test.</li>
+  <li><b>"Traits do not matter, because situations decide."</b> Situations decide much of a single act. Averaged over many situations, traits show.</li>
+  <li><b>"The Big Five explain why we are as we are."</b> They describe differences. Where these come from is a separate question.</li>
+</ul></div>
+<p><b>About the model.</b> The dots are simulated people, drawn from normal distributions with exactly the correlations listed above (neuroticism is emotional stability with the sign turned). The estimates for grades and jobs are corrected for measurement error by their authors, so raw data show slightly weaker links. "Someone with this profile" adds up the five predictions as if the traits were unrelated. Real traits overlap, so the five together predict somewhat less than shown. The sliders describe an invented person; this is not a personality test.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (grades, 200 people, conscientiousness +1 SD): the clouds look shapeless, although the links are real. This invented person has a 59 % chance of being above average. Even at +2.5 SD it is only 72 %.</li>
+  <li>Set the sample size to 40 and press "New sample" a few times: for conscientiousness the first six samples give correlations between 0.16 and 0.47, around a true value of 0.22. With 2,000 people they stay between 0.18 and 0.24.</li>
+  <li>Choose life satisfaction, put conscientiousness at 0 and move neuroticism from −2 to +2 SD: the chance of being above average falls from 85 to 15 %. This is the strongest link in the lab, and still only 16 % of the differences.</li>
+  <li>Choose job performance with conscientiousness at +2 SD and everything else at 0: 65 %. All five traits together explain at most 6.7 % of the differences.</li>
+</ul></div>
+<div class="refs">References: E. C. Tupes and R. E. Christal, "Recurrent personality factors based on trait ratings" (US Air Force, 1961; reprinted in Journal of Personality 60, 225–251, 1992); L. R. Goldberg, "An alternative 'description of personality': the Big-Five factor structure", Journal of Personality and Social Psychology 59, 1216–1229 (1990); O. P. John, L. P. Naumann and C. J. Soto, "Paradigm shift to the integrative Big Five trait taxonomy", in Handbook of Personality, 3rd edition (Guilford, 2008); R. R. McCrae and P. T. Costa, "Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality", Journal of Personality 57, 17–40 (1989); B. W. Roberts, K. E. Walton and W. Viechtbauer, "Patterns of mean-level change in personality traits across the life course", Psychological Bulletin 132, 1–25 (2006); K. Lee and M. C. Ashton, "The HEXACO personality factors in the indigenous personality lexicons of English and 11 other languages", Journal of Personality 76, 1001–1054 (2008); A. E. Poropat, "A meta-analysis of the five-factor model of personality and academic performance", Psychological Bulletin 135, 322–338 (2009); M. Gurven and others, "How universal is the Big Five?", Journal of Personality and Social Psychology 104, 354–370 (2013); T. Vukasović and D. Bratko, "Heritability of personality: a meta-analysis of behavior genetic studies", Psychological Bulletin 141, 769–785 (2015); B. W. Roberts and others, "A systematic review of personality trait change through intervention", Psychological Bulletin 143, 117–141 (2017); C. J. Soto, "How replicable are links between personality traits and consequential life outcomes?", Psychological Science 30, 711–727 (2019); R. Laajaj and others, "Challenges to capture the big five personality traits in non-WEIRD populations", Science Advances 5, eaaw5226 (2019); J. Anglim and others, "Predicting psychological and subjective well-being from personality: a meta-analysis", Psychological Bulletin 146, 279–323 (2020), averages as summarised by U. Schimmack, "Personality and subjective well-being" (Replicability-Index, 2022); P. R. Sackett and others, "Revisiting meta-analytic estimates of validity in personnel selection", Journal of Applied Psychology 107, 2040–2068 (2022).</div>
+</article>
+<aside class="lab">
+<div class="row2"><div class="viz"><canvas id="c0"></canvas></div><div class="viz"><canvas id="c1"></canvas></div></div>
+<div class="row2"><div class="viz"><canvas id="c2"></canvas></div><div class="viz"><canvas id="c3"></canvas></div></div>
+<div class="row2"><div class="viz"><canvas id="c4"></canvas></div><div class="viz"><canvas id="c5"></canvas></div></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const T = ["O", "C", "E", "A", "N"], NAME = { O: "openness", C: "conscientiousness", E: "extraversion", A: "agreeableness", N: "neuroticism" }, NMAX = 2000;
+const OUT = { grades: ["school and university grades", { O: 0.12, C: 0.22, E: -0.01, A: 0.07, N: -0.02 }], job: ["job performance", { O: 0.05, C: 0.19, E: 0.1, A: 0.1, N: -0.09 }], life: ["life satisfaction", { O: 0.1, C: 0.3, E: 0.3, A: 0.2, N: -0.4 }] };
+let seed = 1, Z = {}, shown = NMAX;
+const PS = T.map((t, i) => new L.Plot("#c" + i, { height: 165, xlim: [-3.2, 3.2], ylim: [-3.2, 3.2], pad: { l: 28, b: 30, r: 6, t: 20 } }));
+const PD = new L.Plot("#c5", { height: 165, xlim: [-3.2, 3.2], ylim: [0, 0.6], pad: { l: 10, b: 30, r: 6, t: 34 } });
+const sd = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " SD";
+const ui = L.controls("#ctl", {
+  out: { type: "select", label: "outcome", options: Object.fromEntries(Object.entries(OUT).map(([k, v]) => [k, v[0]])), value: "grades" },
+  n: { label: "sample size", min: 20, max: NMAX, step: 20, value: 200 },
+  ...Object.fromEntries(T.map((t) => [t, { label: NAME[t], min: -2.5, max: 2.5, step: 0.5, value: t === "C" ? 1 : 0, fmt: sd }])),
+  btns: { type: "buttons", items: [{ label: "▶ Ask people", primary: true, id: "play" }, { label: "New sample", onClick: () => { seed++; init(); draw(); } }] },
+}, () => { shown = NMAX; draw(); });
+function init() { const R = L.Random(200 + seed); T.forEach((t) => { Z[t] = L.range(NMAX).map(() => [R.n(), R.n()]); }); shown = NMAX; }
+const rTrue = (t) => OUT[ui.v.out][1][t];
+const pts = (t, n) => { const r = rTrue(t), q = Math.sqrt(1 - r * r); return Z[t].slice(0, n).map(([a, b]) => [a, r * a + q * b]); };
+function fit(d) { const n = d.length, mx = L.mean(d.map((p) => p[0])), my = L.mean(d.map((p) => p[1])); let xy = 0, xx = 0, yy = 0; d.forEach(([x, y]) => { xy += (x - mx) * (y - my); xx += (x - mx) ** 2; yy += (y - my) ** 2; }); return { r: xy / Math.sqrt(xx * yy), b: xy / xx, mx, my }; }
+function person() { const mu = L.sum(T.map((t) => rTrue(t) * ui.v[t])), s = Math.sqrt(1 - L.sum(T.map((t) => rTrue(t) ** 2))); return { mu, s, above: L.normCdf(mu / s, 0, 1) }; }
+const rs = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+function draw() {
+  const n = Math.min(shown, ui.v.n), ink = L.col("ink"), got = {};
+  T.forEach((t, i) => { const P = PS[i], d = pts(t, n), f = n > 2 ? fit(d) : { r: NaN }, r = rTrue(t); got[t] = f.r;
+    P.clear().axes({ xlabel: NAME[t] + " (SD)", xticks: [-2, 0, 2], yticks: [-2, 0, 2] });
+    P.points(d.slice(0, 600).map(([x, y]) => [L.clamp(x, -3.1, 3.1), L.clamp(y, -3.1, 3.1)]), { r: 2, color: L.col("s1"), ring: false, alpha: 0.5 });
+    P.line([-3, 3], [-3 * r, 3 * r], { color: L.col("s2"), width: 2.2 }); if (isFinite(f.r)) P.line([-3, 3], [f.my + f.b * (-3 - f.mx), f.my + f.b * (3 - f.mx)], { color: ink, width: 1.6, dash: [5, 4] });
+    P.dot(ui.v[t], r * ui.v[t], { r: 6, color: L.col("s3") });
+    P.text("r = " + rs(r) + ", sample " + (isFinite(f.r) ? rs(f.r) : "–"), P.pl + 2, 10, { px: true, size: 11.5, weight: 600, color: ink }); });
+  const q = person(); PD.clear().axes({ xlabel: "outcome (SD)", xticks: [-2, 0, 2], yticks: [] });
+  PD.fnArea((x) => L.normPdf(x, 0, 1), -3.2, 3.2, { color: L.col("ink2"), alpha: 0.18 }); PD.fn((x) => L.normPdf(x, 0, 1), { from: -3.2, to: 3.2, color: L.col("ink2"), width: 1.6, dash: [5, 4] });
+  PD.fn((x) => L.normPdf(x, q.mu, q.s), { from: -3.2, to: 3.2, color: L.col("s3"), width: 2.6 }); PD.vline(q.mu, { color: L.col("s3"), dash: [3, 3] });
+  PD.text("people with this profile", PD.pl + 2, 10, { px: true, size: 11.5, weight: 600, color: ink }); PD.text("against everybody", PD.pl + 2, 25, { px: true, size: 11.5, color: L.col("ink2") });
+  const best = T.reduce((a, b) => (Math.abs(rTrue(b)) > Math.abs(rTrue(a)) ? b : a));
+  L.readout("#ro", { "expected outcome": (q.mu < 0 ? "−" : "+") + Math.abs(q.mu).toFixed(2) + " SD", "chance to be above average": L.pct(q.above, 0), ["strongest: " + NAME[best]]: "r = " + rs(rTrue(best)), "it explains": L.pct(rTrue(best) ** 2, 1), "all five explain at most": L.pct(1 - q.s ** 2, 1), "people asked": n });
+}
+[...PS, PD].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "simulated people", color: L.col("s1"), kind: "dot" }, { label: "true link", color: L.col("s2"), kind: "line" }, { label: "line fitted to the sample", color: L.col("ink"), kind: "dash" }, { label: "the invented person", color: L.col("s3"), kind: "dot" }]);
+const loop = L.loop((dt) => { const n = ui.v.n; if (shown >= n) shown = 0; shown = Math.min(n, shown + Math.max(1, Math.ceil(n * dt / 5))); draw(); if (shown >= n) return false; });
+L.playButton(ui.els.play, loop, ["▶ Ask people", "⏸ Pause"]);
+
+// mechanism flow: ten words, five clusters (a toy correlation table)
+(() => {
+  const WD = [["lively", 2], ["tidy", 1], ["worried", 4], ["kind", 3], ["curious", 0], ["reliable", 1], ["talkative", 2], ["tense", 4], ["creative", 0], ["helpful", 3]], TN = ["s4", "s1", "s2", "s3", "s7"], TT = ["openness", "conscientiousness", "extraversion", "agreeableness", "neuroticism"];
+  const R = L.Random(9), M = WD.map(() => WD.map(() => 0)); WD.forEach((a, i) => WD.forEach((b, j) => { if (j < i) return; M[i][j] = M[j][i] = i === j ? 1 : a[1] === b[1] ? 0.5 + 0.15 * R.u() : 0.12 * R.u(); }));
+  const sorted = L.range(10).sort((a, b) => WD[a][1] - WD[b][1] || a - b), rank = sorted.reduce((o, w, k) => ((o[w] = k), o), []);
+  const table = (g, u, al = 1) => { const s = Math.min(21, (g.H - 24) / 10), x0 = g.W * 0.36 - 5 * s, y0 = 12, pos = L.range(10).map((w) => w * (1 - u) + rank[w] * u);
+    for (let i = 0; i < 10; i++) { for (let j = 0; j < 10; j++) g.box(x0 + pos[j] * s + 1, y0 + pos[i] * s + 1, s - 2, s - 2, { fill: g.a("s1", 0.06 + 0.86 * M[i][j]), stroke: "surface", r: 2, lw: 0.5, alpha: al }); g.text(x0 - 6, y0 + (pos[i] + 0.5) * s, WD[i][0], { size: 11.5, align: "right", alpha: al }); } return { x0, y0, s }; };
+  const steps = [
+    { how: 0, title: "Collect the words", dur: 4.5, text: "The dictionary offers almost 18,000 words that can tell people apart. About 4,500 name stable traits. Cattell worked with 35 variables. Our toy example takes 10 words.",
+      draw(g, p) { [["18,000 words", 1], ["4,500 traits", 0.62], ["35 variables", 0.3], ["10 words here", 0.2]].forEach(([t, w], i) => { const u = g.seg(p, i * 0.22, i * 0.22 + 0.25), W = Math.max(110, (g.W - 80) * w); g.box(g.W / 2 - W / 2, 14 + i * 53, W, 38, { tone: "s1", text: t, alpha: u }); if (i) g.arrow(g.W / 2, i * 53, g.W / 2, i * 53 + 12, { p: u, alpha: u }); }); } },
+    { how: 1, title: "Rate many people", dur: 4, text: "Hundreds of people are rated on each word, for example from 1 (not at all) to 5 (very much). Every person becomes a row of numbers.",
+      draw(g, p) { const Q = L.Random(4), cw = (g.W - 120) / 10; WD.forEach(([w], j) => g.text(100 + (j + 0.5) * cw, 16 + (j % 2) * 14, w, { size: 11, max: cw * 1.9 })); for (let i = 0; i < 6; i++) { const y = 46 + i * 30, u = g.seg(p, i * 0.13, i * 0.13 + 0.25), f = L.range(5).map(() => Q.n()); g.text(90, y + 11, "person " + (i + 1), { size: 11.5, align: "right", alpha: u }); WD.forEach(([, k], j) => { const v = L.clamp(Math.round(3 + 1.1 * f[k] + 0.5 * Q.n()), 1, 5); g.box(100 + j * cw + 2, y, cw - 4, 24, { fill: g.a("s1", 0.06 + 0.13 * v), stroke: "axis", r: 3, lw: 0.6, alpha: u }); g.text(100 + (j + 0.5) * cw, y + 12, v, { size: 12, alpha: u }); }); } } },
+    { how: 2, title: "Correlate every pair", dur: 4, text: "Strongly coloured cells mean that two words go together: people who are rated “lively” also tend to be rated “talkative”. With the words in no special order, the table looks like scattered spots.",
+      draw(g, p) { const t = table(g, 0, g.seg(p, 0, 0.3)), u = g.seg(p, 0.5, 0.8); g.ctx.save(); g.ctx.globalAlpha = u; g.ctx.strokeStyle = g.c("ink"); g.ctx.lineWidth = 2.5; g.ctx.strokeRect(t.x0 + 6 * t.s, t.y0, t.s, t.s); g.ctx.restore(); g.arrow(g.W * 0.66, 40, t.x0 + 7 * t.s + 4, t.y0 + t.s * 0.6, { p: u }); g.wrap(g.W * 0.67, 34, "lively and talkative go together", g.W * 0.3, { size: 12.5, alpha: u }); } },
+    { how: 3, title: "Find the clusters", dur: 5, text: "Sort the words by what they share, and five blocks appear. Factor analysis does this with mathematics instead of by eye, for hundreds of words at once.",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.65), t = table(g, u), v = g.seg(p, 0.7, 0.95); TT.forEach((n, k) => g.chip(t.x0 + 10 * t.s + 14, t.y0 + (2 * k + 1) * t.s, n, { tone: TN[k], align: "left", alpha: v })); } },
+    { how: 4, title: "Score a person", dur: 4.5, text: "An invented person gets five scores, each compared with everyone else. Most people are near the middle; this one is 1 SD above average in conscientiousness.",
+      draw(g, p) { const x0 = 150, w = g.W - 180; TT.forEach((n, k) => { const y = 30 + k * 38, z = [0.3, 1, -0.6, 0.1, -0.4][k], u = g.seg(p, 0.1, 0.7); g.text(x0 - 12, y, n, { size: 12, align: "right" }); g.line([[x0, y], [x0 + w, y]], { color: "axis", lw: 5 }); g.line([[x0 + w / 2, y - 8], [x0 + w / 2, y + 8]], { color: "ink2" }); g.dot(x0 + w / 2 + (z / 5) * w * u, y, 8, { tone: TN[k] }); }); g.text(x0, 212, "low", { size: 11.5, align: "left", color: "ink2" }); g.text(x0 + w / 2, 212, "average", { size: 11.5, color: "ink2" }); g.text(x0 + w, 212, "high", { size: 11.5, align: "right", color: "ink2" }); } },
+    { how: 5, title: "Predict, with modesty", dur: 5, text: "With $r = 0.22$, this person's expected grades are $0.22 \\times 1 = 0.22$ SD above average. The whole curve moves only that much. The chance to be in the better half is 59 % instead of 50 %.",
+      draw(g, p) { const u = g.seg(p, 0.2, 0.8), x0 = 40, w = g.W - 80, y0 = g.H - 34, X = (z) => x0 + ((z + 3.2) / 6.4) * w, Y = (f) => y0 - f * 360, c = (m, s) => L.linspace(-3.2, 3.2, 90).map((z) => [X(z), Y(L.normPdf(z, m, s))]); g.line([[x0, y0], [x0 + w, y0]]); g.line(c(0, 1), { color: "ink2", lw: 2, dash: [5, 4] }); g.line(c(0.22 * u, 1 - 0.0245 * u), { color: "s3", lw: 3 }); g.line([[X(0), y0], [X(0), Y(0.4)]], { color: "ink2" }); g.line([[X(0.22 * u), y0], [X(0.22 * u), Y(0.41)]], { color: "s3", lw: 2 }); g.text(X(0), y0 + 14, "average grades", { size: 11.5, color: "ink2" }); g.text(X(-1.3), 40, "everybody", { size: 12.5, color: "ink2", align: "right" }); g.text(X(1.3), 40, "people like this one", { size: 12.5, bold: true, align: "left" }); g.chip(X(2.2), 74, "59 % in the better half", { tone: "s3", alpha: g.seg(p, 0.75, 1) }); } },
+  ];
+  L.flow({ title: "Watch five traits come out of a dictionary", steps, height: () => 235 });
+})();
+init(); draw();
+</script>
+</body></html>

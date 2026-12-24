@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence: g and its rivals</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="intelligence-g">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>In sport, someone who runs fast usually also jumps well and swims decently, although these are different skills. You can average them and call the result "fitness". But what is it? Perhaps one thing, such as a strong heart, helps in every sport. Or perhaps the skills help each other: running builds the heart that swimming needs. The average looks the same in both cases. With mental tests it is much the same. People who know many words tend to be somewhat better at puzzles, sums and remembering lists. Psychologists call this pattern the <b>positive manifold</b> and the shared part <b>g</b>. That the pattern exists is beyond serious doubt. Whether g is a cause in the mind or a summary of the pattern is the real debate.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Give many people a set of very different mental tests.</li>
+    <li>Correlate the scores: every test goes together with every other at least a little (the positive manifold).</li>
+    <li><b>Factor analysis</b> sums this up in one number per person, g, which covers a bit less than half of all the differences in the scores.</li>
+    <li>Explanation A: one general ability feeds every test.</li>
+    <li>Explanation B (<b>mutualism</b>): the abilities start out unrelated and help each other to grow.</li>
+    <li>Both leave the same table of correlations, so other evidence must decide: how abilities develop, and what happens when one of them is trained.</li>
+  </ol>
+</div>
+<h2>Spearman's discovery</h2>
+<p>In 1904 the English psychologist Charles Spearman compared schoolchildren's marks in several subjects with their skill at telling musical tones apart. Everything correlated. In his best-known table, classics and French reach 0.83 and mathematics and English 0.64. He proposed that every performance draws on one general factor, g, and on something specific to the task.</p>
+$$ x_i = \lambda_i\,g + e_i \quad\Rightarrow\quad r_{ij} = \lambda_i\,\lambda_j $$
+<span class="fx"><b>In words:</b> a score on a test is partly the person's g and partly everything peculiar to that test. If g is the only thing that tests share, then two tests correlate as strongly as the product of their loadings. Two tests with loadings of 0.7 correlate at 0.49.<span class="sym">$x_i$ — score on test $i$, in standard deviations; $g$ — general factor score (standard deviations); $\lambda_i$ — loading of test $i$, from 0 to 1; $e_i$ — part specific to the test, including error; $r_{ij}$ — correlation of tests $i$ and $j$</span></span>
+<p>The pattern has been found almost everywhere. Russell Warne and Cassidy Burningham (2019) analysed 97 samples with 52,340 people from 31 non-Western countries. One factor stood out in most of them, and the first factor covered 45.9 % of the differences on average.</p>
+<h2>A pyramid of abilities</h2>
+<p>One number is not the whole story. Verbal tests correlate more with each other than with puzzles. John Carroll (1993) re-analysed more than 460 data sets and described three layers: many narrow skills at the bottom, eight broad abilities in the middle and g at the top. The broad ones include <b>fluid intelligence</b> (solving new problems) and <b>crystallized intelligence</b> (using what has been learned). Combined with the work of Raymond Cattell and John Horn this became the <b>CHC model</b>, on which many modern tests are based. IQ is only a scale for the total score: the average of a person's age group is set to 100 and one standard deviation to 15 points.</p>
+<h2>Is g a thing?</h2>
+$$ \frac{dx_i}{dt} = a_i\,x_i\left(1 - \frac{x_i}{K_i}\right) + \frac{a_i\,x_i}{K_i}\sum_{j \neq i} M_{ij}\,x_j $$
+<span class="fx"><b>In words:</b> this is the mutualism model of Han van der Maas and colleagues (2006), borrowed from ecology. Each ability grows quickly at first and levels off at its own limit, like a population of animals. The added term says that every other ability lends a hand: more words make instructions easier to follow, a better memory helps to learn words. Although the limits $K_i$ are drawn independently, the grown abilities end up correlated. No g is put in, and g comes out.<span class="sym">$x_i$ — level of ability $i$; $t$ — time; $a_i$ — speed of growth; $K_i$ — the level it would reach alone; $M_{ij}$ — how much ability $j$ supports ability $i$</span></span>
+<p>A test with 785 young people aged 14 to 25 (Rogier Kievit and colleagues, 2017) fitted this better than two rival models: those with a larger vocabulary gained more in reasoning, and the other way round. Another proposal, <b>process overlap theory</b>, says that different tests call on the same executive processes, so that a bottleneck there shows up everywhere. None of these explanations has won.</p>
+<p><b>Gardner's multiple intelligences are a different matter.</b> In 1983 Howard Gardner proposed separate intelligences, among them linguistic, spatial, musical and interpersonal. The idea is popular in schools and rightly reminds us that people have varied talents. But as a theory it says that the intelligences are independent, and when Beth Visser and colleagues (2006) gave 200 adults tests for eight of them, most of the tests correlated, as g would predict. There is no good evidence that teaching to a pupil's "type" works better.</p>
+<h2>What scores predict, and what changes them</h2>
+<ul>
+  <li><b>Prediction.</b> Intelligence tests correlate with school grades at about 0.54 after statistical corrections (meta-analysis by Roth and colleagues, 2015). For job performance the figure long given, 0.51, was lowered to 0.31 in 2022, because earlier corrections had gone too far. Both are high for psychology, and both leave most of the differences between people open.</li>
+  <li><b>The Flynn effect.</b> Test results rose through the twentieth century, by about 2.8 IQ points per decade in 31 countries. Genes do not change that fast, so the causes must be environmental. In Norway the rise and a later fall both appear between brothers of the same family (2018). Whether people became more intelligent or better at tests is less clear: for most of the data, nobody has checked that the tests measure the same thing across generations.</li>
+  <li><b>School.</b> Each additional year of education raises scores by about 1 to 5 points (142 estimates, over 600,000 people, 2018).</li>
+  <li><b>Families.</b> A review by Richard Nisbett and colleagues (2012) put the gain from being adopted from a working-class into a middle-class home at 12 to 18 points.</li>
+</ul>
+<h2>Differences between people, differences between groups</h2>
+<p>Within a population, the <a href="../../03-brain-biology/heritability-twins/index.html">heritability</a> of intelligence is substantial: in a study of 11,000 twin pairs it rose from 41 % at age 9 to 66 % at 17. This says how much of the differences <i>between individuals in that population, in its present environment</i> goes with genetic differences. It does not say why two <i>groups</i> differ on average. The same mixed seeds sown in good soil and in poor soil give two fields of different height, and the gap comes from the soil alone even if every difference inside each field is genetic.</p>
+<p>This matters because average test scores do differ between some social and ethnic groups, and such gaps have often been presented as innate. The step from "heritable within groups" to "genetic between groups" is an error of logic. The direct evidence points to circumstances: in the United States the gap between Black and White Americans narrowed by 4 to 7 points between 1972 and 2002. In an adoption study by Elsie Moore (1986), Black children and children with one Black and one White parent had practically the same scores, while those adopted by White middle-class families scored 13 points higher than those adopted by Black middle-class families, a sign of how much surroundings matter. Groups also overlap widely, so a group average says next to nothing about a person.</p>
+<div class="callout"><b>Is the test fair?</b>"Bias" has two meanings. One is a test whose items work differently for different groups, for instance through language or unfamiliar content. This is checked with <b>measurement invariance</b>: people of equal ability should get equal scores, whatever their group. In a review of about a dozen studies of common test batteries (Jelte Wicherts, 2016), more than half found that this did not fully hold. The other meaning is an unfair world that a fair test measures correctly, as a thermometer shows a fever without causing it. A third idea, that the fear of confirming a stereotype lowers scores on the spot (<b>stereotype threat</b>), is disputed: well-known early studies found it, some recent preregistered ones did not, and reviewers suspect that failed attempts went unpublished.</div>
+<div class="callout"><b>A history of misuse</b>Alfred Binet built the first practical test in 1905 with Théodore Simon, to find children who needed help at school, and stressed that intelligence can change and is not simply inherited. Others soon used such tests to rank peoples, to argue against immigration and to support eugenics. A score is an estimate of present performance on certain tasks. It is not a measure of human worth.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"IQ tests measure nothing."</b> They are among the most reliable measures in psychology and predict some outcomes. They do not measure everything we call clever, such as wisdom or creativity.</li>
+  <li><b>"g proves there is one centre of intelligence in the brain."</b> A common factor is a pattern in scores. The lab shows it appearing without any common cause.</li>
+  <li><b>"Heritable means fixed."</b> The Flynn effect and the effect of schooling happened to a highly heritable trait.</li>
+</ul></div>
+<p><b>About the model.</b> The people in the lab are simulated and take nine invented tests in three groups. Both explanations use the growth equation above, with the values of the original paper for $K$ (mean 3, standard deviation 0.5), $a$ (6 and 0.5) and the start (0.05 and 0.01). For "one general factor", the limits $K$ share a common part and nothing helps anything ($M = 0$). For "mutualism", the limits are independent and the abilities support each other, more within a group of tests than between groups. A little measurement error is added to every score. The strengths are chosen to give realistic correlations, and time has no units: it cannot be read as years.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li><b>See the positive manifold.</b> Start with one general factor at strength 0.70. All 36 correlations are positive, 0.44 on average, and the first factor covers 50 % of the differences.</li>
+  <li><b>Now take g away.</b> Choose "mutualism". There is no common cause any more, yet the table looks almost the same: 0.45 on average, first factor 51 %. From this table alone you cannot tell which story is true.</li>
+  <li><b>Find the difference.</b> Look at the small chart on the right, where only "words" is lifted. Under g the other tests gain nothing. Under mutualism they gain 0.17 standard deviations on average.</li>
+  <li><b>Let them grow up.</b> Under mutualism press the button. At the start the correlations are around zero and half of them negative, and they appear only while the abilities grow.</li>
+  <li><b>Check the control.</b> Choose "independent abilities". The average drops to −0.01 and the first factor to 13 %, hardly more than the 11 % that a single test out of nine makes up.</li>
+  <li><b>Test only 50 people.</b> Still with independent abilities, the lowest correlation is now −0.28 although nothing is related. Small samples show patterns that are not there.</li>
+</ul></div>
+<div class="refs">References: C. Spearman, "'General intelligence,' objectively determined and measured", American Journal of Psychology 15, 201–293 (1904). J. B. Carroll, Human Cognitive Abilities (1993). H. Gardner, Frames of Mind (1983). E. G. Moore, "Family socialization and the IQ test performance of traditionally and transracially adopted Black children", Developmental Psychology 22, 317–326 (1986). H. L. J. van der Maas et al., "A dynamical model of general intelligence: the positive manifold of intelligence by mutualism", Psychological Review 113, 842–861 (2006). W. T. Dickens and J. R. Flynn, "Black Americans reduce the racial IQ gap", Psychological Science 17, 913–920 (2006). B. A. Visser, M. C. Ashton and P. A. Vernon, "Beyond g: putting multiple intelligences theory to the test", Intelligence 34, 487–502 (2006). C. M. A. Haworth et al., "The heritability of general cognitive ability increases linearly from childhood to young adulthood", Molecular Psychiatry 15, 1112–1120 (2010). R. E. Nisbett et al., "Intelligence: new findings and theoretical developments", American Psychologist 67, 130–159 (2012). J. Pietschnig and M. Voracek, "One century of global IQ gains", Perspectives on Psychological Science 10, 282–306 (2015). B. Roth et al., "Intelligence and school grades: a meta-analysis", Intelligence 53, 118–137 (2015). K. Kovacs and A. R. A. Conway, "Process overlap theory", Psychological Inquiry 27, 151–177 (2016). J. M. Wicherts, "The importance of measurement invariance in neurocognitive ability testing", The Clinical Neuropsychologist 30, 1006–1016 (2016). R. A. Kievit et al., "Mutualistic coupling between vocabulary and reasoning supports cognitive development during late adolescence and early adulthood", Psychological Science 28, 1419–1431 (2017). S. J. Ritchie and E. M. Tucker-Drob, "How much does education improve intelligence?", Psychological Science 29, 1358–1369 (2018). B. Bratsberg and O. Rogeberg, "Flynn effect and its reversal are both environmentally caused", PNAS 115, 6674–6678 (2018). R. T. Warne and C. Burningham, "Spearman's g found in 31 non-Western nations", Psychological Bulletin 145, 237–272 (2019). P. R. Sackett et al., "Revisiting meta-analytic estimates of validity in personnel selection", Journal of Applied Psychology 107, 2040–2068 (2022). M. Inglis and S. O'Hagan, "Stereotype threat, gender and mathematics attainment", PLoS ONE 17, e0267699 (2022). L. Waterhouse, "Why multiple intelligences theory is a neuromyth", Frontiers in Psychology 14, 1217288 (2023).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="row2"><div class="viz"><canvas id="c2"></canvas></div><div class="viz"><canvas id="c3"></canvas></div></div>
+<div id="leg"></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const TESTS = ["words", "reading", "facts", "blocks", "rotation", "patterns", "digits", "lists", "symbols"], W = 9, NMAX = 1000, grp = (i) => Math.floor(i / 3), STEPS = 40, TEND = 4;
+let seed = 1, base = null, hist = null, hkey = "", age = STEPS;
+const P = new L.Plot("#c", { height: 330, xlim: [0, 9], ylim: [0, 9], pad: { l: 66, r: 8, t: 26, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 185, xlim: [0.4, 9.6], ylim: [0, 6], pad: { l: 30, b: 32, r: 6, t: 24 } });
+const P3 = new L.Plot("#c3", { height: 185, xlim: [0.4, 9.6], ylim: [0, 1.5], pad: { l: 34, b: 32, r: 6, t: 24 } });
+const ui = L.controls("#ctl", {
+  m: { type: "select", label: "what creates the scores", options: { g: "one general factor g", mut: "mutualism: abilities help each other", ind: "independent abilities" }, value: "g" },
+  s: { label: "strength", min: 0, max: 1, step: 0.05, value: 0.7, fmt: (v) => v.toFixed(2) },
+  n: { label: "people tested", min: 50, max: NMAX, step: 50, value: 600 },
+  btns: { type: "buttons", items: [{ label: "▶ Let them grow up", primary: true, id: "play" }, { label: "New people", onClick: () => { seed++; init(); draw(); } }] },
+}, () => { age = STEPS; draw(); });
+function init() { const R = L.Random(300 + seed); base = L.range(NMAX).map(() => L.range(W * 4 + 4).map(() => R.n())); hkey = ""; age = STEPS; }
+const Mij = (i, j) => (ui.v.m !== "mut" || i === j ? 0 : 0.082 * ui.v.s ** 0.5 * (grp(i) === grp(j) ? 1.9 : 1));
+function limits(z) { const s = ui.v.m === "g" ? ui.v.s : 0, G = Math.sqrt(0.72 * s), C = Math.sqrt(0.2 * s), E = Math.sqrt(1 - 0.92 * s); return L.range(W).map((i) => 3 + 0.5 * (G * z[0] + C * z[1 + grp(i)] + E * z[4 + i])); }
+// growth of everybody, stored at STEPS + 1 moments (Euler, dt = 0.02)
+function grow() {
+  const key = ui.v.m + "|" + ui.v.s + "|" + ui.v.n + "|" + seed; if (key === hkey) return; hkey = key;
+  const n = ui.v.n, inner = 5, dt = TEND / STEPS / inner, M = L.range(W).map((i) => L.range(W).map((j) => Mij(i, j))), X = [], K = [], A = []; hist = [];
+  for (let p = 0; p < n; p++) { const z = base[p]; K.push(limits(z)); A.push(L.range(W).map((i) => 6 + 0.5 * z[4 + W + i])); X.push(L.range(W).map((i) => 0.05 + 0.01 * z[4 + 2 * W + i])); }
+  const snap = () => hist.push(X.map((x, p) => x.map((v, i) => v + 0.22 * base[p][4 + 3 * W + i]))); snap();
+  for (let t = 0; t < STEPS; t++) { for (let q = 0; q < inner; q++) for (let p = 0; p < n; p++) { const x = X[p], k = K[p], a = A[p], y = x.slice(); for (let i = 0; i < W; i++) { let h = 0; const m = M[i]; for (let j = 0; j < W; j++) h += m[j] * x[j]; y[i] = x[i] + dt * a[i] * x[i] * (1 - (x[i] - h) / k[i]); } X[p] = y; } snap(); }
+}
+function corr(D) { const n = D.length, mu = L.range(W).map((i) => L.mean(D.map((r) => r[i]))), C = L.zeros(W, W); D.forEach((r) => { for (let i = 0; i < W; i++) for (let j = i; j < W; j++) C[i][j] += (r[i] - mu[i]) * (r[j] - mu[j]); }); const s = L.range(W).map((i) => Math.sqrt(C[i][i])); return { sd: s.map((v) => v / Math.sqrt(n)), mu, R: L.range(W).map((i) => L.range(W).map((j) => (i <= j ? C[i][j] : C[j][i]) / (s[i] * s[j]))) }; }
+// lift the limit K of the first ability by 1 SD (0.5): how far does each grown ability move, in SD of its scores?
+function boost(sd) { const A = L.range(W).map((i) => L.range(W).map((j) => (i === j ? 1 : 0) - Mij(i, j))), d = L.solve(A, L.range(W).map((i) => (i === 0 ? 0.5 : 0))); return d.map((v, i) => v / sd[i]); }
+function stats() { grow(); const c = corr(hist[age]), full = age === STEPS ? c : corr(hist[STEPS]), ev = [...L.eigSym(c.R).values].sort((a, b) => b - a), off = []; for (let i = 0; i < W; i++) for (let j = i + 1; j < W; j++) off.push(c.R[i][j]); return { R: c.R, ev, mean: L.mean(off), min: Math.min(...off), neg: off.filter((v) => v < 0).length, share: ev[0] / W, b: boost(full.sd), level: L.mean(c.mu) }; }
+function draw() {
+  const q = stats(), ink = L.col("ink");
+  P.clear(); const base0 = L.hex2rgb(L.col("surface")), blue = L.hex2rgb(L.col("s1")), org = L.hex2rgb(L.col("s2"));
+  P.matrix(q.R, (v) => L.mix(base0, v >= 0 ? blue : org, Math.min(0.85, 0.05 + 0.85 * Math.abs(v))), [0, 0, 9, 9]);
+  for (let i = 0; i < W; i++) { P.text(TESTS[i], -0.12, 8.5 - i, { size: 11.5, align: "right", color: ink }); P.text(TESTS[i], i + 0.5, 9.3, { size: 11, align: "center", color: ink }); for (let j = 0; j < W; j++) P.text(i === j ? "1" : q.R[i][j].toFixed(2).replace("-0.00", "0.00").replace("-", "−"), j + 0.5, 8.5 - i, { size: 11, align: "center", halo: false, color: ink }); }
+  [3, 6].forEach((k) => { P.line([0, 9], [k, k], { color: L.col("surface"), width: 3 }); P.line([k, k], [0, 9], { color: L.col("surface"), width: 3 }); });
+  P2.clear().axes({ xlabel: "factor", xticks: L.range(1, 10), yticks: [0, 1, 2, 3, 4, 5, 6] }); P2.bars(L.range(1, 10), q.ev, 0.72, { colors: L.range(9).map((i) => L.col(i ? "ink2" : "s1")) }); P2.hline(1, { color: L.col("s2"), dash: [5, 4] });
+  P2.text("size of each factor (in tests)", P2.pl, 10, { px: true, size: 11.5, weight: 600, color: ink });
+  const top = Math.max(1.5, 1.12 * Math.max(...q.b)); P3.setLimits([0.4, 9.6], [0, top]); P3.clear().axes({ xlabel: "test", xticks: L.range(1, 10), xfmt: (v) => TESTS[v - 1][0] });
+  P3.bars(L.range(1, 10), q.b, 0.72, { colors: L.range(9).map((i) => L.col(i ? "s3" : "s4")) }); P3.text("gain if only “words” is lifted (SD)", 4, 10, { px: true, size: 11.5, weight: 600, color: ink });
+  L.readout("#ro", { "average correlation": q.mean.toFixed(2).replace("-", "−"), "lowest": q.min.toFixed(2).replace("-", "−"), "first factor covers": L.pct(q.share, 0), "average level": q.level.toFixed(2), "average gain of the other tests": L.mean(q.b.slice(1)).toFixed(2) + " SD" });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "first factor", color: L.col("s1"), kind: "box" }, { label: "other factors", color: L.col("ink2"), kind: "box" }, { label: "size of one average test", color: L.col("s2"), kind: "dash" }, { label: "the lifted ability", color: L.col("s4"), kind: "box" }, { label: "all others", color: L.col("s3"), kind: "box" }]);
+let clock = 0;
+const loop = L.loop((dt) => { if (age >= STEPS) { age = 0; clock = 0; } clock += dt; if (clock > 0.11) { clock = 0; age++; draw(); } if (age >= STEPS) return false; });
+L.playButton(ui.els.play, loop, ["▶ Let them grow up", "⏸ Pause"]);
+
+// mechanism flow: four tests, two explanations, one table
+(() => {
+  const N4 = ["words", "puzzles", "sums", "lists"], TN = ["s1", "s2", "s3", "s7"], r = 0.42, M = L.range(4).map((i) => L.range(4).map((j) => (i === j ? 1 : r)));
+  const table = (g, x, y, s, al, title) => { for (let i = 0; i < 4; i++) { g.text(x - 6, y + (i + 0.5) * s, N4[i], { size: 11.5, align: "right", alpha: al }); for (let j = 0; j < 4; j++) { g.box(x + j * s + 1, y + i * s + 1, s - 2, s - 2, { fill: g.a("s1", i === j ? 0.2 : 0.4), stroke: "surface", r: 3, lw: 0.5, alpha: al }); g.text(x + (j + 0.5) * s, y + (i + 0.5) * s, i === j ? "1" : M[i][j].toFixed(2), { size: 11.5, alpha: al, bold: i !== j }); } } if (title) g.text(x + 2 * s, y - 13, title, { size: 12, bold: true, alpha: al }); };
+  const gcause = (g, cx, w, u) => { g.box(cx - 30, 22, 60, 40, { tone: "s4", text: "g", size: 17, r: 20 }); N4.forEach((t, i) => { const x = cx + (i - 1.5) * w; g.arrow(cx, 64, x, 128, { p: u, color: "s4", lw: 2.2 }); g.box(x - w / 2 + 5, 130, w - 10, 34, { tone: TN[i], text: t, size: 12 }); }); };
+  const ring = (g, cx, cy, R, u, hop) => { const q = N4.map((_, i) => [cx + (i % 2 ? 1 : -1) * R * 1.25, cy + (i < 2 ? -1 : 1) * R]); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) { const [a, b] = [q[i], q[j]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), k = 34 / d; g.arrow(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k * 0.7, b[0] - (b[0] - a[0]) * k, b[1] - (b[1] - a[1]) * k * 0.7, { p: u, bend: 0.09, color: "s3", lw: 1.6 }); } q.forEach(([x, y], i) => { const s = 0.72 + 0.28 * hop; g.box(x - 34 * s, y - 17 * s, 68 * s, 34 * s, { tone: TN[i], text: N4[i], size: 12 }); }); };
+  const steps = [
+    { how: 0, title: "Test many people", dur: 4, text: "Everyone takes four very different tests: words, puzzles, sums and lists to remember. Each dot is one person's score, from low (left) to high (right).",
+      draw(g, p) { const x0 = 100, w = g.W - 130; [["person 1", [1.1, 0.7, 0.9, 0.2]], ["person 2", [-0.4, 0.3, -0.7, -0.2]], ["person 3", [0.2, -0.3, 0.5, 1.2]], ["person 4", [-1.2, -0.6, -0.9, -1.4]]].forEach(([n, z], k) => { const y = 34 + k * 40; g.text(x0 - 14, y, n, { size: 12, align: "right" }); g.line([[x0, y], [x0 + w, y]], { color: "axis", lw: 2 }); z.forEach((v, i) => g.dot(x0 + w / 2 + (v / 4) * w * g.seg(p, 0.1, 0.8), y, 7, { tone: TN[i] })); }); N4.forEach((t, i) => g.chip(x0 + w * (0.14 + 0.24 * i), 192, t, { tone: TN[i] })); } },
+    { how: 1, title: "Everything goes together", dur: 4, text: "Correlate each test with each other. All values are positive: people who are good at one tend to be good at the others. This is the positive manifold. (0.42 everywhere is a tidy example.)",
+      draw(g, p) { table(g, g.W * 0.3, 34, 40, g.seg(p, 0, 0.5)); g.wrap(g.W * 0.3 + 185, 84, "not one negative value", g.W * 0.7 - 200, { size: 13, bold: true, alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 2, title: "One number sums it up", dur: 4.5, text: "Factor analysis finds the best single summary, g. For this table the first factor covers $(1 + 3 \\times 0.42)/4 = 57\\ \\%$ of the differences. With more and noisier tests it is usually a bit under half.",
+      draw(g, p) { table(g, 80, 34, 36, 1); const x = 80 + 170, w = g.W - x - 30, u = g.seg(p, 0.2, 0.8); g.text(x, 66, "all differences in the four tests", { size: 12, align: "left", bold: true }); g.box(x, 80, w, 40, { r: 4 }); g.box(x, 80, w * 0.565 * u, 40, { fill: "s4", stroke: "s4", alpha: 0.7, r: 4 }); g.text(x + w * 0.28, 100, "g: 57 %", { size: 13, bold: true, alpha: u }); g.text(x + w * 0.78, 100, "specific", { size: 12, alpha: u }); } },
+    { how: 3, title: "Explanation A: a common cause", dur: 4, text: "Something general, for example efficient processing, feeds every test. People differ in it, and so all their scores rise and fall together.",
+      draw(g, p) { gcause(g, g.W / 2, Math.min(110, (g.W - 40) / 4), g.seg(p, 0.15, 0.7)); } },
+    { how: 4, title: "Explanation B: mutual help", dur: 5, text: "The abilities begin unrelated. While they grow, each supports the others: words help with sums, memory helps with words. Whoever has one good start gains a little everywhere.",
+      draw(g, p) { ring(g, g.W / 2, 100, 62, g.seg(p, 0.1, 0.6), g.seg(p, 0.3, 1)); } },
+    { how: 5, title: "Same table, different test", dur: 5.5, text: "Both stories predict the same correlations. They differ in what happens if only one ability is improved: under A the others stay where they are, under B they move up a little too.",
+      draw(g, p) { const u = g.seg(p, 0.25, 0.8), half = (g.W - 30) / 2; [["A: common cause", 0], ["B: mutual help", 0.35]].forEach(([t, gain], k) => { const x = 10 + k * (half + 10); g.box(x, 10, half, g.H - 20, { fill: "surface", stroke: "axis", r: 8 }); g.text(x + half / 2, 28, t, { size: 13, bold: true }); const bw = (half - 30) / 4; N4.forEach((n, i) => { const bx = x + 15 + i * bw, h0 = 74, add = (i === 0 ? 48 : 48 * gain) * u, yb = g.H - 40; g.box(bx + 6, yb - h0, bw - 12, h0, { fill: g.a("ink2", 0.25), stroke: "ink2", r: 2, lw: 1 }); if (add > 0.5) g.box(bx + 6, yb - h0 - add, bw - 12, add, { fill: i === 0 ? "s4" : "s3", stroke: i === 0 ? "s4" : "s3", r: 2 }); g.text(bx + bw / 2, yb + 13, n, { size: 11, max: bw }); }); }); } },
+  ];
+  L.flow({ title: "Watch one pattern get two explanations", steps, height: () => 215 });
+})();
+init(); draw();
+</script>
+</body></html>

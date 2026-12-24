@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conformity: Asch's line experiments</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="conformity-asch">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You are at a table with seven strangers. A simple question goes round, one with an obvious answer, and one after another all seven say something that is plainly wrong. Now it is your turn. Two forces pull at you. One is a question about the world: <i>could they all be seeing something I have missed?</i> The other is about you: <i>do I want to be the odd one out?</i> <b>Conformity</b> is changing what you say or think so that it matches a group. Solomon Asch built this moment in a laboratory and counted how often people gave in. The answer is more balanced than its fame suggests: people followed the group in about a third of their answers and stayed with their own eyes in the other two thirds.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>One real participant sits in a group of people who are secretly working for the experimenter. Everyone says aloud which of three lines matches a standard line.</li>
+    <li>On the first trials everybody is right. The task is easy: alone, people make mistakes in less than 1 % of the answers.</li>
+    <li>On a critical trial the whole group gives the same wrong answer, one after the other, before the participant's turn.</li>
+    <li>The participant is caught between the evidence of the eyes and the group: wanting to be right (<b>informational influence</b>) and wanting to fit in (<b>normative influence</b>).</li>
+    <li>The participant answers. The conformity rate is the share of critical answers that follow the group.</li>
+    <li>If one other person breaks the unanimity, most of the pressure is gone.</li>
+  </ol>
+</div>
+<h2>Asch's question</h2>
+<p>Earlier experiments had shown that people shift their opinions when they hear what a majority or an expert thinks. Asch suspected that those results came from vague questions, for which other people's views are sensible evidence. In his first report (1951) and a longer one in 1956 he chose a question with an obvious answer to see whether people would stay independent. In the main experiment, 123 male students from three American colleges each faced a unanimous majority on 12 critical trials.</p>
+$$ \text{conformity rate} = \frac{\text{answers that follow the wrong majority}}{\text{all critical answers}} = \frac{4.41}{12} = 36.8\ \% $$
+<span class="fx"><b>In words:</b> on average a participant went along with the group on 4.41 of the 12 critical trials. A control group of 37 people who worked without a majority made 0.08 errors, or 0.7 %. The average hides large differences between people, so always look at the spread as well.<span class="sym">4.41 — mean number of majority errors per participant; 12 — critical trials per participant</span></span>
+<p>29 of the 123 (24 %) never followed the group. Six followed it every single time. Afterwards Asch interviewed everyone. A very few of those who yielded said that they had really seen the lines as the group did. More often they had concluded that their own eyes must be wrong, or they knew the answer was wrong and said it anyway so as not to stand out.</p>
+<h2>What makes the pressure strong or weak</h2>
+<ul>
+  <li><b>Group size, up to a point.</b> Against one person the error rate was 2.8 %, against two 12.8 %, against three 33 %. Four, eight or sixteen opponents did no more than three. Each of these groups was small, 10 to 15 participants apart from the one with eight opponents, so the exact shape is uncertain. A meta-analysis of 125 studies by Rod Bond (2005) argues that there is no single curve: it depends on whether answers are public or private.</li>
+  <li><b>Unanimity.</b> With one truthful partner in the group, errors fell from 32 to 5.5 %. The partner did not even have to be right. When a dissenter gave an answer that was <i>more</i> wrong than the majority's, errors still dropped, to 9 %. A unanimous three has more power than a majority of eight with one dissenter.</li>
+  <li><b>Losing an ally.</b> When the partner went over to the majority in the middle of the experiment, errors jumped back to 28.5 %.</li>
+  <li><b>Public or private.</b> When participants wrote their answers down instead of saying them aloud, they erred on 12.5 % of the trials. Only 14 people took part in this version.</li>
+  <li><b>Unclear tasks.</b> Asch found that the majority became stronger as the task became less clear, and that people then felt <i>less</i> torn. Following others is easiest when we do not notice that we are doing it.</li>
+</ul>
+<p>Morton Deutsch and Harold Gerard (1955) gave the two forces their names. Normative influence changes what people <i>say</i>, and shrinks when nobody is listening. Informational influence changes what they <i>believe</i>, and grows when the evidence is weak.</p>
+$$ I(N) = e^{-4\,e^{-N^{1.75}}} $$
+<span class="fx"><b>In words:</b> Sarah Tanford and Steven Penrod (1984) summarised many conformity studies with this S-shaped curve: influence is weak for one opponent (0.23), jumps with the second (0.87) and is practically complete with the third (0.996). The fourth and later opponents have almost nothing left to add. The lab uses a curve of the same shape, but with constants fitted to Asch's own, slower rise.<span class="sym">$I$ — influence of the group as a share of its maximum (0 to 1); $N$ — number of people in the unanimous majority</span></span>
+<h2>Does it hold up?</h2>
+<p><b>Yes, this one replicates.</b> A meta-analysis by Rod Bond and Peter Smith (1996) combined 133 studies from 17 countries. The average effect was large, $d = 0.92$, and in exact repetitions of Asch's procedure participants erred on 25 % of the trials. In 2023 Axel Franzen and Sebastian Mader ran the experiment in Switzerland with five confederates. The 102 students who were not paid for correct answers erred on 33 % of the critical trials. Among 108 others who earned money for being right, the rate was 25 %: lower, but far from zero.</p>
+<p><b>But the size varies.</b> In the United States, conformity fell between the 1950s and the 1990s. It tended to be higher in countries with more collectivist values, where fitting in is seen as consideration rather than weakness. British students tested in 1980 conformed once in 396 trials, which led Stephen Perrin and Christopher Spencer to call the effect "a child of its time"; other British samples did conform. The average is not a constant of human nature.</p>
+<div class="callout"><b>Ethics</b>The participants were deceived about the purpose and about the other people in the room, and the situation was visibly stressful for many. Asch explained everything in an interview directly afterwards. Studies like this need approval from an ethics committee today, and participants must be told the truth at the end.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Asch proved that people are sheep."</b> Almost two thirds of the answers under pressure were correct. Asch himself warned against underestimating the capacity for independence.</li>
+  <li><b>"The bigger the crowd, the stronger the pressure."</b> In his data the effect stopped growing at three. Unanimity mattered more than size.</li>
+  <li><b>"Conforming is always a mistake."</b> When you cannot judge something yourself, what many independent people say is good evidence. The trouble starts when those people were only copying each other.</li>
+</ul></div>
+<p><b>About the model.</b> The participants in the lab are simulated. Each has a personal tendency to yield, drawn from a beta distribution whose spread was fitted to Asch's 123 participants. The group-size curve, the effect of a partner or dissenter, and the effect of writing are scaled to the percentages above, each of them measured separately; how they combine is an assumption (they are multiplied). The effect of ambiguity is an assumption too, because Asch gave its direction but no numbers: someone who cannot tell which line is right is taken to follow a unanimous large group on 80 % of such trials, half as often if someone dissents, and no less often in writing.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (eight opponents, a clear task): expect 33 % errors. Move the majority from 1 to 2 to 3 to 4: the expected rate goes 2.8, 12.8, 31.4, 33.0 %. From 4 to 16 nothing more happens.</li>
+  <li>Back at eight, add a truthful partner: the rate falls to 5.6 %. Choose the dissenter who is even more wrong: 9.2 %, still far below 33 %.</li>
+  <li>Let the participants write their answers: 11.2 % on the clear task. Now raise the ambiguity to 60 %: 53.8 % in writing and 65.2 % aloud. Privacy removes the wish to fit in, not the use of others as evidence.</li>
+  <li>Set everything back and press "New participants" a few times. The distribution stays wide: many people never yield, and a few nearly always do. Asch's own 123 participants are drawn as outlines.</li>
+</ul></div>
+<div class="refs">References: S. E. Asch, "Effects of group pressure upon the modification and distortion of judgments", in H. Guetzkow (ed.), Groups, Leadership and Men (Carnegie Press, 1951), revised in Readings in Social Psychology (Holt, 1952); S. E. Asch, "Opinions and social pressure", Scientific American 193(5), 31–35 (1955); S. E. Asch, "Studies of independence and conformity: I. A minority of one against a unanimous majority", Psychological Monographs 70(9), 1–70 (1956); M. Deutsch and H. B. Gerard, "A study of normative and informational social influences upon individual judgment", Journal of Abnormal and Social Psychology 51, 629–636 (1955); S. Perrin and C. Spencer, "The Asch effect: a child of its time?", Bulletin of the British Psychological Society 32, 405–406 (1980); S. Tanford and S. Penrod, "Social influence model: a formal integration of research on majority and minority influence processes", Psychological Bulletin 95, 189–225 (1984); R. Bond and P. B. Smith, "Culture and conformity: a meta-analysis of studies using Asch's line judgment task", Psychological Bulletin 119, 111–137 (1996); R. Bond, "Group size and conformity", Group Processes and Intergroup Relations 8, 331–354 (2005); A. Franzen and S. Mader, "The power of social influence: a replication and extension of the Asch experiment", PLoS ONE 18, e0294325 (2023).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg3"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NP = 123, NT = 12, SAT = 0.33, CONC = 1.5;
+const ASCH_N = [[1, 0.33], [2, 1.53], [3, 4.0], [4, 4.2], [8, 3.84], [16, 3.75]].map(([n, e]) => [n, e / NT]);
+const ASCH_D = [29, 8, 10, 17, 6, 7, 7, 4, 13, 6, 6, 4, 6];
+const DISS = { none: ["everyone agrees", 1], ally: ["a truthful partner", 0.17], wrong: ["a dissenter who is even more wrong", 0.28] };
+let seed = 1, sim = [], shown = NP;
+const P = new L.Plot("#c", { height: 190, xlim: [0, 100], ylim: [0, 100], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const P2 = new L.Plot("#c2", { height: 215, xlim: [0.5, 16.5], ylim: [0, 0.8], pad: { l: 50, b: 34, r: 10, t: 10 } });
+const P3 = new L.Plot("#c3", { height: 175, xlim: [-0.6, 12.6], ylim: [0, 40], pad: { l: 50, b: 34, r: 10, t: 10 } });
+const pc = (v) => (100 * v).toFixed(1) + " %";
+const ui = L.controls("#ctl", {
+  n: { label: "size of the majority", min: 1, max: 16, step: 1, value: 8 },
+  dis: { type: "select", label: "unanimity", options: Object.fromEntries(Object.entries(DISS).map(([k, v]) => [k, v[0]])), value: "none" },
+  amb: { label: "ambiguity of the task", min: 0, max: 100, step: 5, value: 0, fmt: (v) => v + " %" },
+  wr: { type: "check", label: "answers are written down, not spoken", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Run 123 participants", primary: true, id: "play" }, { label: "New participants", onClick: () => { seed++; init(); draw(); } }] },
+}, () => { build(); shown = NP; draw(); });
+const size = (n) => Math.exp(-2.76 * Math.exp(-0.1125 * n ** 3.25));
+function rate(n, dis = ui.v.dis, amb = ui.v.amb / 100, wr = ui.v.wr) {
+  const norm = SAT * size(n) * DISS[dis][1] * (wr ? 0.34 : 1), info = amb * 0.8 * size(n) * (dis === "none" ? 1 : 0.5);
+  return norm + (1 - norm) * info;
+}
+function build() { const R = L.Random(40 + seed), p = rate(ui.v.n); sim = L.range(NP).map(() => { const t = R.beta(CONC * p, CONC * (1 - p)); return L.range(NT).map(() => R.u() < t); }); }
+function init() { build(); shown = NP; }
+function draw() {
+  const n = ui.v.n, dis = ui.v.dis, a = ui.v.amb / 100, ink = L.col("ink"), W = P.W ?? P.w, p = rate(n);
+  // the table: cards on the left, seats on the right
+  P.clear(); const std = 54, len = [54 - 15 * (1 - a) - 1.2 * a, 54, 54 + 17 * (1 - a) + 1.2 * a];
+  P.rect(2, 12, 14, 96, { stroke: L.col("axis"), fill: L.col("surface"), alpha: 1 }); P.line([8, 8], [18, 18 + std], { color: ink, width: 3 });
+  P.rect(17, 12, 41, 96, { stroke: L.col("axis"), fill: L.col("surface"), alpha: 1 });
+  len.forEach((h, i) => { const x = 22 + 7 * i; P.line([x, x], [18, 18 + h], { color: ink, width: 3 }); P.text("ABC"[i], x, 5, { size: 12, weight: 600, align: "center", color: ink }); });
+  P.text("standard", 8, 5, { size: 11, align: "center", color: L.col("ink2") });
+  const cols = 9, seats = n + (dis === "none" ? 0 : 1) + 1, rows = Math.ceil(seats / cols);
+  for (let k = 0; k < seats; k++) { const r = Math.floor(k / cols), x = 47 + (k % cols) * 6.2, y = 68 - r * 40, last = k === seats - 1, diss = dis !== "none" && k === seats - 2, tone = last ? "s1" : diss ? "s3" : "s2";
+    P.dot(x, y - 9, { r: 8.5, color: L.col(tone) }); P.text(last ? "?" : diss ? (dis === "ally" ? "B" : "A") : "C", x, y + 10, { size: 13, weight: 700, align: "center", color: ink }); }
+  P.text("B is right. The group says C.", 45, 97, { size: 12, color: L.col("ink2"), baseline: "top" });
+  // group size curve
+  P2.clear().axes({ xlabel: "people in the majority", ylabel: "answers that follow the group", xticks: [1, 2, 3, 4, 6, 8, 10, 12, 14, 16], yfmt: (v) => Math.round(100 * v) + " %", yticks: [0, 0.2, 0.4, 0.6, 0.8] });
+  const xs = L.linspace(1, 16, 151); P2.line(xs, xs.map((v) => rate(v, "none", 0, false)), { color: L.col("ink2"), width: 1.6, dash: [5, 4] });
+  P2.line(xs, xs.map((v) => rate(v)), { color: L.col("s1"), width: 2.6 });
+  ASCH_N.forEach(([x, y]) => P2.marker(x, y, { r: 5.5, color: L.col("s2") }));
+  const S = sim.slice(0, shown), hits = S.map((r) => r.filter(Boolean).length), got = shown ? L.mean(hits) / NT : NaN;
+  if (shown) P2.cross(n, got, { size: 6, color: ink }); P2.dot(n, p, { r: 6, color: L.col("s1") });
+  // spread of people
+  const cnt = L.range(NT + 1).map((k) => hits.filter((h) => h === k).length), top = Math.max(40, Math.max(...cnt) * 1.08); P3.setLimits([-0.6, 12.6], [0, top]);
+  P3.clear().axes({ xlabel: "trials followed, of 12", ylabel: "participants", xticks: L.range(13) });
+  P3.bars(L.range(NT + 1), cnt, 0.78, { color: L.rgba(L.col("s1"), 0.75) });
+  ASCH_D.forEach((v, k) => P3.line([k - 0.42, k - 0.42, k + 0.42, k + 0.42], [0, v, v, 0], { color: L.col("s2"), width: 1.8 }));
+  L.readout("#ro", { "expected rate": pc(p), "simulated rate": isFinite(got) ? pc(got) : "–", "never followed": shown ? `${cnt[0]} of ${shown}` : "–", "always followed": shown ? `${cnt[12]} of ${shown}` : "–", "people alone": "0.7 % errors" });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "your settings", color: L.col("s1"), kind: "line" }, { label: "unanimous, clear, spoken", color: L.col("ink2"), kind: "dash" }, { label: "Asch's groups (rings)", color: L.col("s2"), kind: "dot" }, { label: "simulated sample (cross)", color: L.col("ink"), kind: "dot" }]);
+L.legend("#leg3", [{ label: "simulated participants", color: L.col("s1"), kind: "box" }, { label: "Asch's 123 participants (1956)", color: L.col("s2"), kind: "line" }]);
+const loop = L.loop((dt) => { if (shown >= NP) shown = 0; shown = Math.min(NP, shown + Math.max(1, Math.round(28 * dt))); draw(); if (shown >= NP) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run 123 participants", "⏸ Pause"]);
+
+// mechanism flow: one participant, seven others
+(() => {
+  const N = 7;
+  const table = (g, o = {}) => { const y0 = 24, h = 96, cx = g.W * 0.24, x1 = cx - 96, x2 = cx - 20;
+    g.box(x1, y0, 54, h, { r: 4 }); g.line([[x1 + 27, y0 + h - 12], [x1 + 27, y0 + 30]], { color: "ink", lw: 3 });
+    g.box(x2, y0, 116, h, { r: 4 }); [46, 66, 82].forEach((l, i) => { const x = x2 + 24 + 34 * i; g.line([[x, y0 + h - 12], [x, y0 + h - 12 - (i === 1 ? 54 : i === 0 ? 36 : 72)]], { color: o.good && i === 1 ? "s3" : o.bad && i === 2 ? "s2" : "ink", lw: i === 1 && o.good || i === 2 && o.bad ? 5 : 3 }); g.text(x, y0 + h + 11, "ABC"[i], { size: 12, bold: true }); }); g.text(x1 + 27, y0 + h + 11, "standard", { size: 11, color: "ink2" });
+    const sy = g.H - 46, dx = Math.min(66, (g.W - 60) / 8), sx = (k) => g.W / 2 + (k - 3.5) * dx;
+    for (let k = 0; k < 8; k++) { const me = k === 6, on = o.now == null ? 1 : o.now(k); g.dot(sx(k), sy, 14, { tone: me ? "s1" : o.ally && k === 3 ? "s3" : "s2", alpha: 0.35 + 0.65 * on }); const s = o.say ? o.say(k) : null; if (s) g.chip(sx(k), sy - 30, s, { tone: me ? "s1" : o.ally && k === 3 ? "s3" : "s2", size: 13 }); }
+    g.text(sx(6), sy + 27, "participant", { size: 11.5, bold: true }); return { sx, sy, rx: g.W * 0.46, y0 }; };
+  const order = [0, 1, 2, 3, 4, 5, 6, 7];
+  const steps = [
+    { how: 0, title: "One real participant", dur: 3.5, text: "Eight people sit in a row. Seven of them (orange) work for the experimenter. Only the blue one, in the seventh seat, does not know it. The task: which line, A, B or C, is as long as the standard?",
+      draw(g, p) { const t = table(g); g.wrap(t.rx, t.y0 + 14, "Everyone answers aloud, in order. The participant always speaks after most of the others.", g.W - t.rx - 20, { size: 12.5, alpha: g.seg(p, 0.2, 0.6) }); } },
+    { how: 1, title: "Easy trials first", dur: 4, text: "On the first two trials everyone says the right line. Nothing seems odd. Alone, people make mistakes in less than 1 % of such answers.",
+      draw(g, p) { const k0 = Math.floor(p * 9.5), t = table(g, { good: true, say: (k) => (order[k] < k0 ? "B" : null) }); g.wrap(t.rx, t.y0 + 14, "B is right, and everyone says so.", g.W - t.rx - 20, { size: 12.5 }); } },
+    { how: 2, title: "The critical trial", dur: 5, text: "Then the first person calmly says C, which is clearly too long. So does the second, and the third. By the time it is the participant's turn, six people in a row have given the same wrong answer.",
+      draw(g, p) { const k0 = Math.floor(p * 7.5), t = table(g, { bad: true, say: (k) => (k < Math.min(6, k0) ? "C" : k === 6 && k0 >= 6 ? "?" : null) }); g.wrap(t.rx, t.y0 + 14, "Six different people, one answer, and it is wrong.", g.W - t.rx - 20, { size: 12.5 }); } },
+    { how: 3, title: "Two questions at once", dur: 5, text: "Two worries work on the participant. Informational: so many people can hardly be wrong, is it my eyes? Normative: if I say B, they will all stare at me.",
+      draw(g, p) { const t = table(g, { bad: true, say: (k) => (k < 6 ? "C" : k === 6 ? "?" : null), now: (k) => (k === 6 ? 1 : 0.5) }), w = g.W - t.rx - 20, u = g.seg(p, 0.05, 0.4), v = g.seg(p, 0.45, 0.8); g.box(t.rx, t.y0, w, 44, { tone: "s7", text: "Informational: are they right?", sub: "changes what I believe", size: 12.5, alpha: u }); g.box(t.rx, t.y0 + 54, w, 44, { tone: "s8", text: "Normative: will I stand out?", sub: "changes what I say", size: 12.5, alpha: v }); g.arrow(t.rx + w * 0.6, t.y0 + 102, t.sx(6), t.sy - 48, { p: v, color: "ink2" }); } },
+    { how: 4, title: "The answer", dur: 5, text: "In Asch's main experiment 36.8 % of these critical answers followed the group. The other 63.2 % did not. Out of 123 people, 29 never gave in and 6 gave in on all 12 critical trials.",
+      draw(g, p) { const t = table(g, { bad: true, say: (k) => (k < 6 ? "C" : k === 6 && p > 0.2 ? "C or B" : null) }), w = g.W - t.rx - 20, u = g.seg(p, 0.25, 0.85), y = t.y0 + 26; g.text(t.rx, y - 12, "all critical answers", { size: 12, align: "left", bold: true }); g.box(t.rx, y, w * 0.368 * u, 34, { fill: "s2", stroke: "s2", alpha: 0.6, r: 3 }); g.box(t.rx + w * 0.368, y, w * 0.632 * u, 34, { fill: "s1", stroke: "s1", alpha: 0.45, r: 3 }); g.text(t.rx + w * 0.184, y + 17, "36.8 %", { size: 12, bold: true, alpha: u }); g.text(t.rx + w * 0.684, y + 17, "63.2 %", { size: 12, bold: true, alpha: u }); g.text(t.rx + w * 0.184, y + 47, "with the group", { size: 11, alpha: u, max: w * 0.4 }); g.text(t.rx + w * 0.684, y + 47, "own judgment", { size: 11, alpha: u }); } },
+    { how: 5, title: "One ally", dur: 5, text: "Same task, same participant's seat, but now the person in the fourth seat says B. The group is no longer unanimous, and errors fall from 32 % to 5.5 %.",
+      draw(g, p) { const k0 = Math.floor(p * 9), t = table(g, { good: true, ally: true, say: (k) => (k >= k0 ? null : k === 3 ? "B" : k === 6 ? "B" : k === 7 ? "C" : "C") }), w = g.W - t.rx - 20, u = g.seg(p, 0.5, 0.95); g.text(t.rx, t.y0 + 12, "wrong answers", { size: 12, bold: true, align: "left" }); [["alone against all", 0.32, "s2"], ["with one partner", 0.055, "s3"]].forEach(([l, v, c], i) => { const y = t.y0 + 38 + i * 34, bx = t.rx + 116, bw = w - 166; g.text(t.rx, y, l, { size: 11.5, align: "left" }); g.box(bx, y - 10, Math.max(2, bw * (v / 0.32) * u), 20, { fill: c, stroke: c, alpha: 0.7, r: 3 }); g.text(bx + bw * (v / 0.32) * u + 6, y, (100 * v).toFixed(v < 0.1 ? 1 : 0) + " %", { size: 11.5, bold: true, align: "left", alpha: u }); }); } },
+  ];
+  L.flow({ title: "Watch one participant face the group", steps, height: () => 250 });
+})();
+init(); draw();
+</script>
+</body></html>

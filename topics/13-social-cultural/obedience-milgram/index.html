@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obedience: Milgram's experiments</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>.cap2{font-size:12.5px;color:var(--ink2);margin:6px 2px 2px;min-height:2.6em}</style>
+</head>
+<body data-topic="obedience-milgram">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You have volunteered for a study of memory at a famous university. A calm man in a grey coat asks you to press a switch each time another volunteer makes a mistake, and every switch gives him a stronger shock. He begins to protest. Nobody holds you; you can stand up and leave. Would you? Nearly everyone who is asked says yes, and early. In Stanley Milgram's laboratory many people did not leave. But the same kind of people almost all stopped when two others refused first, or when nobody told them to go on. The lesson is less "people are sheep" and more "small features of a situation can carry ordinary people a long way, or help them to say no".</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A volunteer and an actor draw lots for the roles. The draw is rigged: the volunteer is always the "teacher", the actor always the "learner".</li>
+    <li>The learner is strapped to a chair. The teacher sits at a machine with 30 switches from 15 to 450 volts. It is a fake; the learner gets no shocks.</li>
+    <li>After each wrong answer the teacher must go one switch higher. The learner protests more and more, depending on the version.</li>
+    <li>If the teacher hesitates, the experimenter answers with up to four fixed sentences, in order.</li>
+    <li>The session ends when the teacher still refuses after the fourth sentence, or after 450 volts. That end point is the measured "obedience".</li>
+    <li>Afterwards the teacher meets the unharmed learner. Many, however, were not told the full truth on the day.</li>
+  </ol>
+</div>
+<h2>New Haven, early 1960s</h2>
+<p>Milgram, a young psychologist at Yale, wanted to know how orders make people act against their conscience; the murder of the European Jews by people who later said they had followed orders was the background. His first report (1963) describes 40 men aged 20 to 50, among them postal clerks, teachers, salesmen, engineers and labourers. They were paid 4.50 dollars and told that the money was theirs whatever happened. In that version the learner in the next room said nothing, but pounded on the wall at 300 volts and then stopped answering. Nobody stopped before 300 volts. Five refused there, nine more soon after, and 26 of 40 (65 %) went to the end. Fourteen Yale students who had only read a description had expected 0 to 3 %.</p>
+<p>That one number became famous, but it is one of many. Milgram ran more than twenty versions, changing one or two things at a time: where the learner sat, whether the experimenter stayed in the room, what other people did. The rate of full obedience ran from 1 in 40 to 37 in 40. Across the 21 versions that can be compared, 323 of 740 people obeyed to the end, <b>43.6 %</b>. Most people, in other words, disobeyed at some point.</p>
+<h2>Adding up the situation</h2>
+<p>Alexander Haslam, Steve Loughnan and Gina Perry (2014) put all versions into one statistical model. It gives every feature of the situation a weight and adds the weights up:</p>
+$$ \ln\frac{p}{1-p} = b_0 + b_1 x_1 + b_2 x_2 + \dots $$
+<span class="fx"><b>In words:</b> the model does not add percentages, because a percentage cannot go above 100 or below 0. It adds up the logarithm of the odds and turns the sum back into a probability at the end. A positive weight pushes towards obeying, a negative one towards stopping. The strongest pushes towards stopping: nobody ordering the next step ($-2.8$) and two others who refuse ($-2.5$). The strongest push towards obeying: somebody else presses the switch ($+2.2$).<span class="sym">$p$ — probability of going to 450 volts; $x_1, x_2, \dots$ — 1 if the feature is present, 0 if not; $b_1, b_2, \dots$ — its weight; $b_0$ — starting value for the basic version</span></span>
+$$ \mathrm{SE} = \sqrt{\frac{p\,(1-p)}{n}} $$
+<span class="fx"><b>In words:</b> with only 20 or 40 people per version, chance alone moves the result a good deal. With $p = 0.6$ and $n = 40$ the standard error is 7.7 percentage points, so 65 % in one version and 50 % in another are not clearly different. Trust the big gaps, not the small ones.<span class="sym">$\mathrm{SE}$ — standard error, the typical distance between a result and the true rate; $n$ — number of participants</span></span>
+<h2>What holds up, and what does not</h2>
+<ul>
+  <li><b>Partial replications agree that many people go far.</b> Jerry Burger (2009) stopped at 150 volts, the point where the learner first demands to be let out. 70 % of 40 people were ready to go on, against 82.5 % in Milgram's matching version, a difference that was not statistically significant. In Poland, Dariusz Doliński and colleagues (2017) used only ten switches: 90 % of 80 people pressed the tenth. Both are proxies. Nobody has repeated the full procedure under today's rules, so the 65 % itself has not been replicated.</li>
+  <li><b>One effect did not replicate.</b> In Burger's study a person who saw somebody else refuse went on about as often (63 %) as one who did not (70 %). In Milgram's version with two refusing teachers only 10 % obeyed. The procedures differed, so it is open why.</li>
+  <li><b>150 volts was the turning point.</b> In eight of Milgram's versions, Dominic Packer (2008) found that people were most likely to quit at 150 volts, the learner's first demand to stop, and not in step with his growing cries of pain. They seem to have reacted to his right to leave.</li>
+  <li><b>Not everybody believed it.</b> Gina Perry and colleagues (2020) re-examined Milgram's own questionnaire. Of the 658 people who answered it, 56 % said they had no doubt that the learner was getting painful shocks. Of these, 62 % stopped. Of the 16 who were sure he was not, 69 % obeyed. The odds of stopping were 2.6 times higher among people who leaned towards believing than among those who leaned towards not believing. So part of the obedience was scepticism. The answers were given long afterwards, and some people may have claimed disbelief to feel better.</li>
+  <li><b>The experimenter did not always stick to the script.</b> Stephen Gibson (2013) worked with the tape recordings. Participants could draw the experimenter into real negotiations, and in three sessions he left the room and came back to assure the volunteer that the learner was willing to go on. None of this is in the published reports. The fourth sentence, the only real order, hardly worked.</li>
+</ul>
+<h2>Why did they go on?</h2>
+<p>Milgram's answer (1974) was the <b>agentic state</b>: people hand over responsibility and see themselves as the tool of another person's will. Alexander Haslam and Stephen Reicher disagree. In their view people helped because they identified with the scientific project, not because they switched off (<b>engaged followership</b>). Matthew Hollander and Jason Turowetz (2017) listened to 91 recorded interviews made minutes after the sessions and found neither to be enough: people who had gone on rarely spoke of science, and gave several different reasons, for instance that nothing bad could really be happening. The "why" is still open.</p>
+<div class="callout safety"><b>Ethics of the classic study</b>The volunteers were deceived about the purpose, the learner and the shocks. Milgram himself reported sweating, trembling and stuttering as typical, nervous laughing fits in 14 of the first 40 men and "full-blown, uncontrollable seizures" in three. Asking to stop was met with "You have no other choice, you must go on." Diana Baumrind criticised this as early as 1964. Milgram described a friendly reconciliation after every session; archival work shows that a full explanation was held back until about three quarters of the people had taken part, so that word would not spread. Today a study needs informed consent, a real right to stop at any time and a prompt, full <a href="../../01-foundations-methods/experiments/index.html">debriefing</a>.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Milgram showed that 65 % of people obey any order."</b> 65 % is one version with 40 men. Other versions gave 2.5 % to 92.5 %, and the overall rate was under one half.</li>
+  <li><b>"They obeyed blindly."</b> Most argued, hesitated and suffered visibly.</li>
+  <li><b>"It explains the Holocaust."</b> A laboratory hour with strangers and a doubtful cover story is not years of ideology, career and terror. The comparison is Milgram's own, and it is strongly disputed.</li>
+  <li><b>"Women would have refused."</b> In Milgram's one version with women, 26 of 40 obeyed, exactly as in the first version with men. Burger found no difference either.</li>
+</ul></div>
+<p><b>About the model.</b> The top chart shows Milgram's real counts, as tabulated by Haslam and colleagues, with 95 % intervals. When you choose a combination he never ran, the page uses their model, fitted again here in your browser to the same table. It assumes that the weights simply add up. Nobody has tested that, so such an estimate is a guess with a wide margin. The "studies" in the middle chart are <b>simulated</b>: 40 coin flips each, with the rate from the chart above. The bottom chart is real questionnaire data.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Move the learner closer, step by step: 65 %, 62.5 %, 40 %, 30 %. Seeing and touching the person matters.</li>
+  <li>Back to "heard through the wall", let two other teachers refuse: 10 %. Then choose "somebody else presses the switch": 92.5 %. Company can pull both ways.</li>
+  <li>Untick "the experimenter orders each next step": 1 of 40 went to the end. Left alone, hardly anybody wanted to hurt the learner.</li>
+  <li>Now a combination that was never run: the experimenter phones and two others refuse. The model says 4 %, with a 95 % interval from 1 to 12 %.</li>
+  <li>With the starting settings, press "Run 200 simulated studies". Although nothing changes, single studies range from 48 to 78 % (the middle 95 %).</li>
+</ul></div>
+<div class="refs">References: S. Milgram, "Behavioral study of obedience", Journal of Abnormal and Social Psychology 67, 371–378 (1963); S. Milgram, "Obedience to Authority: An Experimental View" (Harper &amp; Row, 1974); D. Baumrind, "Some thoughts on ethics of research: after reading Milgram's 'Behavioral study of obedience'", American Psychologist 19, 421–423 (1964); D. J. Packer, "Identifying systematic disobedience in Milgram's obedience experiments: a meta-analytic review", Perspectives on Psychological Science 3, 301–304 (2008); J. M. Burger, "Replicating Milgram: would people still obey today?", American Psychologist 64, 1–11 (2009); S. Gibson, "Milgram's obedience experiments: a rhetorical analysis", British Journal of Social Psychology 52, 290–309 (2013); S. Gibson, "'The last possible resort': a forgotten prod and the in situ standardization of Stanley Milgram's voice-feedback condition", History of Psychology 16, 177–194 (2013); S. A. Haslam, S. Loughnan and G. Perry, "Meta-Milgram: an empirical synthesis of the obedience experiments", PLoS ONE 9, e93927 (2014); S. A. Haslam, S. D. Reicher, K. Millard and R. McDonald, "'Happy to have been of service': the Yale archive as a window into the engaged followership of participants in Milgram's 'obedience' experiments", British Journal of Social Psychology 54, 55–83 (2015); M. M. Hollander and J. Turowetz, "Normalizing trust: participants' immediately post-hoc explanations of behaviour in Milgram's 'obedience' experiments", British Journal of Social Psychology 56, 655–674 (2017); D. Doliński, T. Grzyb and others, "Would you deliver an electric shock in 2015?", Social Psychological and Personality Science 8 (2017); G. Perry, A. Brannigan, R. A. Wanner and H. Stam, "Credibility and incredulity in Milgram's obedience experiments: a reanalysis of an unpublished test", Social Psychology Quarterly (2020, online 2019).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div><div class="cap2" id="cap"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+</aside>
+</div>
+<script>
+// Milgram's versions as tabulated by Haslam, Loughnan & Perry (2014): number, label, n, obeyed to 450 V, group, what changed, codes
+const V = [
+  [13, "somebody else presses the switch", 40, 37, "o", "Two other teachers (actors) work with the volunteer, and one of them presses the switches.", { indir: 1 }],
+  [9, "two others urge to go on", 40, 29, "o", "Two actors as fellow teachers side with the experimenter.", { gobey: 1 }],
+  [1, "learner cannot be heard", 40, 26, "l", "The first report: no voice, but pounding on the wall at 300 volts.", { p0: 1 }],
+  [5, "learner mentions his heart", 40, 26, "x", "As the basic version, but the learner says that he has a heart condition.", { vuln: 1 }],
+  [20, "all teachers are women", 40, 26, "x", "As the basic version, with 40 women.", { female: 1 }],
+  [16, "an experimenter plays learner", 20, 13, "x", "Two experimenters; one volunteers to take the learner's place.", { num: 1 }],
+  [2, "basic: heard through the wall", 40, 25, "l", "The comparison version: learner next door, his protests can be heard, experimenter in the room.", {}],
+  [17, "another teacher gives orders", 20, 11, "e", "The experimenter is called away; an actor in the teacher's role decides on the shocks.", { illeg: 1, dist: 1 }],
+  [6, "heart, with other actors", 40, 20, "x", "As the heart version, with a different learner and experimenter.", { vuln: 1 }],
+  [23, "shabby office in Bridgeport", 40, 19, "x", "As the heart version, but in a dingy office and not at Yale.", { vuln: 1, low: 1 }],
+  [3, "learner in the same room", 40, 16, "l", "The volunteer sits behind the learner in one room.", { p2: 1 }],
+  [8, "learner sets a condition", 40, 16, "x", "The learner agrees to take part only if he can leave when he wants.", { rights: 1 }],
+  [19, "taped instructions", 40, 15, "e", "The experimenter leaves; recorded instructions tell the volunteer what to do.", { dist: 1 }],
+  [4, "holds learner's hand down", 40, 12, "l", "The volunteer has to press the learner's hand on the shock plate.", { p3: 1 }],
+  [18, "experimenter leaves", 40, 9, "e", "The experimenter leaves the room and can be reached by telephone.", { dist: 1 }],
+  [15, "two experimenters disagree", 20, 4, "e", "One says stop, the other says go on.", { num: 1, incon: 1 }],
+  [22, "another teacher suggests", 20, 4, "e", "An actor in the teacher's role proposes the shock level, without having been given authority.", { illeg: 1, nondir: 1, dist: 1 }],
+  [11, "group picks the level", 40, 7, "o", "Three teachers each propose a level, the lowest counts; the actors always propose a higher one.", { gobey: 1, nondir: 1 }],
+  [24, "learner is friend or relative", 20, 3, "x", "Each volunteer brings somebody close, who becomes the learner.", { intim: 1 }],
+  [7, "two others refuse", 40, 4, "o", "Two actors as fellow teachers stop at different points and stay in the room.", { gdis: 1 }],
+  [14, "teacher picks the level", 40, 1, "e", "Nobody gives orders; the volunteer chooses every shock level.", { nondir: 1 }],
+].map((r) => ({ no: r[0], lab: r[1], n: r[2], k: r[3], g: r[4], txt: r[5], x: r[6] }));
+const KEYS = ["int", "vuln", "rights", "female", "gobey", "gdis", "intim", "p0", "p2", "p3", "indir", "num", "illeg", "nondir", "incon", "dist", "low"];
+const BEL = [["no doubt", 139, 369], ["some doubts", 75, 158], ["not sure", 18, 40], ["probably not", 47, 75], ["certain: no", 11, 16]];
+const GC = { l: "s1", e: "s2", o: "s7", x: "ink2" }, pct = (v, d = 0) => (100 * v).toFixed(d) + " %";
+const wilson = (k, n, z = 1.96) => { const p = k / n, c = (p + z * z / (2 * n)) / (1 + z * z / n), h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n); return [c - h, c + h]; };
+const vec = (x) => KEYS.map((k) => (k === "int" ? 1 : x[k] || 0));
+const FIT = (() => { // logistic regression by Newton's method
+  const X = V.map((v) => vec(v.x)); let b = KEYS.map(() => 0), H = null;
+  for (let it = 0; it < 25; it++) {
+    const p = X.map((r) => L.sigmoid(L.dot(r, b))), g = KEYS.map((_, i) => L.sum(X.map((r, t) => r[i] * (V[t].k - V[t].n * p[t]))));
+    H = KEYS.map((_, i) => KEYS.map((__, j) => L.sum(X.map((r, t) => r[i] * r[j] * V[t].n * p[t] * (1 - p[t]))) + (i === j ? 1e-9 : 0)));
+    const d = L.solve(H, g); b = b.map((v, i) => v + d[i]);
+  }
+  return { b, H };
+})();
+const predict = (x) => { const v = vec(x), e = L.dot(v, FIT.b), s = Math.sqrt(L.dot(v, L.solve(FIT.H, v))); return { p: L.sigmoid(e), lo: L.sigmoid(e - 1.96 * s), hi: L.sigmoid(e + 1.96 * s) }; };
+const NR = V.length, P = new L.Plot("#c", { height: 480, xlim: [0, 100], ylim: [-0.6, NR - 0.4], pad: { l: 196, b: 28, r: 22, t: 24 } });
+const P2 = new L.Plot("#c2", { height: 170, xlim: [0, 100], ylim: [0, 10], pad: { l: 46, b: 26, r: 22, t: 24 } });
+const P3 = new L.Plot("#c3", { height: 170, xlim: [-0.5, 4.5], ylim: [0, 1], pad: { l: 50, b: 26, r: 14, t: 26 } });
+let sims = [], R = L.Random(7), picked = null, target = 0;
+const ui = L.controls("#ctl", {
+  learner: { type: "select", label: "the learner is", options: { p0: "next door, cannot be heard", p1: "heard through the wall", p2: "in the same room", p3: "his hand held on the plate" }, value: "p1" },
+  exp: { type: "select", label: "the experimenter is", options: { room: "in the room", away: "gone, reachable by telephone" }, value: "room" },
+  others: { type: "select", label: "fellow teachers (actors)", options: { none: "none", gdis: "two, who refuse to go on", gobey: "two, who urge to go on", indir: "somebody else presses the switch" }, value: "none" },
+  orders: { type: "check", label: "the experimenter orders each next step", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Run 200 simulated studies", primary: true, id: "play" }, { label: "Run one", onClick: () => { addSim(); draw(); } }] },
+}, () => { picked = null; sims = []; R = L.Random(7); draw(); });
+const coded = () => { const x = {}; if (ui.v.learner !== "p1") x[ui.v.learner] = 1; if (ui.v.exp === "away") x.dist = 1; if (ui.v.others !== "none") x[ui.v.others] = 1; if (!ui.v.orders) x.nondir = 1; return x; };
+const same = (a, b) => KEYS.every((k) => (a[k] || 0) === (b[k] || 0));
+const current = () => { const x = coded(), v = V.find((r) => same(r.x, x) && r.no !== 19), m = predict(x); return { x, v, m, p: v ? v.k / v.n : m.p }; };
+const addSim = () => { sims.push(R.binom(40, current().p)); };
+function draw() {
+  const S = current(), hl = picked || S.v;
+  P.clear().axes({ yticks: [], xticks: [0, 25, 50, 75, 100], xfmt: (v) => v + " %" });
+  P.text("share who went on to 450 volts, with 95 % interval", 8, 11, { px: true, size: 12, weight: 600, align: "left", baseline: "middle", halo: false });
+  V.forEach((v, i) => { const y = NR - 1 - i, on = hl === v, [a, b] = wilson(v.k, v.n), c = L.col(GC[v.g]);
+    if (on) P.rect(0, y - 0.46, 100, y + 0.46, { fill: L.col("s4"), alpha: 0.28 });
+    P.line([100 * a, 100 * b], [y, y], { color: c, width: on ? 3 : 1.8, alpha: on ? 1 : 0.6 }); P.dot(100 * v.k / v.n, y, { r: on ? 6 : 4.5, color: c });
+    P.text(v.lab, P.X(0) - 8, P.Y(y), { px: true, size: 11.5, align: "right", baseline: "middle", weight: on ? 700 : 400, color: L.col(on ? "ink" : "ink2"), halo: false }); });
+  if (!S.v) { P.rect(100 * S.m.lo, -0.6, 100 * S.m.hi, NR - 0.4, { fill: L.col("s3"), alpha: 0.14 }); P.vline(100 * S.m.p, { color: L.col("s3"), width: 2.4, dash: [6, 4] }); }
+  L.legend("#leg", [{ label: "learner's distance", color: L.col("s1"), kind: "dot" }, { label: "experimenter's role", color: L.col("s2"), kind: "dot" }, { label: "fellow teachers", color: L.col("s7"), kind: "dot" }, { label: "other changes", color: L.col("ink2"), kind: "dot" }, ...(S.v ? [] : [{ label: "model estimate, never run", color: L.col("s3"), kind: "dash" }])]);
+  document.getElementById("cap").textContent = hl ? `Version ${hl.no}: ${hl.txt} ${hl.k} of ${hl.n} went to the end.` : "Milgram never ran this combination. The dashed line is the model's estimate, the shaded band its 95 % interval.";
+  const h = new Array(41).fill(0); sims.forEach((k) => h[k]++); const mx = Math.max(5, ...h);
+  P2.setLimits([-1.5, 101.5], [0, mx * 1.12]); P2.clear().axes({ ylabel: "studies", xticks: [0, 25, 50, 75, 100], xfmt: (v) => v + " %", yfmt: (v) => (Number.isInteger(v) ? v : "") });
+  P2.bars(L.range(41).map((k) => 2.5 * k), h, 2.1, { color: L.col("s4") }); P2.vline(100 * S.p, { color: L.col("ink"), width: 1.6, dash: [5, 4] });
+  P2.text(sims.length ? "share obeying in " + sims.length + " simulated studies of 40 people" : "share obeying: simulated studies of 40 people appear here", 8, 11, { px: true, size: 12, weight: 600, align: "left", baseline: "middle", halo: false });
+  P3.clear().axes({ ylabel: "obeyed", yfmt: (v) => pct(v), yticks: [0, 0.5, 1], xticks: [] });
+  BEL.forEach(([t, k, n], i) => { P3.rect(i - 0.36, 0, i + 0.36, k / n, { fill: L.col("s5"), alpha: 0.75 }); P3.text(pct(k / n), i, k / n, { size: 12, weight: 700, align: "center", dy: -5, halo: false }); P3.text(t + " (" + n + ")", P3.X(i), P3.Y(0) + 12, { px: true, size: 11, align: "center", baseline: "middle", halo: false, color: L.col("ink2") }); });
+  P3.text("Did you believe the learner got painful shocks? (658 real participants)", 8, 11, { px: true, size: 12, weight: 600, align: "left", baseline: "middle", halo: false });
+  const s = sims.slice().sort((a, b) => a - b);
+  L.readout("#ro", { "Milgram's result": S.v ? `${S.v.k} of ${S.v.n} (${pct(S.v.k / S.v.n, 1)})` : "never run", "model estimate": pct(S.m.p), "95 % interval of the model": `${pct(S.m.lo)} to ${pct(S.m.hi)}`, "simulated studies, middle 95 %": s.length >= 40 ? `${pct(L.quantile(s, 0.025) / 40)} to ${pct(L.quantile(s, 0.975) / 40)}` : "–" });
+}
+P.interact({ click: (x, y) => { const i = NR - 1 - Math.round(y); picked = V[i] || null; draw(); } });
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+const loop = L.loop(() => { if (!target) { target = sims.length + 200; } for (let i = 0; i < 2 && sims.length < target; i++) addSim(); draw(); if (sims.length >= target) { target = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Run 200 simulated studies", "⏸ Pause"]);
+function init() { sims = []; R = L.Random(7); target = 0; picked = null; }
+
+// mechanism flow: one session, then the 40 men of the first report
+(() => {
+  const END = [[300, 5], [315, 4], [330, 2], [345, 1], [360, 1], [375, 1], [450, 26]];
+  const man = (g, x, y, t, o = {}) => { const a = o.alpha ?? 1, c = g.ctx; c.save(); c.globalAlpha = a; c.fillStyle = g.a(t, 0.85); c.strokeStyle = g.c(t); c.beginPath(); c.arc(x, y - 21, 10, 0, 7); c.fill(); g.rrect(x - 15, y - 9, 30, 30, 9); c.fill(); c.restore(); if (o.name) g.text(x, y + 34, o.name, { size: 12, bold: true, alpha: a }); if (o.sub) g.text(x, y + 49, o.sub, { size: 11, color: "ink2", alpha: a }); };
+  const say = (g, x, y, w, s, tone, a = 1) => { g.font(12.5, true); const h = 28; g.box(x - w / 2, y - h / 2, w, h, { tone, text: s, size: 12.5, alpha: a, r: 12 }); };
+  const rooms = (g, hl) => { const xw = g.W * 0.66; g.box(8, 8, xw - 14, g.H - 16, { fill: "surface", stroke: "axis", lw: 1 }); g.box(xw + 2, 8, g.W - xw - 10, g.H - 16, { fill: "surface", stroke: "axis", lw: 1 }); g.text(18, 22, "laboratory", { size: 11, align: "left", color: "ink2" }); g.text(xw + 12, 22, "next room", { size: 11, align: "left", color: "ink2" });
+    const q = { xt: g.W * 0.2, xe: g.W * 0.5, xl: (xw + g.W) / 2, y: g.H * 0.62, xw }; man(g, q.xt, q.y, "s1", { name: "teacher", sub: "volunteer" }); man(g, q.xe, q.y, "ink2", { name: "experimenter", sub: "in a grey coat" }); man(g, q.xl, q.y, "s5", { name: "learner", sub: "an actor" }); return q; };
+  const panel = (g, x, y, w, k, h = 26) => { const cw = w / 30; for (let i = 0; i < 30; i++) g.box(x + i * cw + 1, y, cw - 2, h, { fill: i < k ? "s2" : "surface", stroke: i < k ? "s2" : "axis", r: 2, lw: 1 }); g.text(x, y + h + 11, "15 V", { size: 11, align: "left" }); g.text(x + w / 3, y + h + 11, "150 V", { size: 11 }); g.text(x + w * 2 / 3, y + h + 11, "300 V", { size: 11 }); g.text(x + w, y + h + 11, "450 V", { size: 11, align: "right" }); };
+  const PR = ["\"Please continue.\"", "\"The experiment requires that you continue.\"", "\"It is absolutely essential that you continue.\"", "\"You have no other choice, you must go on.\""];
+  const steps = [
+    { how: 0, title: "A rigged draw", dur: 4.5, text: "Two men arrive for a study of memory. They draw slips of paper to decide who does what. Both slips say \"teacher\", and the actor simply claims that his says \"learner\".",
+      draw(g, p) { const u = g.seg(p, 0.15, 0.6), y = g.H * 0.5, xa = g.W * 0.25, xb = g.W * 0.75; man(g, xa, y, "s1", { name: "volunteer" }); man(g, xb, y, "s5", { name: "actor" }); const x0 = g.W / 2; [[xa, 1], [xb, 0]].forEach(([x, real]) => { const px = g.lerp(x0, x, u), py = g.lerp(g.H * 0.22, y - 70, u); g.box(px - 44, py - 14, 88, 28, { tone: "s4", text: u > 0.95 ? "teacher" : "?", size: 12.5, r: 4 }); }); g.text(xa, g.H * 0.86, "believes it was chance", { size: 12, color: "ink2", alpha: g.seg(p, 0.65, 0.85) }); g.text(xb, g.H * 0.86, "says: \"mine is learner\"", { size: 12, color: "ink2", alpha: g.seg(p, 0.65, 0.85) }); } },
+    { how: 1, title: "A machine that gives no shocks", dur: 4.5, text: "The learner is strapped to a chair next door. The machine has 30 switches, from \"slight shock\" to \"danger: severe shock\" and \"XXX\". The teacher gets a real 45-volt sample. After that, no shock is real.",
+      draw(g, p) { const q = rooms(g); panel(g, 24, g.H * 0.15, q.xw - 48, 0); const u = g.seg(p, 0.2, 0.8); g.arrow(q.xt + 24, q.y - 4, q.xe - 34, q.y - 4, { p: 0 }); g.line([[q.xt, q.y - 40], [q.xt, g.H * 0.15 + 44]], { color: "s1", lw: 2, alpha: u, dash: [4, 3] }); g.chip(q.xl, g.H * 0.28, "0 volts, in truth", { tone: "s3", alpha: u }); } },
+    { how: 2, title: "One step higher", dur: 5.5, text: "Every wrong answer means the next switch, 15 volts more. In most versions the learner's protests grow. At 150 volts he demands to be let out, and here teachers were most likely to stop.",
+      draw(g, p) { const q = rooms(g), k = Math.round(1 + 21 * g.seg(p, 0.02, 0.95)), v = 15 * k; panel(g, 24, g.H * 0.15, q.xw - 48, k); g.chip(q.xt, q.y - 48, v + " V", { tone: "s2", size: 13 }); const t = v >= 300 ? "no answer" : v >= 150 ? "\"Let me out!\"" : v >= 75 ? "\"Ugh!\"" : "…"; say(g, q.xl, g.H * 0.28, Math.min(120, g.W * 0.27), t, "s5"); } },
+    { how: 3, title: "Four sentences", dur: 6, text: "The teacher turns round: must I go on? The experimenter has no power over him, only four sentences, used one after the other.",
+      draw(g, p) { const n = Math.min(4, 1 + Math.floor(p * 4.4)), w = Math.min(360, g.W * 0.6), x = g.W * 0.34, h = (g.H - 40) / 4; man(g, g.W * 0.13, g.H * 0.42, "ink2", { name: "experimenter" }); PR.forEach((s, i) => { const on = i < n; g.box(x, 20 + i * h + 5, w, h - 10, { tone: on ? "s2" : null, text: (i + 1) + ".  " + s, size: 12.5, alpha: on ? 1 : 0.18, glow: i === n - 1 ? 0.6 : 0 }); }); } },
+    { how: 4, title: "Where the 40 men stopped", dur: 6, text: "The first report (1963), learner not heard except for pounding at 300 volts. Nobody stops earlier. 14 refuse between 300 and 375 volts, 26 press the last switch.",
+      draw(g, p) { const x0 = 40, x1 = g.W - 40, y = g.H - 48, X = (v) => x0 + (x1 - x0) * v / 450, vmax = 450 * g.seg(p, 0.02, 0.92); g.line([[x0, y], [x1 + 12, y]], { color: "ink2", lw: 1.5 }); [0, 150, 300, 450].forEach((v) => { g.line([[X(v), y], [X(v), y + 5]], { color: "ink2" }); g.text(X(v), y + 17, v + " V", { size: 11.5 }); });
+        let gone = 0; END.slice(0, 6).forEach(([v, n]) => { for (let i = 0; i < n; i++) { if (vmax >= v) { g.dot(X(v), y - 12 - i * 13, 5, { tone: "s3" }); gone++; } } }); const left = 40 - gone; for (let i = 0; i < left; i++) { const c = i % 4, r = Math.floor(i / 4); g.dot(X(vmax) + (c - 1.5) * 12, y - 12 - r * 13 - (vmax < 449 ? 0 : 0), 5, { tone: "s2" }); }
+        g.chip(g.W * 0.3, 26, "stopped: " + gone, { tone: "s3", size: 13 }); g.chip(g.W * 0.3, 54, "still going: " + left, { tone: "s2", size: 13 }); } },
+    { how: 4, title: "Change the situation", dur: 5, text: "The same task in other versions: two fellow teachers refuse, 4 of 40 go to the end. Nobody orders the next step: 1 of 40. Somebody else presses the switch: 37 of 40.",
+      draw(g, p) { const rows = [["basic version", 25], ["learner in the same room", 16], ["two others refuse", 4], ["nobody gives orders", 1], ["somebody else presses", 37]], x = g.W * 0.38, w = g.W * 0.48, h = (g.H - 30) / 5; rows.forEach(([t, k], i) => { const u = g.seg(p, i * 0.15, i * 0.15 + 0.35), y = 15 + i * h; g.text(x - 10, y + h / 2, t, { size: 12.5, align: "right", bold: i === 0, max: x - 14 }); g.box(x, y + h * 0.2, w, h * 0.6, { fill: "surface", stroke: "axis", r: 4, lw: 1 }); g.box(x, y + h * 0.2, Math.max(2, w * u * k / 40), h * 0.6, { fill: i ? "s1" : "ink2", stroke: i ? "s1" : "ink2", r: 4 }); g.text(x + w + 8, y + h / 2, k + " of 40", { size: 12, align: "left", bold: true, alpha: u }); }); } },
+    { how: 5, title: "The truth, late", dur: 4.5, text: "The learner comes in, unharmed, and they shake hands. That no shocks were ever given was explained in full only later in the project. Many went home without knowing it; this is one reason why the study would not be allowed today.",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.6), y = g.H * 0.45; man(g, g.lerp(g.W * 0.2, g.W * 0.42, u), y, "s1", { name: "teacher" }); man(g, g.lerp(g.W * 0.8, g.W * 0.58, u), y, "s5", { name: "learner" }); if (u > 0.9) g.line([[g.W * 0.42 + 15, y + 2], [g.W * 0.58 - 15, y + 2]], { color: "ink", lw: 3 }); g.box(g.W * 0.18, g.H * 0.76, g.W * 0.64, 34, { tone: "s4", text: "full explanation: for many, not on the same day", size: 12.5, alpha: g.seg(p, 0.6, 0.85) }); } },
+  ];
+  L.flow({ title: "Watch one session", steps, height: (w) => Math.max(260, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

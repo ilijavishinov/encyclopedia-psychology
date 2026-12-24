@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The stress response</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>.cap2{font-size:12.5px;color:var(--ink2);margin:6px 2px 2px}</style>
+</head>
+<body data-topic="stress-response">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A fire brigade is useful because it comes at once, uses a lot of water, and goes home again. If it were called out ten times a day, or kept the hoses running all night after a small fire, the water damage would soon be worse than the flames. The <b>stress response</b> is the body's fire brigade. It moves energy to where it is needed and makes us alert. One call-out does no harm. The cost comes from call-outs that are too many, that never become routine, or that do not end when the danger is over.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The brain judges a situation: does something important hang on it, and can I control it?</li>
+    <li>The fast route: nerves reach the inner part of the adrenal glands, adrenaline pours out, heart and breathing speed up.</li>
+    <li>The slow route, a relay of three stations: the hypothalamus sends CRH to the pituitary gland, the pituitary sends ACTH into the blood, and the outer part of the adrenal glands answers with cortisol.</li>
+    <li>Cortisol peaks well after the event, about 20 to 40 minutes from its start. It helps to supply energy and restrains inflammation.</li>
+    <li>Cortisol also acts back on the brain and turns its own production down. The level falls to where it started.</li>
+    <li>If the calls come too often, or the alarm stays on, the excess adds up: allostatic load.</li>
+  </ol>
+</div>
+<h2>From sick rats to a word everybody uses</h2>
+<p>In the 1930s Hans Selye, a young biochemist in Montreal, injected rats with extracts of ovaries and placenta. He hoped to find a new hormone. The animals' adrenal glands grew, the thymus and lymph nodes shrank, and the stomach bled. Then he saw the same three changes after other fluids and after quite different kinds of harm. His letter of 1936, 74 lines long, described a general reaction of the body to damage of any kind. He later distinguished three stages: <b>alarm</b>, when the defences are mobilised; <b>resistance</b>, when the body seems to have adapted; and <b>exhaustion</b>, when the harm lasts too long. He called this the <b>general adaptation syndrome</b> and gave the word "stress" its modern meaning. Bruce McEwen and Eliot Stellar (1993) added the idea of a price. The body stays stable by changing (<b>allostasis</b>), and the wear from doing so again and again is the <b>allostatic load</b>.</p>
+<h2>A rise, a delay, a fall</h2>
+$$ \frac{dC}{dt} = \frac{1 - C}{\tau} + g\,A $$
+<span class="fx"><b>In words:</b> two things change the cortisol level at every moment. The adrenal glands add some, in proportion to the ACTH signal, and the body clears away part of whatever is above the resting level. Clearing takes time: half of an extra dose is gone after roughly an hour (one small study measured 66 ± 18 minutes in the blood, another method gave 40). That is why cortisol is still high when the event is long over.<span class="sym">$C$ — cortisol, as a multiple of the resting level; $A$ — ACTH signal; $g$ — how strongly the adrenal glands answer; $\tau$ — clearing time, 87 minutes in the lab (half gone in 60)</span></span>
+$$ \text{load} = \int (C - 1)\,dt $$
+<span class="fx"><b>In words:</b> the lab measures the burden as the area between the cortisol curve and the resting level: how much too high, times how long. A high short peak can cost less than a moderate level that lasts all day.<span class="sym">$\int \dots dt$ — add up over time; unit: multiples of the resting level × hours</span></span>
+<h2>What holds up, and how well</h2>
+<ul>
+  <li><b>The relay itself is very well established</b>, in animals and in humans. In a standard laboratory test, a free speech and mental arithmetic in front of an audience, cortisol in saliva rises two- to four-fold (Clemens Kirschbaum and colleagues, 1993).</li>
+  <li><b>"Any strain raises cortisol" is wrong.</b> Selye thought the reaction unspecific. Sally Dickerson and Margaret Kemeny (2004) combined 208 laboratory studies. The overall effect was small to medium ($d = 0.31$), and nearly all of it came from tasks that people could not control ($d = 0.32$) or in which others judged them ($d = 0.35$). Both together gave $d = 0.92$. Difficult tasks without either did nothing ($d = -0.08$), and neither did watching a film ($d = -0.07$). The tasks felt about equally unpleasant, so feeling stressed and having high cortisol are not the same.</li>
+  <li><b>Many people adapt, some do not.</b> Twenty men went through the speech test on five days. In 13 of them cortisol rose on the first day only. In the other seven it rose every time.</li>
+  <li><b>Chronic stress does not simply mean high cortisol.</b> A meta-analysis by Gregory Miller and colleagues (2007) found raised levels soon after a lasting strain begins and lower ones as time goes by. People with post-traumatic stress disorder tend to have low levels.</li>
+  <li><b>Load predicts illness, moderately.</b> People with a high allostatic load, a sum of blood pressure, blood sugar, hormones and similar measures, had a higher risk of dying during the study period: hazard ratio 1.22, that is 22 % higher (10 studies, Parker and colleagues, 2022). Results differ widely between studies, and each study builds its own score. High perceived stress goes with a 27 % higher risk of a first coronary heart disease (6 studies, 118,696 people). These are observations. Poverty, smoking and poor sleep travel with stress, and the numbers do not show how much stress itself causes.</li>
+  <li><b>Something can be done.</b> In 58 randomised trials, stress-management courses changed cortisol by $g = 0.28$, a small effect. Relaxation and mindfulness ($g \approx 0.35$) did better than talking therapies ($g = 0.11$, not reliable).</li>
+</ul>
+<div class="callout"><b>Behind the scenes</b>Documents of the tobacco industry show that Selye received extensive funding from it, and that his work was used in court to argue that stress, not smoking, was behind heart disease and cancer (Mark Petticrew and Kelley Lee, 2011). His early experiments also harmed many animals severely. Neither makes the hormone relay untrue, but both belong to the story.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Cortisol is a poison."</b> Without it we could not survive a serious illness. The problem is the duration, not the substance.</li>
+  <li><b>"Stressed adrenal glands wear out."</b> "Adrenal fatigue" is sold as a diagnosis on the internet. A systematic review of 58 studies (Flavio Cadegiani and Claudio Kater, 2016) found no support for it. Real failure of the adrenal glands is a rare disease that doctors can test for.</li>
+  <li><b>"A cortisol test shows how stressed I am."</b> The level changes with the time of day, sleep, food and illness. One value says very little.</li>
+</ul></div>
+<p><b>About the model.</b> The person is <b>simulated</b>. Each stressor lasts 20 minutes. Its alarm then fades at the speed you set, a relay stage delays the signal, and cortisol weakens the alarm by feedback. The numbers are chosen so that one ordinary stressor gives a peak of about three times the resting level, as in the speech test. The strong daily rhythm of real cortisol is left out. The lower curve repeats the same day for eight weeks and lets half of the accumulated wear heal in seven days. That healing time is an assumption for illustration, not a measured value, and the load has no medical meaning. The bars at the bottom are real data.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start with "one short stressor". Cortisol peaks at 2.9 times the resting level, 36 minutes after the start, although the event itself lasts 20 minutes. The load for the day is 3.7.</li>
+  <li>Choose "repeated calls": six stressors a day and full adaptation. Then "no adaptation": the peaks no longer shrink, and the load of the day goes from 9.6 to 18.7.</li>
+  <li>Choose "slow to switch off": again one stressor, but the alarm takes 90 minutes to fade by half. The peak is a third higher (3.9), yet the load is 14.9, four times as large as in the first example.</li>
+  <li>In "no adaptation", set the days off per week from 0 to 2: the highest wear in the eighth week falls from 198 to 155, and to 127 by the end of the free days. Recovery time counts as much as the strain.</li>
+</ul></div>
+<div class="refs">References: H. Selye, "A syndrome produced by diverse nocuous agents", Nature 138, 32 (1936); Harvard Health Publishing, "Understanding the stress response"; L. Rochette, G. Dogon and C. Vergely, "Stress: eight decades after its definition by Hans Selye", Brain Sciences 13, 310 (2023); B. S. McEwen and E. Stellar, "Stress and the individual: mechanisms leading to disease", Archives of Internal Medicine 153, 2093–2101 (1993); B. S. McEwen, "Protective and damaging effects of stress mediators", New England Journal of Medicine 338, 171–179 (1998); C. Kirschbaum, K.-M. Pirke and D. H. Hellhammer, "The 'Trier Social Stress Test'", Neuropsychobiology 28, 76–81 (1993); C. Kirschbaum and others, "Persistent high cortisol responses to repeated psychological stress in a subpopulation of healthy men", Psychosomatic Medicine 57, 468–474 (1995); G. P. Kraan and others, "Kinetics of intravenously dosed cortisol in four men", Journal of Steroid Biochemistry and Molecular Biology 63, 139–146 (1997); S. S. Dickerson and M. E. Kemeny, "Acute stressors and cortisol responses", Psychological Bulletin 130, 355–391 (2004); G. E. Miller, E. Chen and E. S. Zhou, "If it goes up, must it come down?", Psychological Bulletin 133, 25–45 (2007); M. P. Petticrew and K. Lee, "The 'father of stress' meets 'big tobacco'", American Journal of Public Health 101, 411–418 (2011); S. Richardson and others, "Meta-analysis of perceived stress and its association with incident coronary heart disease", American Journal of Cardiology 110, 1711–1716 (2012); J. P. Herman and others, "Regulation of the hypothalamic-pituitary-adrenocortical stress response", Comprehensive Physiology 6, 603–621 (2016); F. A. Cadegiani and C. E. Kater, "Adrenal fatigue does not exist: a systematic review", BMC Endocrine Disorders 16, 48 (2016); H. W. Parker and others, "Allostatic load and mortality: a systematic review and meta-analysis", American Journal of Preventive Medicine 63, 131–140 (2022); O. Rogerson and others, "Effectiveness of stress management interventions to change cortisol levels", Psychoneuroendocrinology 159, 106415 (2024).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+</aside>
+</div>
+<script>
+const START = 120, LEN = 20, TAU = 60 / Math.log(2), TA = 8, GAIN = 0.13, KFB = 2, HEAL = 0.5 ** (1 / 7), WEEKS = 8, H0 = 6; // minutes after 06:00; first stressor 08:00
+const PRE = { one: { I: 1, n: 1, h: 5, a: 100, off: 2 }, rep: { I: 1, n: 6, h: 5, a: 100, off: 2 }, noad: { I: 1, n: 6, h: 5, a: 0, off: 0 }, slow: { I: 1, n: 1, h: 90, a: 100, off: 2 } };
+const META = [["film or other passive task", -0.07, -0.36, 0.22], ["demanding task, nothing more", -0.08, -0.27, 0.12], ["out of one's control", 0.32, 0.09, 0.55], ["judged by others", 0.35, 0.15, 0.54], ["both together", 0.92, 0.70, 1.14]];
+const P = new L.Plot("#c", { height: 250, xlim: [0, 1440], ylim: [0, 4], pad: { l: 46, b: 28, r: 14, t: 26 } });
+const P2 = new L.Plot("#c2", { height: 170, xlim: [0, 56], ylim: [0, 40], pad: { l: 46, b: 28, r: 28, t: 26 } });
+const P3 = new L.Plot("#c3", { height: 176, xlim: [-0.5, 1.25], ylim: [-0.6, 4.6], pad: { l: 196, b: 28, r: 14, t: 26 } });
+let day = null, wear = [], shown = 1440;
+const ui = L.controls("#ctl", {
+  pat: { type: "select", label: "pattern", options: { one: "one short stressor", rep: "repeated calls", noad: "no adaptation", slow: "slow to switch off", own: "my own settings" }, value: "one" },
+  I: { label: "strength of each stressor", min: 0.25, max: 2, step: 0.25, value: 1, fmt: (v) => "× " + v },
+  n: { label: "stressors per day", min: 0, max: 10, step: 1, value: 1 },
+  h: { label: "alarm fades by half in", min: 5, max: 180, step: 5, value: 5, fmt: (v) => v + " min" },
+  a: { label: "adaptation to repeats", min: 0, max: 100, step: 10, value: 100, fmt: (v) => v + " %" },
+  off: { label: "days off per week", min: 0, max: 6, step: 1, value: 2 },
+  btns: { type: "buttons", items: [{ label: "▶ Run the day", primary: true, id: "play" }] },
+}, (key, v) => { if (key === "pat") { if (PRE[v.pat]) Object.entries(PRE[v.pat]).forEach(([k, x]) => ui.set(k, x, false)); } else ui.set("pat", "own", false); build(); shown = 1440; draw(); });
+function simulate(o) {
+  const at = L.range(o.n).map((k) => START + Math.round((720 / o.n) * k)), C = [], D = [], S = [];
+  let c = 1, a = 0, d = 0, area = 0;
+  for (let t = 0; t < 1440; t++) {
+    let on = 0; at.forEach((s, k) => { if (t >= s && t < s + LEN) on = Math.max(on, o.I * (1 - 0.35 * o.a / 100) ** k); });
+    d *= 0.5 ** (1 / o.h); d = Math.max(d, on);
+    a += (d / (1 + Math.max(0, c - 1) / KFB) - a) / TA; c += (1 - c) / TAU + GAIN * a;
+    C.push(c); D.push(d); S.push(on > 0); area += Math.max(0, c - 1) / 60;
+  }
+  const peak = Math.max(...C); return { at, C, D, S, area, peak, tp: C.indexOf(peak) - START, above: C.filter((v) => v > 1.5).length / 60 };
+}
+const weeks = (area, off) => { const W = [0]; for (let q = 0; q < WEEKS * 7; q++) W.push(W[q] * HEAL + (q % 7 < 7 - off ? area : 0)); return W; };
+function build() { day = simulate(ui.v); wear = weeks(day.area, ui.v.off); }
+const clock = (m) => { const h = Math.floor(m / 60 + H0) % 24; return String(h).padStart(2, "0") + ":" + String(Math.round(m % 60)).padStart(2, "0"); };
+function draw() {
+  const n = Math.max(2, Math.min(1440, Math.round(shown))), ids = L.range(Math.floor((n - 1) / 4) + 1).map((i) => 4 * i), top = Math.max(4, day.peak * 1.12), v = (x) => x.toFixed(1);
+  P.setLimits([0, 1440], [0, top]); P.clear().axes({ xticks: [0, 240, 480, 720, 960, 1200, 1440], xfmt: clock, yfmt: (y) => (Number.isInteger(y) ? "× " + y : "") });
+  P.text("cortisol, as a multiple of the resting level", 8, 12, { px: true, size: 12, weight: 600, align: "left", baseline: "middle", halo: false });
+  day.at.forEach((s) => { if (s < n) P.rect(s, 0, s + LEN, top, { fill: L.col("s2"), alpha: 0.3 }); });
+  P.area(ids, ids.map((i) => Math.max(1, day.C[i])), { base: 1, color: L.col("s1"), alpha: 0.22 }); P.hline(1, { color: L.col("ink2"), dash: [5, 4], width: 1.2 });
+  P.line(ids, ids.map((i) => day.D[i]), { color: L.col("s2"), width: 1.6, dash: [4, 3] }); P.line(ids, ids.map((i) => day.C[i]), { color: L.col("s1"), width: 2.6 });
+  L.legend("#leg", [{ label: "cortisol", color: L.col("s1"), kind: "line" }, { label: "excess (load)", color: L.rgba(L.col("s1"), 0.3), kind: "box" }, { label: "alarm in the brain", color: L.col("s2"), kind: "dash" }, { label: "stressor", color: L.rgba(L.col("s2"), 0.35), kind: "box" }, { label: "resting level", color: L.col("ink2"), kind: "dash" }]);
+  const W = wear, mx = Math.max(20, ...W) * 1.1; P2.setLimits([0, 56], [0, mx]); P2.clear().axes({ xticks: [0, 14, 28, 42, 56], xfmt: (d) => (d ? "week " + d / 7 : "start") });
+  P2.text("accumulated wear, this day repeated for eight weeks", 8, 12, { px: true, size: 12, weight: 600, align: "left", baseline: "middle", halo: false });
+  P2.area(L.range(57), W, { base: 0, color: L.col("s7"), alpha: 0.2 }); P2.line(L.range(57), W, { color: L.col("s7"), width: 2.4 });
+  P3.clear().axes({ yticks: [], xticks: [0, 0.5, 1], xfmt: (x) => (x ? "d = " + x : "no effect") }); P3.text("real data: rise of cortisol in 208 laboratory studies", 8, 12, { px: true, size: 12, weight: 600, align: "left", baseline: "middle", halo: false }); P3.vline(0, { color: L.col("ink2"), width: 1.2 });
+  META.forEach(([t, d, a, b], i) => { const y = 4 - i, c = L.col(i < 2 ? "ink2" : i < 4 ? "s1" : "s8"); P3.line([a, b], [y, y], { color: c, width: 2 }); P3.dot(d, y, { r: 5, color: c }); P3.text(t, P3.X(-0.5) - 8, P3.Y(y), { px: true, size: 11.5, align: "right", baseline: "middle", color: L.col("ink2"), halo: false }); });
+  L.readout("#ro", { "highest cortisol": day.at.length ? "× " + v(day.peak) : "× 1.0", "first peak after": day.at.length ? firstPeak() + " min" : "–", "time above × 1.5": v(day.above) + " h", "load of the day": v(day.area), "highest wear in week 8": v(Math.max(...wear.slice(-7))) });
+}
+const firstPeak = () => { let i = START; while (i < 1439 && day.C[i + 1] >= day.C[i]) i++; return i - START; };
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+const loop = L.loop((dt) => { if (shown >= 1440) shown = 0; shown = Math.min(1440, shown + 240 * dt); draw(); if (shown >= 1440) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run the day", "⏸ Pause"]);
+function init() { build(); shown = 1440; }
+
+// mechanism flow: one public speech, then a day of them
+(() => {
+  const one = simulate(PRE.one), many = simulate(PRE.noad), t0 = START - 20, X = (v) => v.toFixed(1);
+  const pos = (g) => ({ brain: [g.W * 0.16, g.H * 0.2], hyp: [g.W * 0.16, g.H * 0.44], pit: [g.W * 0.16, g.H * 0.66], adr: [g.W * 0.16, g.H * 0.88], bx: Math.min(150, g.W * 0.27), bh: Math.max(36, g.H * 0.135) });
+  const stations = (g, hl) => { const q = pos(g), w = q.bx, h = q.bh; [["brain", "brain: threat?", "amygdala, cortex"], ["hyp", "hypothalamus", "sends CRH"], ["pit", "pituitary gland", "sends ACTH"], ["adr", "adrenal glands", "adrenaline, cortisol"]].forEach(([k, t, s]) => { const on = hl.includes(k), [x, y] = q[k]; g.box(x - w / 2, y - h / 2, w, h, { tone: on ? "s1" : null, text: t, sub: s, size: 12.5, glow: on ? 0.7 : 0, alpha: on ? 1 : 0.55 }); }); return q; };
+  const curve = (g, sim, a, b, upto, o = {}) => { const x0 = g.W * 0.42, x1 = g.W - 16, y0 = g.H - 34, y1 = 34, top = o.top || 4, U = (t) => x0 + (x1 - x0) * (t - a) / (b - a), Vv = (c) => y0 - (y0 - y1) * c / top; g.line([[x0, y1], [x0, y0], [x1, y0]], { color: "axis" }); g.line([[x0, Vv(1)], [x1, Vv(1)]], { color: "ink2", dash: [4, 4], lw: 1 }); g.text(x1, Vv(1) + 11, "resting level", { size: 11, align: "right", color: "ink2" }); g.text(x0, y1 - 14, o.name || "cortisol in the blood", { size: 12, align: "left", bold: true });
+    sim.at.forEach((s) => { if (s < b) g.box(U(s), y1, U(s + LEN) - U(s), y0 - y1, { fill: "s2", stroke: "s2", alpha: 0.28, r: 0, lw: 0.1 }); }); const pts = []; for (let t = a; t <= Math.min(b, upto); t += Math.max(1, Math.round((b - a) / 240))) pts.push([U(t), Vv(sim.C[Math.min(1439, Math.round(t))])]);
+    if (pts.length > 1) { if (o.fill) g.line([...pts, [pts[pts.length - 1][0], Vv(1)], [pts[0][0], Vv(1)]], { color: "s1", lw: 0.1, fill: g.a("s1", 0.25), close: true }); g.line(pts, { color: "s1", lw: 2.8 }); const e = pts[pts.length - 1]; g.dot(e[0], e[1], 4.5, { tone: "s1" }); } (o.ticks || []).forEach(([t, s]) => g.text(U(t), y0 + 13, s, { size: 11 })); return { U, Vv, x0, x1, y0, y1 }; };
+  const token = (g, a, b, p, s, tone) => { const x = g.lerp(a[0], b[0], p), y = g.lerp(a[1], b[1], p); g.chip(x, y, s, { tone }); };
+  const TK = [[START, "0"], [START + 60, "60"], [START + 120, "120"], [START + 180, "180 min"]];
+  const steps = [
+    { how: 0, title: "The brain judges", dur: 4, text: "In a minute you must speak in front of a jury. Something is at stake, others will judge you, and you cannot control the outcome: the mixture that raises cortisol most.",
+      draw(g, p) { stations(g, ["brain"]); const x = g.W * 0.42, w = g.W - x - 16; ["Is something at stake?", "Will others judge me?", "Is it out of my control?"].forEach((s, i) => { const u = g.seg(p, 0.1 + i * 0.22, 0.3 + i * 0.22), y = g.H * (0.2 + i * 0.24); g.box(x, y - 20, w, 40, { tone: u > 0.5 ? "s2" : null, text: s, size: 13 }); g.chip(x + w - 28, y, "yes", { tone: "s2", alpha: u }); }); } },
+    { how: 1, title: "The fast route: adrenaline", dur: 4, text: "Nerves run straight to the adrenal glands. Their inner part releases adrenaline almost at once. The heart beats faster, blood pressure rises, breathing speeds up.",
+      draw(g, p) { const q = stations(g, ["brain", "adr"]), xr = q.brain[0] + q.bx / 2 + 16, pts = [[q.brain[0] + q.bx / 2, q.brain[1]], [xr, q.brain[1]], [xr, q.adr[1]], [q.adr[0] + q.bx / 2, q.adr[1]]]; g.line(pts, { color: "s4", lw: 3 }); const [a, b] = g.along(pts, g.seg(p, 0.05, 0.4)); g.dot(a, b, 7, { tone: "s4" }); const u = g.seg(p, 0.45, 0.75), x = g.W * 0.42, w = g.W - x - 16, y = g.H * 0.5, pt = []; for (let i = 0; i <= 160; i++) { const s = i / 160, f = ((s * (3 + 5 * u * s)) % 1); pt.push([x + w * s, y - (f < 0.08 ? 46 * Math.sin(f / 0.08 * Math.PI) : f < 0.14 ? -16 * Math.sin((f - 0.08) / 0.06 * Math.PI) : 0)]); } g.text(x, y - 74, "heart", { size: 12.5, align: "left", bold: true }); g.line(pt, { color: "s8", lw: 2 }); g.text(x + w / 2, y + 44, "fast, and gone soon after the event", { size: 12.5, alpha: u, max: w }); } },
+    { how: 2, title: "The slow route: a relay", dur: 5, text: "At the same time the hypothalamus sends CRH the short way down to the pituitary gland. The pituitary sends ACTH through the blood to the outer part of the adrenal glands, which start to make cortisol.",
+      draw(g, p) { const u1 = g.seg(p, 0.02, 0.24), u2 = g.seg(p, 0.28, 0.5), u3 = g.seg(p, 0.54, 0.76), q = stations(g, [u1 < 1 ? "brain" : u2 < 1 ? "hyp" : u3 < 1 ? "pit" : "adr"]), off = q.bx / 2 + 24, A = (k) => [q[k][0] + off, q[k][1]]; g.arrow(...A("hyp"), ...A("pit"), { p: u2, color: "s7", lw: 2.5 }); g.arrow(...A("pit"), ...A("adr"), { p: u3, color: "s7", lw: 2.5 }); g.arrow(...A("brain"), ...A("hyp"), { p: u1, color: "s2", lw: 2.5 }); const x = g.W * 0.46, w = g.W - x - 16; [["alarm", 0.32, u1, "s2"], ["CRH", 0.55, u2, "s7"], ["ACTH", 0.77, u3, "s7"]].forEach(([t, y, u, c]) => g.chip(q.hyp[0] + off + 30, g.H * y, t, { tone: c, alpha: u })); g.box(x + 40, g.H * 0.76, w - 40, 46, { tone: "s1", text: "cortisol", sub: "made fresh, not stored", alpha: g.seg(p, 0.78, 0.92) }); } },
+    { how: 3, title: "Cortisol arrives late", dur: 5, text: `The speech lasts 20 minutes (orange). Cortisol keeps rising after it and peaks at ${X(one.peak)} times the resting level, ${one.tp} minutes after the start. In real studies the peak comes between 20 and 40 minutes.`,
+      draw(g, p) { stations(g, ["adr"]); const c = curve(g, one, t0, START + 240, t0 + (one.tp + 34) * g.seg(p, 0.05, 0.95), { ticks: TK }); if (p > 0.85) g.text(c.U(START + one.tp) + 34, c.Vv(one.peak) - 12, "peak", { size: 12, bold: true }); } },
+    { how: 4, title: "Cortisol brakes itself", dur: 5, text: "Cortisol reaches the brain and the pituitary gland and turns the relay down. Nothing new is ordered, the rest is cleared from the blood, and four hours later the level is only a fifth above rest. One such call does no harm.",
+      draw(g, p) { const q = stations(g, ["hyp", "pit"]); const xr = q.hyp[0] + q.bx / 2 + 18, u = g.seg(p, 0.05, 0.4); g.line([[q.adr[0] + q.bx / 2, q.adr[1]], [xr, q.adr[1]], [xr, q.hyp[1]]], { color: "s8", lw: 2.5, alpha: u }); ["hyp", "pit"].forEach((k) => { g.line([[xr, q[k][1]], [q[k][0] + q.bx / 2 + 5, q[k][1]]], { color: "s8", lw: 2.5, alpha: u }); g.line([[q[k][0] + q.bx / 2 + 5, q[k][1] - 8], [q[k][0] + q.bx / 2 + 5, q[k][1] + 8]], { color: "s8", lw: 3, alpha: u }); }); curve(g, one, t0, START + 240, START + 240 * (0.28 + 0.72 * g.seg(p, 0.1, 0.95)), { ticks: TK }); } },
+    { how: 5, title: "When the calls never stop", dur: 5.5, text: `Six such events in one day, without getting used to them. The level never returns to rest between them, and the shaded excess is ${(many.area / one.area).toFixed(1)} times as large as after one event. Weeks of this are what McEwen called allostatic load.`,
+      draw(g, p) { stations(g, ["brain", "hyp", "pit", "adr"]); curve(g, many, 60, 1000, 60 + 940 * g.seg(p, 0.03, 0.95), { fill: true, ticks: [[120, "08:00"], [480, "14:00"], [840, "20:00"]] }); } },
+  ];
+  L.flow({ title: "Watch the stress response", steps, height: (w) => Math.max(290, Math.min(340, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

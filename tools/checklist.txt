@@ -157,10 +157,10 @@ Studying development | cross-sectional, longitudinal and sequential designs, and
 Prenatal development and sensitive periods | stages of prenatal growth and why the timing of an exposure matters as much as the dose
 How we know what babies know | habituation, preferential looking and violation-of-expectation methods
 Brain development and pruning | synapse overproduction, pruning and myelination, and what sensitive periods do and do not mean
-Piaget's stages and their revisions | sensorimotor to formal operations, object permanence and conservation, and what later research found earlier than Piaget thought
+Piaget's stages and their revisions | sensorimotor to formal operations, object permanence and conservation, and what later research found earlier than Piaget thought | piaget-stages
 Vygotsky and scaffolding | learning with help, the zone of proximal development and fading support
 Theory of mind | how children come to understand that others hold beliefs, shown by false-belief tasks
-Attachment | Bowlby's attachment theory, the strange situation, attachment patterns and Harlow's monkey studies with their ethical cost
+Attachment | Bowlby's attachment theory, the strange situation, attachment patterns and Harlow's monkey studies with their ethical cost | attachment
 Temperament and goodness of fit | inborn differences in reactivity and how outcomes depend on the fit between child and environment
 Parenting styles and the genetic confound | Baumrind's styles, and why parent-child correlations overstate parenting effects when parents and children share genes
 Adolescence and risk | puberty, peers and the dual-systems model of reward sensitivity and self-control (and its critics)
@@ -170,12 +170,12 @@ Grief and loss | how people grieve, why the five "stages" are not supported, and
 
 ## Personality and intelligence
 Freud and the psychodynamic tradition | the unconscious, defence mechanisms and psychosexual stages, Freud's influence, and why theories that explain every outcome are hard to test
-Traits and the Big Five | openness, conscientiousness, extraversion, agreeableness and neuroticism, from the lexical hypothesis, and what they predict
+Traits and the Big Five | openness, conscientiousness, extraversion, agreeableness and neuroticism, from the lexical hypothesis, and what they predict | big-five
 Personality assessment | self- and other-report questionnaires, faking, the Barnum effect and the weak validity of the Rorschach and type tests
 The person–situation debate | Mischel's challenge that traits predict single behaviours poorly, and the answer from aggregation and situation strength
 Personality stability and change | rank-order stability rises with age and average traits mature through adulthood
 Self-esteem and the self-concept | the self-concept, self-esteem, and why the self-esteem movement's causal claims did not hold up
-Intelligence: g and its rivals | the positive manifold, Spearman's g, the CHC hierarchy, and why Gardner's multiple intelligences lack psychometric support
+Intelligence: g and its rivals | the positive manifold, Spearman's g, the CHC hierarchy, and why Gardner's multiple intelligences lack psychometric support | intelligence-g
 IQ tests and norms | Binet's test, the Wechsler scales, deviation IQ and norming
 The Flynn effect | the large rise in IQ scores across the 20th century, its likely causes and its recent stalling in some countries
 Heritability of intelligence and its misreadings | twin estimates, heritability rising with age, and why within-group heritability says nothing about group differences
@@ -186,9 +186,9 @@ Attribution | how we explain behaviour by person or situation, Kelley's covariat
 Cognitive dissonance | Festinger's theory that inconsistency drives attitude change, the 1-dollar-versus-20-dollars study, and mixed modern replications
 Persuasion | the elaboration likelihood model: central versus peripheral routes, and why some attitude changes last
 Self-fulfilling prophecies | how expectations can create the behaviour they predict, and why the Pygmalion classroom effect is much smaller than first claimed
-Conformity | Asch's line studies, normative and informational influence, group size and the power of one dissenter (a finding that replicates)
+Conformity | Asch's line studies, normative and informational influence, group size and the power of one dissenter (a finding that replicates) | conformity-asch
 Norms and social cascades | how small differences in personal thresholds can tip a group into a sudden shift
-Obedience | Milgram's studies, what the 18 variations showed, the deception and distress involved, archival critiques and partial replications
+Obedience | Milgram's studies, what the 18 variations showed, the deception and distress involved, archival critiques and partial replications | obedience-milgram
 The Stanford prison experiment and its problems | what Zimbardo claimed, how guards were coached and demand shaped the results, and the BBC prison study's different outcome
 The bystander effect | diffusion of responsibility, why more witnesses can mean less help, the inaccurate Kitty Genovese story and the CCTV evidence that someone usually helps
 Cooperation and reciprocity | kin selection, reciprocal altruism and why tit-for-tat does well in repeated dilemmas
@@ -206,7 +206,7 @@ Cultural transmission | how cultures evolve through copying the common, the pres
 Acculturation | what happens when people move between cultures: integration, assimilation, separation and marginalisation
 
 ## Health, stress and well-being
-The stress response | Selye's general adaptation syndrome, the HPA axis, cortisol and allostatic load
+The stress response | Selye's general adaptation syndrome, the HPA axis, cortisol and allostatic load | stress-response
 Appraisal and coping | why stress depends on how demands and resources are appraised, and problem- versus emotion-focused coping
 Stress and the immune system | psychoneuroimmunology, and the cold-virus studies linking stress to infection
 Placebo and nocebo | expectation effects on pain and symptoms, and why many "placebo responses" are really natural recovery and regression to the mean
@@ -216,14 +216,14 @@ Happiness and hedonic adaptation | subjective well-being, the hedonic treadmill 
 Positive psychology | strengths, meaning and well-being interventions, and the cautionary tale of the retracted "positivity ratio"
 
 ## Mental health: disorders and treatment
-What counts as a mental disorder | distress, dysfunction and impairment, harmful-dysfunction ideas, stigma, and why the line between normal and disorder is a choice on a continuum
+What counts as a mental disorder | distress, dysfunction and impairment, harmful-dysfunction ideas, stigma, and why the line between normal and disorder is a choice on a continuum | what-is-disorder
 Classification: DSM-5-TR and ICD-11 | what diagnostic manuals do, diagnostic reliability, comorbidity and dimensional alternatives like HiTOP and the p-factor
 Vulnerability and stress | the biopsychosocial view and diathesis-stress, with protective factors and differential susceptibility
-Anxiety disorders | generalised anxiety, phobias and social anxiety, and how avoidance keeps fear alive through negative reinforcement
+Anxiety disorders | generalised anxiety, phobias and social anxiety, and how avoidance keeps fear alive through negative reinforcement | anxiety-disorders
 Panic disorder | panic as a loop of body sensations and catastrophic interpretation, from Clark's cognitive model
 Obsessive-compulsive disorder | intrusive thoughts everyone has, how appraisal turns them into obsessions, and rituals as relief that strengthens the loop
 Trauma and PTSD | trauma responses, why most people recover, and PTSD as fear learning that fails to extinguish
-Depression | symptoms, the cognitive and behavioural models, and the debated serotonin story
+Depression | symptoms, the cognitive and behavioural models, and the debated serotonin story | depression
 Bipolar disorder | episodes of mania and depression, sleep disruption as a trigger, and mood stabilisation
 Suicide and self-harm: prevention | why individual prediction is poor, and what works at population scale: means restriction, connection, follow-up and crisis lines
 Eating disorders | anorexia, bulimia and binge-eating disorder, their seriousness, and the restraint-binge maintenance cycle
