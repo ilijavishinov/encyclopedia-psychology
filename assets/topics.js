@@ -17,6 +17,22 @@ window.SITE = /*SITE*/{
 // Areas in learning order: written by tools/import_curriculum.py from research/curriculum.md (JSON between the CATS markers).
 //   key: { name, short (timeline lanes and buttons), dir (folder under topics/), color (theme series slot "s1".."s8") }
 window.CATS = /*CATS*/{
+  "found": {"name": "Foundations: what psychology is and how it finds out", "short": "Foundations", "dir": "01-foundations-methods", "color": "s1"},
+  "stats": {"name": "Statistics, measurement and replication", "short": "Statistics", "dir": "02-statistics-measurement", "color": "s2"},
+  "bio": {"name": "Brain and biology of behaviour", "short": "Brain & biology", "dir": "03-brain-biology", "color": "s3"},
+  "sens": {"name": "Sensation and perception", "short": "Perception", "dir": "04-sensation-perception", "color": "s4"},
+  "cons": {"name": "Attention, consciousness and sleep", "short": "Attention & sleep", "dir": "05-attention-consciousness", "color": "s5"},
+  "learn": {"name": "Learning", "short": "Learning", "dir": "06-learning", "color": "s6"},
+  "mem": {"name": "Memory", "short": "Memory", "dir": "07-memory", "color": "s7"},
+  "lang": {"name": "Language and thought", "short": "Language & thought", "dir": "08-language-thought", "color": "s8"},
+  "jdm": {"name": "Judgment and decision-making", "short": "Decisions", "dir": "09-judgment-decisions", "color": "s1"},
+  "emo": {"name": "Motivation and emotion", "short": "Motivation & emotion", "dir": "10-motivation-emotion", "color": "s2"},
+  "dev": {"name": "Lifespan development", "short": "Development", "dir": "11-lifespan-development", "color": "s3"},
+  "pers": {"name": "Personality and intelligence", "short": "Personality & IQ", "dir": "12-personality-intelligence", "color": "s4"},
+  "soc": {"name": "Social and cultural psychology", "short": "Social & culture", "dir": "13-social-cultural", "color": "s5"},
+  "health": {"name": "Health, stress and well-being", "short": "Health & stress", "dir": "14-health-stress", "color": "s6"},
+  "clin": {"name": "Mental health: disorders and treatment", "short": "Mental health", "dir": "15-mental-health", "color": "s7"},
+  "appl": {"name": "Applied psychology", "short": "Applied", "dir": "16-applied-psychology", "color": "s8"}
 }/*CATS*/;
 
 // Registry of every topic page, appended by tools/newpage.py. Array order = the learning path (prev/next links).
