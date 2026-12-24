@@ -54,6 +54,21 @@ window.TOPICS = [
   { slug: "replication-crisis", cat: "stats", year: 2015, title: "The replication crisis",
     who: "John Ioannidis (2005), Open Science Collaboration (2015)", paper: "Open Science Collaboration, Estimating the reproducibility of psychological science, Science 349 (2015)",
     blurb: "When large teams repeated published psychology studies, only about a third came out significant again; low power, flexible analysis and selective publishing explain why." },
+  { slug: "neuron-action-potential", cat: "bio", year: 1952, title: "Neurons and the action potential",
+    who: "Alan Hodgkin and Andrew Huxley (1952)", paper: "A quantitative description of membrane current and its application to conduction and excitation in nerve (1952)",
+    blurb: "A neuron adds up its inputs and, once a threshold is crossed, fires a spike that is always the same size; myelin lets that spike race down the axon." },
+  { slug: "synapses-neurotransmitters", cat: "bio", year: 1921, title: "Synapses and neurotransmitters",
+    who: "Otto Loewi (1921), Henry Dale", paper: "Über humorale Übertragbarkeit der Herznervenwirkung (1921)",
+    blurb: "Neurons talk across a tiny gap with chemicals; how much is released, how many receptors catch it and how fast it is cleared decide the message, and most brain drugs change one of these steps." },
+  { slug: "brain-structures", cat: "bio", year: 1848, title: "Brain structures and what they do",
+    who: "Paul Broca (1861), Brenda Milner (1957) and the patients they learned from", paper: "Loss of recent memory after bilateral hippocampal lesions (1957)",
+    blurb: "Brainstem, cerebellum, deep nuclei and the four lobes each do part of the work; injuries show which parts a function cannot do without and which have a backup." },
+  { slug: "heritability-twins", cat: "bio", year: 1875, title: "Genes, twins and heritability",
+    who: "Francis Galton (1875); modern twin method from the 1920s", paper: "The history of twins, as a criterion of the relative powers of nature and nurture (1875)",
+    blurb: "Comparing identical and fraternal twins splits the differences between people into genes, family and everything else; the result describes a population, never a single person." },
+  { slug: "weber-fechner-stevens", cat: "sens", year: 1834, title: "Weber's law, Fechner's law and Stevens' power law",
+    who: "Ernst Heinrich Weber (1834), Gustav Fechner (1860), S. S. Stevens (1957)", paper: "Elemente der Psychophysik (1860)",
+    blurb: "We notice proportions, not amounts: the smallest visible difference grows with the size of what we compare, and sensation grows as a curve, not a straight line." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

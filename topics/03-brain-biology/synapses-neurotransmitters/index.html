@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synapses and neurotransmitters</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="synapses-neurotransmitters">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Two neurons do not touch. Between them lies a gap about 20 to 50 millionths of a millimetre wide, and the message crosses it as a chemical. Picture someone on one bank of a stream throwing a handful of keys to the other bank, where there are locks. Some keys land in a lock and open a gate for a moment. Then the thrower's side collects the keys again with a vacuum cleaner, so that the next handful means something new. How strong the message is depends on how many keys are thrown, how many locks are waiting, and how fast the vacuum cleaner works. Whether the opened gate excites or calms the next cell depends on the lock, not only on the key. Most drugs that act on the mind change one of these steps: they block the lock, imitate the key, or clog the vacuum cleaner.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A spike arrives at the end of the axon and lets calcium into the terminal.</li>
+    <li>Calcium makes some of the waiting vesicles, small bags of transmitter, fuse with the membrane and empty into the gap. Each does so only with a certain probability.</li>
+    <li>The transmitter drifts across the gap and binds to receptors on the other side.</li>
+    <li>The receptors let the next cell's voltage rise (excitatory) or hold it down (inhibitory).</li>
+    <li>The signal ends: transporters pump the transmitter back into the terminal (reuptake), enzymes break it down, or it drifts away.</li>
+    <li>A drug changes one step. Blocking reuptake, for example, makes the transmitter stay longer.</li>
+  </ol>
+</div>
+<h2>Loewi's two hearts</h2>
+<p>Around 1900 many physiologists thought that the signal jumped from nerve to muscle as a spark. Otto Loewi described how the idea for a test came to him in a dream. He took two beating frog hearts, stimulated the vagus nerve of the first, which slowed it, and then moved the fluid that had bathed it to the second heart. The second heart slowed too, although no nerve had been touched: a chemical had carried the message. Loewi published the result in 1921 and called the substance <i>Vagusstoff</i>. It proved to be acetylcholine, which Henry Dale had already studied, and the two shared the Nobel Prize in 1936. Loewi was also lucky. Later authors pointed out that with another species of frog, or at another season or time of day, the experiment might have been inconclusive.</p>
+<p>Today more than a hundred transmitters are known. <b>Glutamate</b> does most of the fast exciting in the brain and <b>GABA</b> most of the fast calming. <b>Dopamine</b>, <b>serotonin</b> and <b>noradrenaline</b> come from small groups of cells deep in the brain whose axons reach almost everywhere; they mostly adjust how other synapses work. No transmitter has a single meaning: calling dopamine "the pleasure chemical" or serotonin "the happiness chemical" is wrong. Dopamine, for instance, is also needed for movement, and most of the body's serotonin is in the gut.</p>
+<h2>Release, clearance and what is left in the gap</h2>
+$$ \bar{C} = f \cdot N p\, q \cdot \tau_c, \qquad \frac{1}{\tau_c} = \frac{1 - b}{\tau_u} + \frac{1}{\tau_d} $$
+<span class="fx"><b>In words:</b> the average amount of transmitter in the gap is what each second brings in, times how long it stays. A spike makes each of $N$ vesicle sites release with probability $p$, so on average $N p$ vesicles empty. They disappear by two routes, the pump and slow drifting away or breakdown, and the rates of the two routes add. If a drug blocks a share $b$ of the pumps, only the slow route and the remaining pumps are left, and the transmitter stays longer.<span class="sym">$\bar C$ — average transmitter level (arbitrary units, 1 vesicle = 1 unit); $f$ — spikes per second; $N$ — release sites, 10 here; $p$ — release probability; $q$ — amount per vesicle; $\tau_c$ — clearance time (seconds); $\tau_u$ — reuptake time with all pumps working; $\tau_d$ — time for the slow route, 0.2 s here; $b$ — share of pumps blocked (0 to 1)</span></span>
+<p>The speeds differ enormously between synapses. At glutamate synapses in cultured cells from the hippocampus, the concentration in the gap peaks at about 1.1 millimolar and falls with a time constant of only 1.2 milliseconds (John Clements and colleagues, 1992). Dopamine and serotonin linger far longer and spread further, and the lab's synapse is of this slower kind. Release is also unreliable: in one study of young rat hippocampus the probability that a synapse responded to a spike averaged 0.35 and ranged from 0 to 0.87.</p>
+$$ V - V_{\text{rest}} = \frac{g}{1+g}\,\left(E - V_{\text{rest}}\right), \qquad g \propto n_R \, \frac{C}{C + K} $$
+<span class="fx"><b>In words:</b> open receptors pull the voltage towards a target of their own. For an excitatory receptor the target is far above rest (0 mV here), for an inhibitory one slightly below it (−75 mV here). How hard they pull depends on how many receptors there are and what share is occupied. The share rises steeply at first and then levels off, because once all receptors are taken, more transmitter changes nothing.<span class="sym">$V$ — voltage the receiving cell settles at (mV); $V_{\text{rest}}$ — resting voltage, −65 mV; $E$ — the receptor's target, or reversal potential (mV); $g$ — receptor conductance relative to the cell's leak (no unit); $n_R$ — number of receptors; $C$ — transmitter level; $K$ — level at which half the receptors are occupied, 5 units here</span></span>
+<h2>How drugs use these steps</h2>
+<ul>
+  <li><b>Reuptake blockers.</b> SSRI antidepressants such as fluoxetine or sertraline block the serotonin transporter; at the lowest effective doses about 80 % of the transporters are occupied (Jeffrey Meyer and colleagues, 2004). Cocaine blocks the dopamine transporter: in volunteers who regularly used it, usual doses blocked 60 to 77 % of the sites (Nora Volkow and colleagues, 1997).</li>
+  <li><b>Antagonists</b> sit in the lock without turning it. Naloxone, the emergency antidote for opioid overdose, and many antipsychotic medicines work this way.</li>
+  <li><b>Agonists</b> imitate the key. Nicotine and morphine are examples. Others, such as benzodiazepines, do not open the gate themselves but make GABA more effective.</li>
+  <li><b>Release blockers.</b> Botulinum toxin stops vesicles from fusing, which paralyses the muscle.</li>
+</ul>
+<h2>What is solid, and what is not</h2>
+<ul>
+  <li><b>Chemical transmission</b> is settled science; the steps in the lab have been confirmed with electrodes, microscopes and genetics. Some synapses, however, are purely electrical.</li>
+  <li><b>Antidepressants work better than placebo, but modestly.</b> A network meta-analysis of 522 trials with 116,477 participants (Andrea Cipriani and colleagues, 2018) found all 21 drugs more effective than placebo, with a standardised mean difference of about 0.3, a small effect on average. The certainty of the evidence was rated moderate to very low, and individual responses vary widely.</li>
+  <li><b>"Depression is caused by low serotonin" is not supported.</b> An umbrella review (Joanna Moncrieff and colleagues, 2022) found no consistent evidence that people with depression have less serotonin. Other specialists (Sameer Jauhar and colleagues, 2023) replied that the review was flawed and that the serotonin system is involved in some way. Both sides agree that the simple "chemical imbalance" story is too simple. A drug can help without correcting a deficit, just as paracetamol does not treat a lack of paracetamol.</li>
+  <li><b>A puzzle the lab cannot show:</b> reuptake is blocked within hours, but mood usually improves over weeks. The delay suggests slower changes in the brain, and their nature is still being studied.</li>
+</ul>
+<div class="callout"><b>If you take medication</b>This page explains mechanisms; it is not medical advice. Do not start, stop or change a psychiatric medicine because of something you read here: stopping suddenly can cause unpleasant or dangerous effects. Talk to your doctor or pharmacist.</div>
+<div class="callout"><b>Ethics</b>The founding experiments used living animals or their organs, and their authors rarely discussed the cost to the animals. The studies of cocaine gave an addictive drug to people. The volunteers were already regular users, were medically monitored and gave consent, but whether someone with an addiction can consent freely to receiving the drug is still debated by ethicists. And for years advertising told patients that a "chemical imbalance" was an established fact, which it was not: people deserve accurate information when they decide about treatment.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Each transmitter has one job."</b> The effect depends on the receptor. Acetylcholine makes skeletal muscles contract but slows the heart.</li>
+  <li><b>"More transmitter always means a stronger effect."</b> Receptors saturate, and real cells also adapt by removing receptors or releasing less.</li>
+  <li><b>"Inhibitory means bad."</b> Without inhibition, activity spreads out of control; that is what happens in an epileptic seizure.</li>
+</ul></div>
+<p>How the voltage changes add up and trigger a spike is explained in <a href="../../03-brain-biology/neuron-action-potential/index.html">neurons and the action potential</a>. For what a standardised difference of 0.3 means, see <a href="../../02-statistics-measurement/effect-size-power/index.html">effect sizes and power</a>.</p>
+<p><b>About the model.</b> The synapse is simulated, with rounded values chosen for teaching, not measured in any one synapse. It has 10 release sites, each releasing one unit of transmitter with probability $p$ at every spike. Spikes come at regular intervals. The gap is one well-mixed space, cleared by the formula above. The receiving cell has a time constant of 20 ms and a receptor conductance of at most twice its leak when 100 receptors are all occupied, so the voltage stands for a group of such synapses. The drug switches on halfway, after 1 second, at full strength, and the readouts compare the last 0.7 seconds with the same spikes and the same random releases without the drug; in life this takes from seconds to hours, and the brain then adapts, which the model leaves out. An agonist occupies the chosen share of receptors by itself.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (reuptake blocker, 80 % of pumps blocked): the average transmitter level is 2.88 units with the drug instead of 0.92 without it, and the average voltage change 26.8 instead of 13.6 mV. The level triples but the response only doubles, because receptors fill up.</li>
+  <li>Set the drug strength to 40 %: the level only reaches 1.40. Half the blockade gives about a quarter of the extra transmitter, because the remaining pumps still do most of the work.</li>
+  <li>Choose the receptor antagonist at 80 %: the transmitter level stays at 0.92, but the response falls from 13.6 to 3.4 mV.</li>
+  <li>Switch the synapse to inhibitory, with the reuptake blocker at 80 %: the same transmitter now moves the voltage down, by 4.1 instead of 2.1 mV.</li>
+  <li>With no drug, set the release probability to 0.1: at two of the first three spikes nothing is released at all. At 0.9 nearly every site releases every time.</li>
+</ul></div>
+<div class="refs">References: O. Loewi, "Über humorale Übertragbarkeit der Herznervenwirkung", Pflügers Archiv 189, 239–242 (1921); O. Loewi, "The chemical transmission of nerve action", Nobel Lecture (1936); J. D. Clements, R. A. J. Lester, G. Tong, C. E. Jahr and G. L. Westbrook, "The time course of glutamate in the synaptic cleft", Science 258, 1498–1501 (1992); E. Hanse and B. Gustafsson, "Vesicle release probability and pre-primed pool at glutamatergic synapses in area CA1 of the rat neonatal hippocampus", Journal of Physiology 531, 481–493 (2001); J. H. Meyer and others, "Serotonin transporter occupancy of five selective serotonin reuptake inhibitors at different doses", American Journal of Psychiatry 161, 826–835 (2004); N. D. Volkow and others, "Relationship between subjective effects of cocaine and dopamine transporter occupancy", Nature 386, 827–830 (1997); A. Cipriani and others, "Comparative efficacy and acceptability of 21 antidepressant drugs", The Lancet 391, 1357–1366 (2018); J. Moncrieff and others, "The serotonin theory of depression: a systematic umbrella review of the evidence", Molecular Psychiatry 28, 3243–3256 (2023, online 2022); S. Jauhar and others, "A leaky umbrella has little value: evidence clearly indicates the serotonin system is implicated in depression", Molecular Psychiatry 28, 3149–3152 (2023); E. R. Kandel and others, "Principles of Neural Science", 6th edition (McGraw-Hill, 2021).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const T0 = 1000, TEND = 2000, DT = 1, NSITE = 10, KD = 5, TAUD = 200, TAUM = 20, VR = -65; // ms, ms, ms, release sites, units, ms, ms, mV
+let C = [], V = [], C0 = [], V0 = [], rel = [], tNow = TEND;
+const P = new L.Plot("#c", { height: 210, xlim: [0, 100], ylim: [0, 100], pad: { l: 8, r: 8, t: 6, b: 6 } });
+const P2 = new L.Plot("#c2", { height: 150, xlim: [0, TEND], ylim: [0, 6], pad: { l: 48, b: 32, r: 12 } });
+const P3 = new L.Plot("#c3", { height: 150, xlim: [0, TEND], ylim: [-20, 40], pad: { l: 48, b: 32, r: 12 } });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "synapse", options: { exc: "excitatory", inh: "inhibitory" }, value: "exc" },
+  drug: { type: "select", label: "drug from 1 s on", options: { none: "no drug", reup: "reuptake blocker", anta: "receptor antagonist", ago: "receptor agonist", rel: "release blocker" }, value: "reup" },
+  dose: { label: "drug strength (share blocked or occupied)", min: 0, max: 95, step: 5, value: 80, fmt: (v) => v + " %" },
+  f: { label: "spikes per second", min: 2, max: 40, step: 1, value: 10 },
+  p: { label: "release probability", min: 0.05, max: 1, step: 0.05, value: 0.3, fmt: (v) => v.toFixed(2) },
+  tu: { label: "reuptake time (ms)", min: 10, max: 200, step: 5, value: 35 },
+  nr: { label: "number of receptors", min: 10, max: 200, step: 10, value: 100 },
+  btns: { type: "buttons", items: [{ label: "▶ Run in slow motion", primary: true, id: "play" }] },
+}, () => { simulate(); tNow = TEND; draw(); });
+function params(on) { // what the drug changes
+  const s = ui.v, d = on ? s.dose / 100 : 0, k = s.drug;
+  return { p: s.p * (k === "rel" ? 1 - d : 1), b: k === "reup" ? d : 0, free: k === "anta" ? 1 - d : 1, A: k === "ago" ? KD * d / (1 - d) : 0 };
+}
+const tauC = (b) => 1 / ((1 - b) / ui.v.tu + 1 / TAUD);
+function simulate() { [C0, V0] = run(false); [C, V] = run(true); }
+function run(withDrug) {
+  const R = L.Random(11), s = ui.v, gap = 1000 / s.f, E = s.type === "exc" ? 65 : -10; let c = 0, v = 0, next = 20; const C = [], V = []; rel = [];
+  const us = L.range(100 * NSITE).map(() => R.u()); let ns = 0;
+  for (let t = 0; t <= TEND; t += DT) {
+    const q = params(withDrug && t >= T0);
+    if (t >= next) { let n = 0; for (let i = 0; i < NSITE; i++) if (us[(ns * NSITE + i) % us.length] < q.p) n++; ns++; c += n; rel.push([t, n]); next += gap; }
+    c *= Math.exp(-DT / tauC(q.b));
+    const g = 2 * (s.nr / 100) * q.free * (c + q.A) / (c + q.A + KD);
+    const vInf = g / (1 + g) * E, a = DT * (1 + g) / TAUM; v += (vInf - v) * (1 - Math.exp(-a));
+    C.push(c); V.push(v);
+  }
+  return [C, V];
+}
+const avg = (a, t0, t1) => { let s = 0; for (let t = t0; t < t1; t++) s += a[t]; return s / (t1 - t0); };
+function scene() { // the synapse at time tNow
+  const ctx = P.ctx, k = Math.min(TEND, Math.floor(tNow)), on = k >= T0, q = params(on), s = ui.v, c = C[k];
+  P.clear(); const X = (x) => P.X(x), Y = (y) => P.Y(y);
+  P.rect(12, 62, 88, 98, { fill: L.col("s1"), alpha: 0.16, stroke: L.col("s1"), width: 1.5 });
+  P.rect(4, 2, 96, 20, { fill: L.col("s3"), alpha: 0.16, stroke: L.col("s3"), width: 1.5 });
+  P.text("sending cell", 14, 92, { size: 11.5, weight: 600, color: L.col("ink") }); P.text("receiving cell " + (V[k] >= 0 ? "+" : "−") + Math.abs(V[k]).toFixed(1) + " mV", 6, 8, { size: 11.5, weight: 600, color: L.col("ink") });
+  const last = rel.filter((r) => r[0] <= k).pop(), fresh = last && k - last[0] < 25 ? last[1] : 0;
+  for (let i = 0; i < NSITE; i++) { const x = 31 + i * 4.3, open = i < fresh; P.dot(x, open ? 64 : 73, { r: 7, color: L.col("s2"), alpha: open ? 0.35 : 0.9 }); }
+  // transporters at both edges
+  for (let i = 0; i < 6; i++) { const x = 15 + (i % 2) * 4.5 + (i >= 2 && i < 4 ? 66 : i >= 4 ? (i === 4 ? 9 : 58) : 0), blocked = i < Math.round(6 * q.b); P.rect(x, 57, x + 3, 67, { fill: L.col(blocked ? "s8" : "s7"), alpha: 0.85 }); if (blocked) P.cross(x + 1.5, 62, { size: 5, color: L.col("ink") }); }
+  // transmitter cloud: 8 dots per unit
+  const n = Math.min(260, Math.round(c * 8)), R = L.Random(3 + Math.floor(k / 6)); const pts = []; for (let i = 0; i < n; i++) pts.push([14 + 72 * R.u(), 28 + 26 * R.u()]);
+  P.points(pts, { r: 2.4, color: L.col("s2"), ring: false });
+  // receptors: 1 drawn per 10
+  const nr = Math.round(s.nr / 10), occ = c / (c + q.A + KD) * q.free, ag = q.A / (c + q.A + KD);
+  for (let i = 0; i < nr; i++) { const x = 8 + 84 * (i + 0.5) / nr, u = ((i * 7) % nr + 0.5) / nr; const st = u < 1 - q.free ? "s8" : u < 1 - q.free + occ ? "s2" : u < 1 - q.free + occ + ag ? "s5" : null;
+    P.rect(x - 1.3, 16, x + 1.3, 25, { fill: L.col(st || "surface"), alpha: 1, stroke: L.col("s3"), width: 1.4 }); }
+  P.text(on && s.drug !== "none" ? "drug on" : "no drug", 86, 92, { size: 12, weight: 600, align: "right", color: L.col(on && s.drug !== "none" ? "s8" : "ink2") });
+  P.text("time " + (k / 1000).toFixed(2) + " s", 94, 8, { size: 11.5, align: "right", color: L.col("ink2") });
+}
+function draw() {
+  scene(); const s = ui.v, k = Math.min(TEND, Math.floor(tNow)), ts = L.range(k + 1), hasDrug = s.drug !== "none";
+  P2.setLimits([0, TEND], [0, Math.max(4, Math.max(...C) * 1.12)]);
+  P2.clear().axes({ xlabel: "time (s)", ylabel: "transmitter (units)", xfmt: (t) => (t / 1000).toFixed(1) });
+  if (hasDrug) P2.rect(T0, 0, TEND, P2.ylim[1], { fill: L.col("s8"), alpha: 0.07 });
+  if (hasDrug && k > T0) { const t2 = L.range(T0, k + 1); P2.line(t2, C0.slice(T0, k + 1), { color: L.col("ink2"), width: 1.4, dash: [3, 3] }); }
+  P2.area(ts, C.slice(0, k + 1), { base: 0, alpha: 0.2, color: L.col("s2") }); P2.line(ts, C.slice(0, k + 1), { color: L.col("s2"), width: 1.8 });
+  const inh = s.type === "inh", hi = Math.max(...V.map(Math.abs)); P3.setLimits([0, TEND], inh ? [-10, 2] : [-2, Math.max(20, hi * 1.12)]);
+  P3.clear().axes({ xlabel: "time (s)", ylabel: "voltage change (mV)", xfmt: (t) => (t / 1000).toFixed(1) });
+  if (hasDrug) P3.rect(T0, P3.ylim[0], TEND, P3.ylim[1], { fill: L.col("s8"), alpha: 0.07 });
+  P3.hline(0, { color: L.col("ink2"), width: 1 });
+  if (!inh) { P3.hline(15, { color: L.col("ink2"), dash: [5, 4], width: 1.2 }); }
+  if (hasDrug && k > T0) P3.line(L.range(T0, k + 1), V0.slice(T0, k + 1), { color: L.col("ink2"), width: 1.4, dash: [3, 3] });
+  P3.line(ts, V.slice(0, k + 1), { color: L.col("s3"), width: 1.8 });
+  if (hasDrug) P2.text("drug on", T0, P2.ylim[1], { size: 11, dx: 5, dy: 9, color: L.col("s8") });
+  const W = T0 + 300, c1 = avg(C0, W, TEND), c2 = avg(C, W, TEND), v1 = avg(V0, W, TEND), v2 = avg(V, W, TEND);
+  L.readout("#ro", { "average transmitter: no drug → drug": c1.toFixed(2) + " → " + c2.toFixed(2), "average voltage change: no drug → drug": v1.toFixed(1) + " → " + v2.toFixed(1) + " mV",
+    "clearance time: no drug → drug": tauC(0).toFixed(0) + " → " + tauC(params(true).b).toFixed(0) + " ms", "vesicles per spike (average)": (NSITE * s.p).toFixed(1) });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "transmitter", color: L.col("s2"), kind: "dot" }, { label: "transporter (pump)", color: L.col("s7"), kind: "box" }, { label: "blocked by a drug", color: L.col("s8"), kind: "box" }, { label: "receptor, voltage change", color: L.col("s3"), kind: "line" }, { label: "receptor held by an agonist", color: L.col("s5"), kind: "box" }, { label: "same spikes without the drug", color: L.col("ink2"), kind: "dash" }, { label: "+15 mV: would reach a −50 mV threshold", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (tNow >= TEND) tNow = 0; tNow = Math.min(TEND, tNow + dt * 200); draw(); if (tNow >= TEND) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run in slow motion", "⏸ Pause"]);
+function init() { simulate(); tNow = TEND; }
+
+// mechanism flow: one spike, three vesicles
+(() => {
+  const tag = (g, x, y, t, tone, al = 1) => { g.font(12, true); const w = g.ctx.measureText(t).width + 16; g.box(x - w / 2, y - 11, w, 22, { tone, alpha: al, r: 11 }); g.text(x, y, t, { size: 12, bold: true, color: "ink", alpha: al }); };
+  const R = L.Random(4), M = L.range(36).map((i) => ({ s: i % 3, x: R.u(), y: R.u(), d: R.u() }));
+  const base = (g, o = {}) => { const W = g.W, H = g.H, a = { l: W * 0.16, r: W * 0.84, top: 8, m: H * 0.42, r0: H * 0.72 };
+    g.box(a.l, a.top, a.r - a.l, a.m - a.top, { tone: "s1", r: 16 }); g.box(W * 0.06, a.r0 + 12, W * 0.88, H - a.r0 - 18, { tone: "s3", r: 10 });
+    g.text(a.l + 12, a.top + 16, "sending cell", { size: 12, bold: true, align: "left" }); g.text(W * 0.06 + 12, H - 24, "receiving cell", { size: 12, bold: true, align: "left" });
+    const vx = (i) => a.l + (a.r - a.l) * (0.19 + 0.069 * i), open = o.open || 0; // 10 vesicles, 3 of them release
+    for (let i = 0; i < 10; i++) { const rel = [1, 4, 7].includes(i), y = a.m - 32 + (rel ? 26 * open : 0); g.dot(vx(i), y, 9, { tone: "s2", alpha: rel ? 0.85 - 0.6 * open : 0.7 }); }
+    [0.05, 0.11, 0.86, 0.92].forEach((u, i) => { const x = a.l + (a.r - a.l) * u, bl = o.block && i < 3; g.box(x, a.m - 13, 16, 26, { fill: bl ? "s8" : "s7", stroke: bl ? "s8" : "s7", alpha: 0.8, r: 3 }); if (bl) g.text(x + 8, a.m, "×", { size: 15, bold: true, color: "ink" }); });
+    for (let i = 0; i < 9; i++) { const x = W * 0.16 + W * 0.68 * (i + 0.5) / 9; g.box(x - 9, a.r0 - 4, 18, 26, { fill: (o.bound || 0) > (i * 4 % 9) ? "s2" : "surface", stroke: "s3", lw: 2, r: 3 }); }
+    return Object.assign(a, { vx }); };
+  const src = [1, 4, 7], cloud = (g, a, u, al = 1, keep = 1) => M.forEach((m, i) => { if (i / M.length > keep) return; const x0 = a.vx(src[m.s]), x1 = a.l + (a.r - a.l) * (0.05 + 0.9 * m.x), y0 = a.m + 4, y1 = a.m + 14 + (a.r0 - a.m - 26) * m.y; g.dot(g.lerp(x0, x1, u), g.lerp(y0, y1, u), 3.4, { tone: "s2", alpha: al }); });
+  const decay = (g, x, y, w, h, lines, p) => { g.line([[x, y], [x, y + h], [x + w, y + h]], { color: "axis", lw: 1 }); lines.forEach(([tau, tone, dash]) => { const pts = []; for (let k = 0; k <= 80 * p; k++) pts.push([x + w * k / 80, y + h - h * 0.95 * Math.exp(-(400 * k / 80) / tau)]); if (pts.length > 1) g.line(pts, { color: tone, lw: 2.2, dash }); }); };
+  const volt = (g, a, tone, dir, p) => { const x = g.W * 0.56, w = g.W * 0.34, y = (a.r0 + 26 + g.H - 6) / 2 + 4, pts = []; for (let k = 0; k <= 60 * p; k++) { const t = k / 60; pts.push([x + w * t, y - dir * 24 * (t < 0.15 ? 0 : (t - 0.15) * 6 * Math.exp(1 - (t - 0.15) * 6))]); } if (pts.length > 1) g.line(pts, { color: tone, lw: 2.4 }); };
+  const steps = [
+    { how: 0, title: "A spike arrives", dur: 3, text: "The action potential reaches the end of the axon. The voltage jump opens calcium channels, and calcium flows into the terminal.",
+      draw(g, p) { const a = base(g); g.arrow(g.W / 2, 2, g.W / 2, a.m * 0.42, { p: g.seg(p, 0, 0.5), color: "s1", lw: 3 }); for (let i = 0; i < 6; i++) { const left = i % 2, y = a.top + 40 + (i >> 1) * 18, u = g.seg(p, 0.4, 0.9); const x0 = left ? a.l - 26 : a.r + 26, x1 = left ? a.l + 26 + i * 5 : a.r - 26 - i * 5; g.dot(g.lerp(x0, x1, u), y, 5, { tone: "s6" }); } g.text(a.r + 12, a.top + 22, "calcium", { size: 11, color: "ink2", align: "left" }); } },
+    { how: 1, title: "Some vesicles release", dur: 4, text: "Each vesicle has a release probability of 0.3, so of the 10 in the lab's synapse about 3 empty into the gap. Next time it may be 1 or 5: release is a game of chance.",
+      draw(g, p) { const u = g.seg(p, 0, 0.5), a = base(g, { open: u }); if (p > 0.5) cloud(g, a, 0.35 * g.seg(p, 0.5, 1)); tag(g, g.W / 2, a.top + 18, "3 vesicles open", "s2", g.seg(p, 0.5, 0.8)); } },
+    { how: 2, title: "Across the gap, onto receptors", dur: 3.5, text: "The transmitter drifts across and binds to receptors that fit it. Only a part of the receptors is occupied: with 3 units in the gap, $3/(3+5)$, or 38 %.",
+      draw(g, p) { const a = base(g, { open: 1, bound: Math.round(3.4 * g.seg(p, 0.4, 1)) }); cloud(g, a, 0.35 + 0.65 * g.seg(p, 0, 0.7)); } },
+    { how: 3, title: "Excite or inhibit", dur: 4, text: "The occupied receptors open. An excitatory synapse lifts the voltage of the receiving cell (green), an inhibitory one holds it down (purple). Which it is depends on the receptor.",
+      draw(g, p) { const a = base(g, { open: 1, bound: 3 }); cloud(g, a, 1); volt(g, a, "s3", 1, g.seg(p, 0, 0.6)); volt(g, a, "s7", -0.5, g.seg(p, 0.35, 1)); } },
+    { how: 4, title: "Reuptake clears the gap", dur: 4, text: "Transporters pump the transmitter back into the terminal. The amount in the gap falls with a time constant of 30 ms, and the synapse is ready for the next message.",
+      draw(g, p) { const a = base(g, { open: 1, bound: Math.round(3 * (1 - p)) }); cloud(g, a, 1, 1, 1 - 0.94 * p); const u = (p * 3) % 1; if (p < 1) [0.05, 0.92].forEach((q) => g.dot(a.l + (a.r - a.l) * q + 8, g.lerp(a.m + 24, a.m - 20, u), 4, { tone: "s2" })); tag(g, g.W / 2, a.top + 18, "recycled", "s7", g.seg(p, 0.3, 0.6)); } },
+    { how: 5, title: "A drug blocks the pumps", dur: 5, text: "With 80 % of the pumps blocked, the time constant grows from 30 to 93 ms. The transmitter (solid line) stays far longer than without the drug (dashed), so spikes that follow find some still there.",
+      draw(g, p) { const a = base(g, { open: 1, block: true, bound: 3 }); cloud(g, a, 1, 1, 1 - 0.4 * p); const x = g.W * 0.6, y = a.r0 + 30, h = g.H - y - 22; decay(g, x, y, g.W * 0.3, h, [[29.8, "ink2", [4, 4]], [93.3, "s8"]], g.seg(p, 0.1, 0.9)); g.text(x + g.W * 0.3, y + h + 9, "0 to 400 ms", { size: 10.5, align: "right", color: "ink2" }); tag(g, g.W / 2, a.top + 18, "3 of 4 pumps drawn as blocked", "s8", g.seg(p, 0, 0.3)); } },
+  ];
+  L.flow({ title: "Watch one message cross the gap", steps, height: (w) => Math.max(310, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

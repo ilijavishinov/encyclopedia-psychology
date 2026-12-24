@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genes, twins and heritability</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="heritability-twins">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Sow a handful of mixed seeds in one tray where every pot gets the same soil, water and light. The plants still end up with different heights, and since everything around them was equal, the differences must come from the seeds. Now sow the same mixture in a field with dry corners and wet corners. The plants differ even more, and much of that difference comes from the soil. The seeds have not changed, yet the share of the differences that is due to them has shrunk. That share is <b>heritability</b>. It answers the question "why do these people differ from each other, here and now?" and not "how much of me comes from my genes?", a question without an answer, because every trait of every person needs both genes and an environment. Twins make it possible to estimate the share: identical twins have (almost) the same genes, fraternal twins share on average half of the genes that vary, and both kinds grow up together.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>People differ in a trait. Split the variance into three parts: genes (A), the environment that twins share (C) and everything that makes even twins differ, including measurement error (E).</li>
+    <li>Identical twins share all of A and all of C, so their correlation is $A + C$ (as shares of the total).</li>
+    <li>Fraternal twins share C but on average only half of A: their correlation is $\tfrac12 A + C$.</li>
+    <li>The gap between the two correlations is half of A. Double it, and you have the heritability.</li>
+    <li>What is left over gives the shared environment C and the individual environment E.</li>
+    <li>Make the environments more unequal, and the heritability falls, although not a single gene has changed.</li>
+  </ol>
+</div>
+<h2>From Galton to modern twin studies</h2>
+<p>In 1875 Francis Galton sent questionnaires to twins and their relatives to weigh "nature and nurture", a pair of words he made popular. He noticed that twins who were alike as children stayed alike and twins who were unlike stayed unlike, and concluded, far too confidently, that nature nearly always wins. The biology behind the two kinds of twins was not yet understood. Only in the 1920s did researchers begin to compare identical (<b>monozygotic</b>) and fraternal (<b>dizygotic</b>) twins systematically, and that comparison is the core of the twin method today.</p>
+$$ V_P = V_A + V_C + V_E, \qquad h^2 = \frac{V_A}{V_P} $$
+<span class="fx"><b>In words:</b> the total variance of a trait in a population is the sum of three variances: from genes whose effects simply add up, from environments that siblings share, and from environments and accidents that they do not. Heritability is the first as a fraction of the total. The total is in the denominator, so $h^2$ changes when any of the parts changes, not only the genetic one.<span class="sym">$V_P$ — variance of the trait (the phenotype); $V_A$ — additive genetic variance; $V_C$ — shared (common) environmental variance; $V_E$ — individual environmental variance, including measurement error; $h^2$ — heritability, from 0 to 1 (no unit)</span></span>
+$$ r_{MZ} = \frac{V_A + V_C}{V_P}, \qquad r_{DZ} = \frac{\tfrac12 V_A + V_C}{V_P} \quad\Rightarrow\quad h^2 = 2\,(r_{MZ} - r_{DZ}) $$
+<span class="fx"><b>In words:</b> the correlation of a pair of twins is the share of the variance that they have in common. Identical and fraternal pairs differ only in the genetic part, one half against the whole, so twice the difference between the two correlations is the whole genetic share. This is Falconer's formula. The rest follows: $c^2 = 2 r_{DZ} - r_{MZ}$ and $e^2 = 1 - r_{MZ}$.<span class="sym">$r_{MZ}$ — correlation of identical (monozygotic) twins; $r_{DZ}$ — correlation of fraternal (dizygotic) twins; $c^2, e^2$ — shares of the shared and the individual environment</span></span>
+<h2>What the studies find</h2>
+<ul>
+  <li><b>Almost every psychological trait is partly heritable.</b> This is one of the best-replicated results in psychology. A meta-analysis of 2,748 twin studies and 17,804 traits of every kind, medical ones included (Tinca Polderman and colleagues, 2015), found average correlations of 0.64 for identical and 0.34 for fraternal twins, and an average heritability of 49 %. That also means that about half of the differences are <i>not</i> genetic.</li>
+  <li><b>Heritability changes with age.</b> In 11,000 pairs of twins from four countries (Claire Haworth and colleagues, 2010), the heritability of general cognitive ability rose from 41 % at about 9 years to 55 % at 12 and 66 % at 17. The lab's default values are those of the middle group.</li>
+  <li><b>Environment matters even for heritable traits.</b> In Sweden, Kenneth Kendler and colleagues (2015) compared 436 pairs of brothers of whom one was raised by the biological parents and the other adopted, usually into a better-educated home. At 18 to 20 the adopted brothers scored on average 4.4 IQ points higher, roughly $d = 0.3$. The same design with half-brothers gave 3.2 points.</li>
+  <li><b>It depends on the population.</b> A small American study (Eric Turkheimer and colleagues, 2003) found almost no genetic share in the IQ of 7-year-olds from poor families and a large one in wealthy families. A meta-analysis in 2016 confirmed a moderate version of the pattern in the United States but not in Western Europe or Australia, where access to good schools and health care is more equal.</li>
+  <li><b>DNA studies give smaller numbers.</b> A study of 1.1 million people (James Lee and colleagues, 2018) could predict 11 to 13 % of the differences in years of education from DNA, far less than twin studies suggest, and part of that prediction reflects family background rather than direct effects of the genes. Why the two approaches differ, the "missing heritability", is not fully resolved.</li>
+</ul>
+<h2>What the method assumes</h2>
+<p>The twin method leans on the <b>equal environments assumption</b>: that identical twins are not treated more alike than fraternal twins in ways that matter for the trait. If they are, the extra likeness is wrongly counted as genetic. A careful test (Jacob Felson, 2014) concluded that the assumption is probably not strictly true for most outcomes, but that the resulting error is likely modest. The simple model also assumes that genes and environments do not interact or go together, although in life they do: a child who likes reading asks for books, and parents who like reading give both genes and books.</p>
+<div class="callout"><b>Ethics: a history of misuse</b>Galton also founded eugenics and coined its name. In the twentieth century the idea that human worth is inherited was used to justify the forced sterilisation of tens of thousands of people in the United States and hundreds of thousands in Nazi Germany, and in the end mass murder; Josef Mengele tortured and killed twins at Auschwitz in the name of research. In New York from about 1960, a study led by the psychiatrist Peter Neubauer followed twins and triplets whom an adoption agency had placed in separate homes. The adoptive parents were not told that their child had a twin. The results were never fully published, and the records are sealed at Yale until 2065. The twin data of Cyril Burt were probably invented (see <a href="../../01-foundations-methods/correlation-causation/index.html">correlation and causation</a>).</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"A heritability of 50 % means that half of my intelligence comes from my genes."</b> It says nothing about one person. It means that half of the <i>variance between people</i> in that population goes with genetic differences.</li>
+  <li><b>"Heritable means it cannot be changed."</b> Heritability describes the environments that exist now. A new environment can move everyone's level while the heritability stays high.</li>
+  <li><b>"If a trait is heritable, differences between groups must be genetic."</b> This does not follow. The same seeds in poor soil and in good soil give two fields whose average difference is entirely due to the soil, even if heritability is 100 % within each field.</li>
+  <li><b>"Not heritable means not genetic."</b> The number of fingers is built by genes, but nearly all <i>differences</i> in it come from accidents, so its heritability is low.</li>
+</ul></div>
+<p><b>About the model.</b> All twins in the lab are simulated. Each score is the sum of normally distributed parts with the variances you set: identical twins get the same A, fraternal twins share half of it, both share C, and each has their own E. "Variety of environments" multiplies both environmental variances. "Extra likeness of identical twins" breaks the equal environments assumption: that share of E becomes common to identical twins only. The default variances (0.55, 0.18, 0.27) are the estimates for general cognitive ability at about age 12 in Haworth and colleagues (2010). Real studies fit such models by maximum likelihood instead of using Falconer's formula, and they test for effects left out here.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults: the expected correlations are 0.73 and 0.46. The 1,000 simulated pairs of each kind give 0.71 and 0.46, and the twin formula estimates a heritability of 0.50, against a true value of 0.55.</li>
+  <li>Raise the variety of environments to 4: the true heritability falls to 0.23, although the genetic variance is exactly the same. Lower it to 0.25 and it rises to 0.83.</li>
+  <li>Back at a variety of 1, set the extra likeness of identical twins to 30 %: the true heritability is still 0.55, but the twin estimate climbs to 0.68. The method cannot tell the difference.</li>
+  <li>Use only 50 pairs and press "New twins" a few times: the first five samples give estimates between 0.22 and 0.58. Small twin studies are very imprecise.</li>
+</ul></div>
+<div class="refs">References: F. Galton, "The history of twins, as a criterion of the relative powers of nature and nurture", Fraser's Magazine 12, 566–576 (1875); D. S. Falconer and T. F. C. Mackay, "Introduction to Quantitative Genetics", 4th edition (Longman, 1996); T. J. C. Polderman and others, "Meta-analysis of the heritability of human traits based on fifty years of twin studies", Nature Genetics 47, 702–709 (2015); C. M. A. Haworth and others, "The heritability of general cognitive ability increases linearly from childhood to young adulthood", Molecular Psychiatry 15, 1112–1120 (2010); K. S. Kendler, E. Turkheimer, H. Ohlsson, J. Sundquist and K. Sundquist, "Family environment and the malleability of cognitive ability", PNAS 112, 4612–4617 (2015); E. Turkheimer and others, "Socioeconomic status modifies heritability of IQ in young children", Psychological Science 14, 623–628 (2003); E. M. Tucker-Drob and T. C. Bates, "Large cross-national differences in gene × socioeconomic status interaction on intelligence", Psychological Science 27, 138–149 (2016); J. J. Lee and others, "Gene discovery and polygenic prediction from a genome-wide association study of educational attainment in 1.1 million individuals", Nature Genetics 50, 1112–1121 (2018); L. J. Howe and others, "Within-sibship genome-wide association analyses decrease bias in estimates of direct genetic effects", Nature Genetics 54, 581–592 (2022); J. Felson, "What can we learn from twin studies? A comprehensive evaluation of the equal environments assumption", Social Science Research 43, 184–199 (2014); P. M. Visscher, W. G. Hill and N. R. Wray, "Heritability in the genomics era: concepts and misconceptions", Nature Reviews Genetics 9, 255–266 (2008).</div>
+</article>
+<aside class="lab">
+<div class="row2"><div class="viz"><canvas id="c"></canvas></div><div class="viz"><canvas id="c2"></canvas></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="viz"><canvas id="c4"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NMAX = 3000;
+let seed = 1, Z = [], mz = [], dz = [], shown = NMAX, est = {};
+const scat = (id) => new L.Plot(id, { height: 210, xlim: [-4, 4], ylim: [-4, 4], pad: { l: 34, b: 32, r: 8, t: 22 } });
+const P = scat("#c"), P2 = scat("#c2");
+const P3 = new L.Plot("#c3", { height: 118, xlim: [0, 1], ylim: [0, 2], pad: { l: 104, b: 30, r: 12, t: 4 } });
+const P4 = new L.Plot("#c4", { height: 150, xlim: [-2, 2], ylim: [0, 1], pad: { l: 48, b: 32, r: 12 } });
+const f2 = (v) => v.toFixed(2);
+const ui = L.controls("#ctl", {
+  a: { label: "genetic variance A", min: 0, max: 1, step: 0.01, value: 0.55, fmt: f2 },
+  c: { label: "shared environment C", min: 0, max: 1, step: 0.01, value: 0.18, fmt: f2 },
+  e: { label: "individual environment E", min: 0.05, max: 1, step: 0.01, value: 0.27, fmt: f2 },
+  lm: { label: "variety of environments", min: -2, max: 2, step: 0.25, value: 0, fmt: (v) => "× " + (2 ** v).toFixed(2) },
+  k: { label: "extra likeness of identical twins", min: 0, max: 60, step: 5, value: 0, fmt: (v) => v + " %" },
+  n: { label: "twin pairs of each kind", min: 50, max: NMAX, step: 50, value: 1000 },
+  btns: { type: "buttons", items: [{ label: "▶ Recruit twins", primary: true, id: "play" }, { label: "New twins", onClick: () => { seed++; init(); draw(); } }] },
+}, () => { build(); shown = NMAX; draw(); });
+function truth() { const m = 2 ** ui.v.lm, a = ui.v.a, c = ui.v.c * m, e = ui.v.e * m, V = a + c + e, k = ui.v.k / 100; return { a, c, e, V, k, h2: a / V, c2: c / V, e2: e / V, rmz: (a + c + k * e) / V, rdz: (a / 2 + c) / V }; }
+function init() { const R = L.Random(100 + seed); Z = L.range(NMAX).map(() => L.range(13).map(() => R.n())); build(); shown = NMAX; }
+function build() {
+  const t = truth(), n = ui.v.n, sd = Math.sqrt(t.V), q = Math.sqrt;
+  mz = []; dz = [];
+  for (let i = 0; i < n; i++) { const z = Z[i], g = q(t.a) * z[0] + q(t.c) * z[1] + q(t.k * t.e) * z[2], u = q((1 - t.k) * t.e);
+    mz.push([(g + u * z[3]) / sd, (g + u * z[4]) / sd]);
+    const s = q(t.a / 2) * z[5] + q(t.c) * z[6]; dz.push([(s + q(t.a / 2) * z[7] + q(t.e) * z[8]) / sd, (s + q(t.a / 2) * z[9] + q(t.e) * z[10]) / sd]); }
+}
+function corr(d) { const n = d.length; if (n < 3) return NaN; let a = 0, b = 0; d.forEach(([x, y]) => { a += x; b += y; }); a /= n; b /= n; let xy = 0, xx = 0, yy = 0; d.forEach(([x, y]) => { xy += (x - a) * (y - b); xx += (x - a) ** 2; yy += (y - b) ** 2; }); return xy / Math.sqrt(xx * yy); }
+function draw() {
+  const t = truth(), n = Math.min(shown, ui.v.n), M = mz.slice(0, n), D = dz.slice(0, n), rm = corr(M), rd = corr(D);
+  est = { rm, rd, h: 2 * (rm - rd), c: 2 * rd - rm, e: 1 - rm };
+  [[P, M, rm, "s1", "identical twins"], [P2, D, rd, "s2", "fraternal twins"]].forEach(([p, d, r, col, name]) => {
+    p.clear().axes({ xlabel: "twin 1 (SD)", xticks: [-4, -2, 0, 2, 4], yticks: [-4, -2, 0, 2, 4] });
+    p.points(d.slice(0, 500).map(([x, y]) => [L.clamp(x, -3.95, 3.95), L.clamp(y, -3.95, 3.95)]), { r: 2.2, color: L.col(col), ring: false, alpha: 0.6 });
+    if (isFinite(r)) p.line([-4, 4], [-4 * r, 4 * r], { color: L.col("ink"), width: 1.8 });
+    p.text(name + ": r = " + (isFinite(r) ? r.toFixed(2) : "–"), p.pl + 2, 11, { px: true, size: 12, weight: 600, color: L.col("ink") }); });
+  // shares: truth and twin estimate
+  P3.clear().axes({ xlabel: "share of the differences between people", yticks: [], xfmt: (v) => Math.round(100 * v) + " %" });
+  [["truth", [t.h2, t.c2, t.e2], 1], ["twin estimate", [est.h, est.c, est.e], 0]].forEach(([name, v, y]) => { P3.text(name, 96, P3.Y(y + 0.5), { px: true, size: 12, align: "right", color: L.col("ink") });
+    if (!v.every(isFinite)) return; const w = v.map((x) => Math.max(0, x)), s = L.sum(w); let x0 = 0; w.forEach((x, i) => { const x1 = x0 + x / s; P3.rect(x0, y + 0.16, x1, y + 0.84, { fill: L.col(["s3", "s4", "s7"][i]), alpha: 0.6 }); if (x1 - x0 > 0.07) P3.text("ACE"[i] + " " + v[i].toFixed(2), (x0 + x1) / 2, y + 0.5, { size: 11.5, weight: 600, align: "center", halo: false, color: L.col("ink") }); x0 = x1; }); });
+  // heritability against variety of environments
+  P4.clear().axes({ xlabel: "variety of environments (log scale)", ylabel: "heritability", xticks: [-2, -1, 0, 1, 2], xfmt: (v) => "× " + 2 ** v, yticks: [0, 0.25, 0.5, 0.75, 1] });
+  P4.fn((x) => ui.v.a / (ui.v.a + (ui.v.c + ui.v.e) * 2 ** x), { from: -2, to: 2, color: L.col("s3"), width: 2.4 });
+  if (isFinite(est.h)) P4.marker(ui.v.lm, L.clamp(est.h, 0, 1), { r: 7, color: L.col("ink") }); P4.dot(ui.v.lm, t.h2, { r: 5, color: L.col("s3") });
+  L.readout("#ro", { "true heritability": t.h2.toFixed(2), "twin estimate 2(r MZ − r DZ)": isFinite(est.h) ? est.h.toFixed(2) : "–", "expected correlations": t.rmz.toFixed(2) + " and " + t.rdz.toFixed(2), "genetic variance": t.a.toFixed(2), "total variance": t.V.toFixed(2), "pairs so far": String(n) + " + " + n });
+}
+[P, P2, P3, P4].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "A genes", color: L.col("s3"), kind: "box" }, { label: "C shared environment", color: L.col("s4"), kind: "box" }, { label: "E individual environment", color: L.col("s7"), kind: "box" }, { label: "true heritability", color: L.col("s3"), kind: "line" }, { label: "twin estimate (hollow ring)", color: L.col("ink"), kind: "dot" }]);
+const loop = L.loop((dt) => { const n = ui.v.n; if (shown >= n) shown = 0; shown = Math.min(n, shown + Math.max(1, Math.ceil(n * dt / 5))); draw(); if (shown >= n) return false; });
+L.playButton(ui.els.play, loop, ["▶ Recruit twins", "⏸ Pause"]);
+
+// mechanism flow: the default numbers, 0.55 / 0.18 / 0.27
+(() => {
+  const A = 0.55, C = 0.18, E = 0.27, col = { A: "s3", C: "s4", E: "s7" };
+  const tag = (g, x, y, t, tone, al = 1) => { g.font(12, true); const w = g.ctx.measureText(t).width + 16; g.box(x - w / 2, y - 11, w, 22, { tone, alpha: al, r: 11 }); g.text(x, y, t, { size: 12, bold: true, color: "ink", alpha: al }); };
+  const bar = (g, x, y, w, h, parts, o = {}) => { let x0 = x; parts.forEach(([k, v, on, lab]) => { const pw = w * v; g.box(x0, y, pw, h, { fill: col[k], stroke: col[k], alpha: on ? 0.75 : 0.2, r: 3 }); if (pw > 34) g.text(x0 + pw / 2, y + h / 2, lab ?? k + " " + v.toFixed(2), { size: 11.5, bold: on, color: "ink", alpha: on ? 1 : 0.6, max: pw - 4 }); x0 += pw; }); };
+  const pair = (g, y, name, parts, r, u) => { const x = 104, w = g.W - 130, h = 30; g.text(x - 10, y + h / 2, name + " 1", { size: 11.5, align: "right" }); g.text(x - 10, y + h * 1.5 + 14, name + " 2", { size: 11.5, align: "right" });
+    bar(g, x, y, w, h, parts); bar(g, x, y + h + 14, w, h, parts); let x0 = x; parts.forEach(([k, v, on]) => { if (on) { const mid = x0 + w * v / 2; g.line([[mid, y + h], [mid, y + h + 14 * u]], { color: "ink", lw: 3 }); } x0 += w * v; });
+    g.line([[x, y + 2 * h + 22], [x + w * r * u, y + 2 * h + 22]], { color: "ink", lw: 3 }); g.text(x + w * r * u / 2, y + 2 * h + 37, "shared: r = " + r.toFixed(r === 0.455 ? 3 : 2), { size: 12, bold: true, alpha: u }); };
+  const MZ = [["A", A, true], ["C", C, true], ["E", E, false]], DZ = [["A", A / 2, true, "½ A 0.275"], ["C", C, true], ["A", A / 2, false, "other ½ A"], ["E", E, false]];
+  const steps = [
+    { how: 0, title: "Split the differences", dur: 4, text: "Take the differences in general cognitive ability among 12-year-olds as 1. The estimates used in the lab are 0.55 for genes, 0.18 for the shared environment and 0.27 for the individual environment and measurement error.",
+      draw(g, p) { const x = 40, w = g.W - 80, y = g.H * 0.36; g.text(g.W / 2, y - 26, "all differences between people = 1", { size: 13, bold: true }); let x0 = x; [["A", A, "genes"], ["C", C, "shared home"], ["E", E, "own experiences, chance"]].forEach(([k, v, l], i) => { const u = g.seg(p, i * 0.28, i * 0.28 + 0.35); g.box(x0, y, w * v * u, 46, { fill: col[k], stroke: col[k], alpha: 0.7, r: 3 }); g.text(x0 + w * v / 2, y + 23, k + " " + v.toFixed(2), { size: 13, bold: true, alpha: u }); g.wrap(x0 + w * v / 2, y + 58, l, Math.max(70, w * v - 6), { size: 11.5, maxLines: 3, align: "center", color: "ink2", alpha: u }); x0 += w * v; }); } },
+    { how: 1, title: "Identical twins", dur: 4, text: "Identical twins have the same genes and the same home. They share A and C, so their correlation is $0.55 + 0.18 = 0.73$. Only E makes them differ.",
+      draw(g, p) { pair(g, g.H * 0.25, "twin", MZ, A + C, g.seg(p, 0.1, 0.8)); } },
+    { how: 2, title: "Fraternal twins", dur: 4, text: "Fraternal twins share the home, but on average only half of the genes that vary. Their correlation is $0.275 + 0.18 = 0.455$.",
+      draw(g, p) { pair(g, g.H * 0.25, "twin", DZ, A / 2 + C, g.seg(p, 0.1, 0.8)); } },
+    { how: 3, title: "Double the gap", dur: 4.5, text: "The only thing that separates the two correlations is half of A: $0.73 - 0.455 = 0.275$. Doubled, this gives a heritability of 0.55.",
+      draw(g, p) { const x = 104, w = g.W - 130, y = g.H * 0.2; [["identical", 0.73, "s1"], ["fraternal", 0.455, "s2"]].forEach(([l, r, t], i) => { g.text(x - 10, y + i * 42 + 14, l, { size: 12, align: "right" }); g.box(x, y + i * 42, w * r, 28, { fill: t, stroke: t, alpha: 0.55, r: 3 }); g.text(x + 8, y + i * 42 + 14, "r = " + r, { size: 12, bold: true, align: "left" }); });
+        const u = g.seg(p, 0.2, 0.5), v = g.seg(p, 0.55, 0.9), gx = x + w * 0.455; g.box(gx, y + 42, w * 0.275 * u, 28, { stroke: "ink", fill: "surface", dash: [4, 3], r: 3 }); g.text(gx + w * 0.1375, y + 56, "gap 0.275", { size: 12, bold: true, alpha: u });
+        g.text(x - 10, y + 124, "2 × gap", { size: 12, align: "right", alpha: v }); g.box(x, y + 110, w * 0.275 * (1 + v), 28, { fill: "s3", stroke: "s3", alpha: 0.7 * Math.min(1, v * 3), r: 3 }); g.text(x + w * 0.275, y + 124, "A = 0.55", { size: 12.5, bold: true, alpha: v }); } },
+    { how: 4, title: "The rest", dur: 4, text: "Identical twins correlate at 0.73; take away A (0.55) and $C = 0.18$ is left. What keeps even them from being the same is $E = 1 - 0.73 = 0.27$.",
+      draw(g, p) { const x = 40, w = g.W - 80, y = g.H * 0.4, u = g.seg(p, 0.1, 0.5), v = g.seg(p, 0.5, 0.9); bar(g, x, y, w, 44, [["A", A, true], ["C", C, u > 0.5], ["E", E, v > 0.5]]); g.line([[x, y - 12], [x + w * 0.73, y - 12]], { color: "s1", lw: 3 }); g.text(x + w * 0.365, y - 26, "correlation of identical twins, 0.73", { size: 12, bold: true }); tag(g, x + w * 0.64, y + 66, "0.73 − 0.55", "s4", u); tag(g, x + w * 0.865, y + 66, "1 − 0.73", "s7", v); } },
+    { how: 5, title: "Same genes, more unequal world", dur: 5, text: "Now let environments vary three times as much. The genetic variance is still 0.55, but the total grows from 1 to 1.90, so the heritability falls to $0.55/1.90 = 0.29$. No gene has changed.",
+      draw(g, p) { const x = 40, w = (g.W - 80) / 1.9, m = 1 + 2 * g.seg(p, 0.25, 0.85), y = g.H * 0.2, V = A + (C + E) * m; g.text(x, y - 12, "before: A is 0.55 of 1", { size: 12, bold: true, align: "left" }); bar(g, x, y, w, 36, [["A", A, true], ["C", C, true], ["E", E, true]]);
+        g.text(x, y + 74, "more unequal environments: A is 0.55 of " + V.toFixed(2), { size: 12, bold: true, align: "left" }); bar(g, x, y + 88, w, 36, [["A", A, true], ["C", C * m, true], ["E", E * m, true]]); tag(g, g.W / 2, y + 152, "heritability " + (A / V).toFixed(2), "s3", 1); } },
+  ];
+  L.flow({ title: "Watch twins reveal a heritability", steps, height: (w) => Math.max(230, Math.min(270, w * 0.42)) });
+})();
+init(); draw();
+</script>
+</body></html>

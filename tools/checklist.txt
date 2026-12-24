@@ -33,22 +33,22 @@ The replication crisis | what the Reproducibility Project (about 36 percent of 1
 Open science and registered reports | preregistration, registered reports, open data and large many-lab collaborations as the reforms, and what they cost
 
 ## Brain and biology of behaviour
-Neurons and the action potential | how a neuron sums inputs, fires an all-or-none spike, and how myelin speeds conduction
-Synapses and neurotransmitters | chemical transmission, excitatory and inhibitory signals, reuptake, and how drugs act by blocking or mimicking these steps
+Neurons and the action potential | how a neuron sums inputs, fires an all-or-none spike, and how myelin speeds conduction | neuron-action-potential
+Synapses and neurotransmitters | chemical transmission, excitatory and inhibitory signals, reuptake, and how drugs act by blocking or mimicking these steps | synapses-neurotransmitters
 The nervous system and autonomic balance | central and peripheral systems, the sympathetic "fight or flight" and parasympathetic "rest and digest" branches
-Brain structures and what they do | brainstem, cerebellum, limbic structures, basal ganglia and the cortical lobes, learned from lesions such as Phineas Gage and from stimulation
+Brain structures and what they do | brainstem, cerebellum, limbic structures, basal ganglia and the cortical lobes, learned from lesions such as Phineas Gage and from stimulation | brain-structures
 The cortex and its maps | the sensory and motor homunculi, cortical magnification and why the fingertips and lips get so much cortex
 Split brain and lateralisation | what split-brain patients showed about the hemispheres and why the "left-brain versus right-brain person" idea is a myth
 Plasticity and Hebbian learning | how experience strengthens and prunes connections ("cells that fire together wire together") and how the brain reorganises after injury
 How we measure the brain | EEG, MEG, fMRI, PET, lesion studies and TMS, and the trade-off between timing and location (with the multiple-comparisons trap)
 Hormones and feedback loops | the endocrine system, how hormones act slowly and widely, and how negative feedback keeps levels stable
-Genes, twins and heritability | what heritability means (a population statistic, not a share of one person) and how twin and adoption studies estimate it
+Genes, twins and heritability | what heritability means (a population statistic, not a share of one person) and how twin and adoption studies estimate it | heritability-twins
 Gene–environment interplay and epigenetics | gene-environment interaction and correlation, reaction norms, and what epigenetics does and does not show in humans
 Evolution and behaviour | natural selection of behaviour, adaptations, kin selection, and the criticism of untestable "just-so stories" in evolutionary psychology
 
 ## Sensation and perception
 Thresholds and psychophysics | absolute thresholds, the psychometric function and Fechner's methods for measuring sensation
-Weber's law, Fechner's law and Stevens' power law | why the just-noticeable difference grows with intensity, and how perceived magnitude grows as a power of physical intensity
+Weber's law, Fechner's law and Stevens' power law | why the just-noticeable difference grows with intensity, and how perceived magnitude grows as a power of physical intensity | weber-fechner-stevens
 Signal detection theory | why detection depends on both sensitivity (d') and a decision criterion, and how hits, misses, false alarms and the ROC curve separate them
 The eye, rods and cones | how the eye focuses, how rods and cones divide the work, and dark adaptation
 Colour vision | trichromatic cones, opponent channels, afterimages and colour-vision deficiencies

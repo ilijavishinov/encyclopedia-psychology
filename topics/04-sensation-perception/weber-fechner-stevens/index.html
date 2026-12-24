@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weber's law, Fechner's law and Stevens' power law</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="weber-fechner-stevens">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Light one candle in a dark room and everything changes. Light one more candle in a room with a hundred and nobody notices. The added light is the same; what differs is what it is added to. The senses work with <b>proportions</b>. If you can just feel that 105 grams are heavier than 100, then with 200 grams in your hand you will need about 10 grams more, not 5. That is Weber's law. From it Gustav Fechner drew a bold conclusion: if every just-noticeable step feels equally big, then sensation must grow ever more slowly as the stimulus grows, like a logarithm. A century later S. S. Stevens asked people directly "how strong does this feel?" and found a different family of curves, which bend down for brightness and shoot up for electric shock.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Compare a reference with something slightly bigger. If the difference is tiny, the answers are guesses: right half of the time.</li>
+    <li>Enlarge the difference until people are right three times out of four. That is the just-noticeable difference (JND).</li>
+    <li>Double the reference and measure again: the JND doubles too. Its share of the reference, the Weber fraction, stays about the same.</li>
+    <li>Fechner: count JNDs as equal steps of sensation. Each step multiplies the stimulus, so sensation follows a logarithm.</li>
+    <li>Stevens: let people give numbers to what they feel. The numbers follow a power of the stimulus, and the exponent differs from sense to sense.</li>
+  </ol>
+</div>
+<h2>Measuring the mind for the first time</h2>
+<p>In the 1830s the physiologist Ernst Heinrich Weber of Leipzig let people compare weights, line lengths and tones. In 1834 he reported that what they notice is not the absolute difference but its relation to the things compared. Gustav Fechner, a physicist in the same city, saw in this a bridge between the physical and the mental world, and in 1860 he published <i>Elemente der Psychophysik</i>, which many historians count as the beginning of experimental psychology. His methods for measuring thresholds are still used, in hearing tests for example. In 1957 the Harvard psychologist S. S. Stevens attacked Fechner's logarithm and proposed a power law; in 1961 he published a paper with the title "To honor Fechner and repeal his law".</p>
+$$ \frac{\Delta I}{I} = k $$
+<span class="fx"><b>In words:</b> the smallest difference you can just notice is a constant proportion of the thing you start from. The smaller the proportion, the finer the sense. For lifted weights $k$ is about 5 %; for the length of a small object held between finger and thumb, studies found about 2 to 3 %.<span class="sym">$\Delta I$ — just-noticeable difference, JND (same unit as $I$); $I$ — intensity or size of the reference (grams, pixels, …); $k$ — Weber fraction (no unit)</span></span>
+$$ S = \frac{\ln(I / I_0)}{\ln(1 + k)} $$
+<span class="fx"><b>In words:</b> Fechner's idea. Start at the weakest stimulus that can be noticed and climb in just-noticeable steps, each multiplying the stimulus by $1 + k$. The number of steps up to $I$ is the strength of the sensation. Equal <i>ratios</i> of the stimulus therefore feel like equal <i>steps</i>: from 10 to 20 is as far as from 100 to 200.<span class="sym">$S$ — sensation, in JND steps above the threshold; $I_0$ — absolute threshold, the weakest noticeable stimulus; $\ln$ — natural logarithm</span></span>
+$$ \psi = c\, I^{\,a} $$
+<span class="fx"><b>In words:</b> Stevens' law. Equal ratios of the stimulus produce equal <i>ratios</i> of sensation. With an exponent below 1 the senses compress: to make a light look twice as bright, it needs about eight times as much energy. With an exponent above 1 they expand: with an exponent of 3.5, a doubled electric current feels eleven times as strong.<span class="sym">$\psi$ — reported strength of the sensation; $c$ — a constant that depends on the units; $a$ — Stevens exponent: 0.33 for the brightness of a patch of light in the dark, 0.67 for loudness (sound pressure), 1 for line length, 1.45 for lifted weights, 3.5 for electric shock</span></span>
+<h2>What holds up, and how well</h2>
+<ul>
+  <li><b>Weber's law is a very good approximation in the middle range.</b> It has been confirmed for many senses and many animals, and even for comparing numbers of dots. It fails near the threshold, where noise dominates, and it is slightly off for loudness: the Weber fraction shrinks a little as sounds get louder, roughly as intensity to the power −0.07 (the "near miss").</li>
+  <li><b>There are exceptions.</b> Tzvi Ganel and colleagues (2008) found that people who <i>judge</i> the size of an object follow Weber's law, while the opening of their hand when they <i>grasp</i> it does not. The result has been repeated in several laboratories; whether it shows a separate visual system for action or only how fingers are steered is disputed.</li>
+  <li><b>Stevens' exponents are averages, not constants of nature.</b> That compression and expansion differ between senses is well replicated, but the exact exponent shifts with the range of stimuli and the method. Individuals differ, and much of that difference does not persist from one week to the next. In careful tests a power function described just over half of the participants well and was only an approximation for the rest.</li>
+  <li><b>Fechner or Stevens?</b> The question is not fully settled, partly because the two laws answer different questions: how well we tell things apart, and what numbers we give them.</li>
+</ul>
+<div class="callout"><b>Effect sizes in psychophysics</b>This field rarely needs Cohen's $d$. Its results are the size itself: a Weber fraction or an exponent, measured with hundreds of trials in each person. That is one reason why its basic findings replicate so well: many measurements per person make each person's result precise. The price is that conclusions often rested on a handful of trained observers, frequently the researchers themselves.</div>
+<div class="callout"><b>Ethics</b>Fechner experimented on himself and ruined his eyesight around 1840, in part by looking at the sun through coloured glasses. Later work on pain and electric shock used volunteers; today such studies need ethical approval, strict limits on intensity and the right to stop at any moment. Never try to repeat experiments with electricity, very loud sound or bright light on yourself or others.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Twice the energy feels twice as strong."</b> Only for a few dimensions, such as line length. For light and sound it feels like much less.</li>
+  <li><b>"The JND is a sharp border."</b> It is not a point where noticing switches on. The chance of a right answer rises smoothly, and 75 % is a convention.</li>
+  <li><b>"Weber's law means that people are imprecise."</b> It is a sensible design: a sense with a limited range of signals can cover a huge range of intensities if it codes proportions.</li>
+</ul></div>
+<p>The neurons that carry these signals are explained in <a href="../../03-brain-biology/neuron-action-potential/index.html">neurons and the action potential</a>: their firing rates are limited, one reason why large ranges have to be compressed.</p>
+<p><b>About the lab.</b> The blue points come from a <b>simulated observer</b> whose Weber fraction you set; it answers 80 comparisons at each of five lengths, and is right 75 % of the time when the difference equals its JND (with 2 % careless answers). In <b>your own run</b> you compare 24 pairs of lines at the chosen length. The differences adapt: two right answers in a row make the next one harder, a wrong one makes it easier. The JND is the value that best fits all answers of the run. With only 24 trials it is a rough estimate that can easily be off by a third or more, and it also depends on your screen, distance and patience. It is a demonstration, not a test of your eyesight. In the lower plot both curves are scaled to reach 100 at the strongest stimulus, and Fechner's curve starts at a threshold set at 1 % of it.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press "Start my run" at a length of 40, then again at 160. Your two orange points will probably lie higher for the longer line, close to a straight line through zero: Weber's law, measured on yourself.</li>
+  <li>Set the simulated observer's Weber fraction to 3 %: its JND line reaches 3 pixels at a length of 100 and 5.4 pixels at 180. At 6 % both double.</li>
+  <li>Choose "brightness" in the list: doubling the light feels only 1.26 times as strong. Choose "electric shock": doubling the current feels 11.3 times as strong.</li>
+  <li>With a Weber fraction of 3 %, a reference of 100 lies 132 just-noticeable steps above the threshold; with 10 % only 41. A finer sense has more steps in the same range.</li>
+</ul></div>
+<div class="refs">References: E. H. Weber, "De pulsu, resorptione, auditu et tactu" (Leipzig, 1834); G. T. Fechner, "Elemente der Psychophysik" (Breitkopf und Härtel, 1860); S. S. Stevens, "On the psychophysical law", Psychological Review 64, 153–181 (1957); S. S. Stevens, "To honor Fechner and repeal his law", Science 133, 80–86 (1961); S. S. Stevens, "Psychophysics" (Wiley, 1975); R. Teghtsoonian, "On the exponents in Stevens' law and the constant in Ekman's law", Psychological Review 78, 71–80 (1971); M. Teghtsoonian and R. Teghtsoonian, "Consistency of individual exponents in cross-modal matching", Perception & Psychophysics 33, 203–214 (1983); W. Jesteadt, C. C. Wier and D. M. Green, "Intensity discrimination as a function of frequency and sensation level", Journal of the Acoustical Society of America 61, 169–177 (1977); R. Steingrimsson and R. D. Luce, "Empirical evaluation of a model of global psychophysical judgments: III", Journal of Mathematical Psychology 50, 15–29 (2006); T. Ganel, E. Chajut and D. Algom, "Visual coding for action violates fundamental psychophysical principles", Current Biology 18, R599–R601 (2008); J. B. J. Smeets and E. Brenner, "Grasping Weber's law", Current Biology 18, R1089–R1090 (2008); G. A. Gescheider, "Psychophysics: The Fundamentals", 3rd edition (Lawrence Erlbaum, 1997).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c" style="cursor:pointer"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const REFS = [20, 60, 100, 140, 180], NSIM = 80, NRUN = 24, Q = 0.6745, LAPSE = 0.02, I0 = 1;
+let sim = [], simDone = 0, mine = [], run = null, note = "", seed = 1;
+const P = new L.Plot("#c", { height: 150, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 190, xlim: [0, 200], ylim: [0, 12], pad: { l: 48, b: 32, r: 12 } });
+const P3 = new L.Plot("#c3", { height: 190, xlim: [0, 100], ylim: [0, 105], pad: { l: 48, b: 32, r: 12 } });
+const SENSE = { bright: ["brightness (0.33)", 0.33], loud: ["loudness (0.67)", 0.67], line: ["line length (1)", 1], weight: ["lifted weight (1.45)", 1.45], shock: ["electric shock (3.5)", 3.5], own: ["your own exponent", null] };
+const ui = L.controls("#ctl", {
+  ref: { label: "reference length (pixels)", min: 20, max: 180, step: 10, value: 100 },
+  k: { label: "simulated observer's Weber fraction", min: 1, max: 20, step: 0.5, value: 3, fmt: (v) => v + " %" },
+  sense: { type: "select", label: "Stevens exponent for", options: Object.fromEntries(Object.entries(SENSE).map(([a, b]) => [a, b[0]])), value: "bright" },
+  a: { label: "Stevens exponent a", min: 0.2, max: 3.6, step: 0.01, value: 0.33, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Simulated observer", primary: true, id: "play" }, { label: "Start my run", id: "mine", onClick: () => startRun() }, { label: "Left is longer", id: "left", onClick: () => answer(0) }, { label: "Right is longer", id: "right", onClick: () => answer(1) }, { label: "Clear my points", onClick: () => { mine = []; run = null; note = ""; draw(); } }] },
+}, (key) => { if (key === "sense" && SENSE[ui.v.sense][1] != null) ui.set("a", SENSE[ui.v.sense][1], false); if (key === "a") ui.set("sense", "own", false); if (key === "ref" && run) { run = null; note = "Run stopped because the length changed."; } if (key === "k") { simulate(); simDone = REFS.length; } draw(); });
+const pRight = (d, J) => LAPSE / 2 + (1 - LAPSE) * L.normCdf(Q * d / J, 0, 1);
+function fitJ(tr, ref) { // maximum likelihood on a grid of JNDs from 0.3 % to 40 % of the reference
+  let best = -Infinity, J = NaN; for (let i = 0; i <= 160; i++) { const j = ref * 0.003 * (400 / 3) ** (i / 160); let ll = 0; tr.forEach(([d, ok]) => { const p = pRight(d, j); ll += Math.log(ok ? p : 1 - p); }); if (ll > best) { best = ll; J = j; } } return J; }
+const nextDelta = (s, ok, ref) => { if (ok) { s.streak++; if (s.streak === 2) { s.d /= 1.35; s.streak = 0; } } else { s.d *= 1.35; s.streak = 0; } s.d = L.clamp(s.d, 0.3, ref * 0.4); };
+function simulate() { const R = L.Random(40 + seed), k = ui.v.k / 100; sim = REFS.map((ref) => { const s = { d: ref * 0.15, streak: 0 }, tr = []; for (let i = 0; i < NSIM; i++) { const ok = R.u() < pRight(s.d, k * ref); tr.push([s.d, ok]); nextDelta(s, ok, ref); } return { ref, tr, J: fitJ(tr, ref) }; }); }
+const newPair = () => { run.side = Math.random() < 0.5 ? 0 : 1; run.j = [Math.random(), Math.random(), Math.random(), Math.random()]; };
+function startRun() { loop.stop && loop.stop(); run = { ref: ui.v.ref, d: Math.max(3, ui.v.ref * 0.15), streak: 0, tr: [] }; note = ""; newPair(); draw(); }
+function answer(side) {
+  if (!run) { note = "Press \"Start my run\" first."; draw(); return; }
+  const ok = side === run.side; run.tr.push([run.d, ok]); nextDelta(run, ok, run.ref);
+  if (run.tr.length >= NRUN) { const J = fitJ(run.tr, run.ref); mine.push({ ref: run.ref, J }); note = "Run finished: estimated JND " + J.toFixed(1) + " pixels at a length of " + run.ref + ". Try another length."; run = null; } else newPair();
+  draw();
+}
+function stage() {
+  P.clear(); const W = P.W, H = P.H, c = P.ctx, seg = (cx, y, len, col) => { c.fillStyle = col; c.fillRect(cx - len / 2, y - 1.5, len, 3); };
+  P.rect(0, 0, 1, 1, { fill: L.col("neutral"), alpha: 0.18 }); const ink = L.col("ink"), t = (s, y, o) => P.text(s, W / 2, y, Object.assign({ px: true, size: 12.5, align: "center", color: L.col("ink") }, o));
+  if (run) {
+    const len = [run.ref, run.ref]; len[run.side] += run.d; const room = W / 2 - 16;
+    [0, 1].forEach((s) => { const slack = Math.max(0, room - len[s]) * 0.5, cx = W * (s ? 0.75 : 0.25) + (run.j[s] - 0.5) * slack; seg(cx, H * 0.5 + (run.j[2 + s] - 0.5) * H * 0.35, len[s], ink); });
+    c.strokeStyle = L.col("axis"); c.lineWidth = 1; c.beginPath(); c.moveTo(W / 2, 28); c.lineTo(W / 2, H - 12); c.stroke();
+    t("Which line is longer? Pair " + (run.tr.length + 1) + " of " + NRUN + " (click the left or right half)", 16);
+  } else {
+    const ref = ui.v.ref, J = ui.v.k / 100 * ref; seg(W * 0.25, H * 0.52, ref, ink); seg(W * 0.75, H * 0.52, ref + J, ink);
+    P.text(ref + " pixels", W * 0.25, H * 0.7, { px: true, size: 11.5, align: "center", color: L.col("ink2") }); P.text(ref + " + " + J.toFixed(1) + " pixels: one JND", W * 0.75, H * 0.7, { px: true, size: 11.5, align: "center", color: L.col("ink2") });
+    t(note || "Example pair for the simulated observer. Press \"Start my run\" to try it yourself.", 16);
+  }
+}
+function draw() {
+  stage(); const k = ui.v.k / 100, ref = ui.v.ref, a = ui.v.a, J = k * ref;
+  const top = Math.max(4, k * 200 * 1.15, ...mine.map((m) => m.J * 1.15), ...sim.slice(0, simDone).map((s) => s.J * 1.15)); P2.setLimits([0, 200], [0, top]);
+  P2.clear().axes({ xlabel: "reference length (pixels)", ylabel: "JND (pixels)" });
+  P2.vline(ref, { color: L.col("ink2"), dash: [3, 3], width: 1 }); P2.line([0, 200], [0, 200 * k], { color: L.col("s1"), width: 2.2 });
+  sim.slice(0, simDone).forEach((s) => P2.dot(s.ref, s.J, { r: 5.5, color: L.col("s1") })); mine.forEach((m) => P2.dot(m.ref, m.J, { r: 6.5, color: L.col("s2") }));
+  const x = ref / 2, st = (v) => 100 * (v / 100) ** a, fe = (v) => (v <= I0 ? 0 : 100 * Math.log(v / I0) / Math.log(100 / I0));
+  P3.clear().axes({ xlabel: "stimulus (% of the strongest)", ylabel: "sensation" });
+  P3.line([0, 100], [0, 100], { color: L.col("ink2"), dash: [4, 4], width: 1.2 }); P3.fn(fe, { from: 0, to: 100, n: 300, color: L.col("s3"), width: 2.2 }); P3.fn(st, { from: 0, to: 100, n: 300, color: L.col("s7"), width: 2.4 });
+  P3.vline(x, { color: L.col("ink2"), dash: [3, 3], width: 1 }); P3.dot(x, fe(x), { r: 5, color: L.col("s3") }); P3.dot(x, st(x), { r: 5, color: L.col("s7") });
+  L.readout("#ro", { "JND at this length": J.toFixed(1) + " pixels", "JND steps above threshold": (Math.log(ref / 2 / I0) / Math.log(1 + k)).toFixed(0), "twice the stimulus feels (Stevens)": "× " + (2 ** a).toFixed(2), "to feel twice as strong": "× " + (2 ** (1 / a)).toFixed(2) + " needed",
+    "my runs": mine.length ? mine.map((m) => m.ref + ": " + m.J.toFixed(1)).join(", ") + " pixels" : "none yet" });
+}
+P.interact({ click: (x) => { if (run) answer(x < 0.5 ? 0 : 1); } });
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "Weber's law", color: L.col("s1"), kind: "line" }, { label: "simulated observer", color: L.col("s1"), kind: "dot" }, { label: "my runs", color: L.col("s2"), kind: "dot" }, { label: "Fechner's logarithm", color: L.col("s3"), kind: "line" }, { label: "Stevens' power law", color: L.col("s7"), kind: "line" }, { label: "strictly proportional", color: L.col("ink2"), kind: "dash" }]);
+let clock = 0;
+const loop = L.loop((dt) => { if (simDone >= REFS.length) { simDone = 0; clock = 0; seed++; simulate(); run = null; note = "The simulated observer is measured at five lengths."; } clock += dt; simDone = Math.min(REFS.length, Math.floor(clock / 0.6)); draw(); if (simDone >= REFS.length) { note = ""; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Simulated observer", "⏸ Pause"]);
+function init() { seed = 1; simulate(); simDone = REFS.length; run = null; note = ""; }
+
+// mechanism flow: weights in the hand, Weber fraction 5 %
+(() => {
+  const K = 0.05, tag = (g, x, y, t, tone, al = 1) => { g.font(12, true); const w = g.ctx.measureText(t).width + 16; g.box(x - w / 2, y - 11, w, 22, { tone, alpha: al, r: 11 }); g.text(x, y, t, { size: 12, bold: true, color: "ink", alpha: al }); };
+  const pc = (d, r) => L.normCdf(Q * d / (K * r), 0, 1);
+  const hand = (g, x, y, gr, extra, s) => { const h = 34 * s, w = 46 * s; g.box(x - w / 2, y - h, w, h, { fill: "s1", stroke: "s1", alpha: 0.6, r: 4 }); if (extra) { const e = Math.max(2, h * extra / gr * 4); g.box(x - w / 2, y - h - e, w, e, { fill: "s2", stroke: "s2", alpha: 0.85, r: 2 }); }
+    g.line([[x - 46, y + 3], [x + 46, y + 3]], { color: "axis", lw: 5 }); g.text(x, y + 18, extra ? gr + " + " + extra + " g" : gr + " g", { size: 12, bold: true }); };
+  const meter = (g, x, y, w, p, u) => { g.box(x, y, w, 16, { fill: "surface", stroke: "axis", r: 3 }); g.box(x, y, w * p * u, 16, { fill: "s3", stroke: "s3", alpha: 0.75, r: 3 }); [0.5, 0.75].forEach((q) => { g.line([[x + w * q, y - 4], [x + w * q, y + 20]], { color: q === 0.75 ? "s8" : "ink2", lw: 1.5, dash: [3, 3] }); g.text(x + w * q, y + 30, q === 0.5 ? "guessing" : "JND, 75 %", { size: 10.5, color: q === 0.75 ? "s8" : "ink2" }); }); g.text(x - 10, y + 8, "right answers", { size: 11.5, align: "right" }); g.text(x + w + 8, y + 8, Math.round(100 * p) + " %", { size: 12, bold: true, align: "left", alpha: u }); };
+  const steps = [
+    { how: 0, title: "Too small to notice", dur: 4, text: "Which hand holds more: 100 grams or 101? A person with a Weber fraction of 5 % is right only " + Math.round(100 * pc(1, 100)) + " % of the time, hardly better than guessing.",
+      draw(g, p) { hand(g, g.W * 0.3, g.H * 0.5, 100, 0, 1); hand(g, g.W * 0.7, g.H * 0.5, 100, 1, 1); meter(g, g.W * 0.26, g.H * 0.74, g.W * 0.56, pc(1, 100), g.seg(p, 0.2, 0.8)); } },
+    { how: 1, title: "The just-noticeable difference", dur: 4, text: "Add more: at 105 grams the answers are right 75 % of the time. The 5 grams are the just-noticeable difference for 100 grams.",
+      draw(g, p) { const e = Math.max(1, Math.round(5 * g.seg(p, 0, 0.7))); hand(g, g.W * 0.3, g.H * 0.5, 100, 0, 1); hand(g, g.W * 0.7, g.H * 0.5, 100, e, 1); meter(g, g.W * 0.26, g.H * 0.74, g.W * 0.56, pc(e, 100), 1); tag(g, g.W / 2, g.H * 0.14, "JND = 5 g", "s2", g.seg(p, 0.75, 1)); } },
+    { how: 2, title: "Double the weight, double the JND", dur: 5, text: "With 200 grams, 5 more are no longer enough: it takes 10. With 400 grams it takes 20. The amount changes, the proportion stays: 5 %.",
+      draw(g, p) { [[100, 5, 1], [200, 10, 1.3], [400, 20, 1.7]].forEach(([w, j, s], i) => { const x = g.W * (0.2 + 0.3 * i), u = g.seg(p, i * 0.3, i * 0.3 + 0.1); if (u <= 0) return; hand(g, x, g.H * 0.6, w, j, s); tag(g, x, g.H * 0.6 + 46, j + " / " + w + " = 5 %", "s2", g.seg(p, i * 0.3 + 0.1, i * 0.3 + 0.3)); }); } },
+    { how: 3, title: "Fechner counts the steps", dur: 5, text: "Climb in steps that are each just noticeable, starting at 100 grams. It takes " + (Math.log(2) / Math.log(1 + K)).toFixed(0) + " steps to 200 grams and another " + (Math.log(2) / Math.log(1 + K)).toFixed(0) + " to 400: equal ratios, equal steps, a logarithm.",
+      draw(g, p) { const x0 = 62, x1 = g.W - 30, y0 = g.H - 40, y1 = 24, n = Math.log(4) / Math.log(1 + K), X = (w) => x0 + (x1 - x0) * (w - 100) / 300, Y = (s) => y0 - (y0 - y1) * s / n; g.line([[x0, y1], [x0, y0], [x1, y0]], { color: "axis", lw: 1.2 });
+        const pts = [[X(100), Y(0)]]; for (let i = 1; i <= Math.floor(n * p + 1e-6); i++) { const a = 100 * (1 + K) ** (i - 1), b = 100 * (1 + K) ** i; pts.push([X(b), Y(i - 1)], [X(b), Y(i)]); } if (pts.length > 1) g.line(pts, { color: "s3", lw: 2.4 });
+        [100, 200, 300, 400].forEach((w) => g.text(X(w), y0 + 14, w + " g", { size: 11, color: "ink2" })); [[200, 0.55], [400, 1]].forEach(([w, q]) => { if (p >= q) { const s = Math.log(w / 100) / Math.log(1 + K); g.line([[x0, Y(s)], [X(w), Y(s)], [X(w), y0]], { color: "ink2", lw: 1, dash: [4, 4] }); g.text(x0 - 8, Y(s), s.toFixed(0), { size: 12, bold: true, align: "right" }); } }); g.text(x0 + 8, y1 + 16, "just-noticeable steps", { size: 11, color: "ink2", align: "left" }); } },
+    { how: 4, title: "Stevens asks for numbers", dur: 5, text: "Double the stimulus and ask how strong it feels. Light: 1.26 times as strong (exponent 0.33). Line length: 2 times (exponent 1). Electric shock: 11.3 times (exponent 3.5).",
+      draw(g, p) { const x = 150, w = g.W - 215; [["brightness", 0.33, "s4"], ["line length", 1, "s1"], ["electric shock", 3.5, "s8"]].forEach(([l, a, t], i) => { const y = g.H * (0.2 + 0.24 * i), v = 2 ** a, u = g.seg(p, i * 0.25, i * 0.25 + 0.45); g.text(x - 12, y + 14, l, { size: 12.5, bold: true, align: "right" }); g.box(x, y, w * (1 + (v - 1) * u) / 11.32, 28, { fill: t, stroke: t, alpha: 0.6, r: 3 }); g.line([[x + w / 11.32, y - 4], [x + w / 11.32, y + 32]], { color: "ink", lw: 2 }); g.text(x + w * (1 + (v - 1) * u) / 11.32 + 8, y + 14, "× " + v.toFixed(v > 10 ? 1 : 2), { size: 12.5, bold: true, align: "left", alpha: u }); }); g.text(x + w / 11.32, g.H * 0.2 - 14, "before doubling", { size: 11, color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch a sensation being measured", steps, height: (w) => Math.max(270, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
