@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlation is not causation</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="correlation-causation">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Children who can wait longer for a second marshmallow at age four do better at school a decade later. It is tempting to conclude that self-control causes school success, and to start training four-year-olds to wait. But think of what else differs between those children: their families. A calm, well-resourced home can make it easier to wait for a promised treat (the promise is more believable) and can also, separately, help with school. Then waiting and school results would rise together even if waiting did nothing at all. A correlation tells you that two things go together; it does not tell you why. The lab builds exactly this situation with simulated children, where you decide what really causes what, and shows how much of the correlation disappears once family background is held fixed.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Each child has a family background $Z$ that the researchers did not choose or control.</li>
+    <li>$Z$ pushes two things up at once: how long the child waits ($X$) and the child's later school results ($Y$).</li>
+    <li>Across many children $X$ and $Y$ rise together: a clear correlation, even when waiting itself has no effect on school.</li>
+    <li>Hold $Z$ fixed: compare only children whose backgrounds are alike.</li>
+    <li>Within those groups the link shrinks towards what is left: the direct effect of $X$ on $Y$, here zero.</li>
+  </ol>
+</div>
+<h2>From Galton's "co-relation" to causal diagrams</h2>
+<p>Francis Galton introduced the idea of a <b>correlation</b> in 1888 while comparing the heights of relatives and the lengths of people's arms and legs; Karl Pearson gave it the formula still used today (1896). Almost at once statisticians noticed the trap. When G. Udny Yule asked in 1899 whether generous poor relief increased pauperism across English districts, he used multiple regression to hold other differences between the districts fixed, and warned that what remained still need not be causal; in 1926 he wrote a whole paper on "nonsense correlations" between unrelated time series that both just happened to trend over the years. In psychology the warning matters because many important questions cannot be answered with experiments: nobody may assign children to poverty, neglect or divorce. Researchers have to work with correlations, and the art is to rule out the other explanations. The modern language for this is the <b>causal diagram</b> (Judea Pearl, 1995 onwards): boxes for variables, arrows for causes, and rules for which variables to control.</p>
+<p>There are three classic reasons why $X$ and $Y$ can be correlated without $X$ causing $Y$:</p>
+<ul>
+  <li><b>A third variable</b> (a <b>confounder</b>) causes both. Family background in the marshmallow example; in medicine, healthier people who also take vitamins.</li>
+  <li><b>Reverse causation</b>: $Y$ causes $X$. People who exercise report better mood, but low mood also makes exercise harder.</li>
+  <li><b>Chance or selection</b>: with small samples or many comparisons, correlations appear by luck; and studying only a selected group can create links that do not exist in the population (if a university admits students who are good at either sport or study, the two look negatively related among its students).</li>
+</ul>
+$$ r = \frac{\operatorname{cov}(X, Y)}{s_X\, s_Y} = \frac{\tfrac{1}{n-1}\sum_i (x_i - \bar{x})(y_i - \bar{y})}{s_X\, s_Y} $$
+<span class="fx"><b>In words:</b> Pearson's correlation asks, person by person, whether being above average on $X$ goes with being above average on $Y$. Each product of deviations is positive when both are on the same side of their averages and negative when they are on opposite sides; the sum is scaled by both spreads so that $r$ always lies between −1 and +1. It measures how well a straight line fits, and nothing about direction or cause.<span class="sym">$x_i, y_i$ — the two scores of person $i$; $\bar x, \bar y$ — their averages; $s_X, s_Y$ — their standard deviations; $n$ — number of people; $r$ — correlation (no unit)</span></span>
+<h2>What the lab's world does</h2>
+<p>In the lab all three variables are standardised scores (average 0, standard deviation 1). Family background pushes both waiting and school results with the same strength $a$, and waiting pushes school results with the direct effect $b$ that you choose. Following the arrows of the diagram gives the correlation you should expect:</p>
+$$ r_{XY} = \frac{b + a^2}{\sqrt{1 + b^2 + 2a^2 b}} $$
+<span class="fx"><b>In words:</b> the correlation collects every path between $X$ and $Y$. The direct path contributes $b$. The back-door path $X \leftarrow Z \rightarrow Y$ contributes $a \times a$, whether or not $X$ does anything. With $a = 0.7$ and $b = 0$ the correlation is $0.49$, a big correlation by the standards of psychology, made entirely by the confounder.<span class="sym">$a$ — effect of family background on waiting and on school results (SD per SD); $b$ — direct effect of waiting on school results (SD per SD); $r_{XY}$ — the correlation between waiting and school results</span></span>
+<h2>What "controlling for" does</h2>
+<p>To "control for" a variable means to compare people who have the same value of it. You can do this by splitting the sample into groups of similar background and looking within each group, or, more efficiently, with a regression that includes $Z$ next to $X$. The correlation that remains when $Z$ is held fixed is the <b>partial correlation</b>:</p>
+$$ r_{XY\cdot Z} = \frac{r_{XY} - r_{XZ}\, r_{YZ}}{\sqrt{(1 - r_{XZ}^2)(1 - r_{YZ}^2)}} $$
+<span class="fx"><b>In words:</b> subtract the part of the $X$–$Y$ correlation that would be expected from both being tied to $Z$, then rescale by what is left of each variable after taking $Z$ out. If $Z$ explains the whole link, the numerator becomes zero.<span class="sym">$r_{XZ}, r_{YZ}$ — correlations of waiting and of school results with family background; $r_{XY\cdot Z}$ — partial correlation of $X$ and $Y$ with $Z$ held fixed</span></span>
+<p>Controlling has limits that matter more than the formula. It only removes confounders that were measured, and measured well: a rough measure of background, or coarse groups, leave part of the confounding in place, which the lab shows when you compare 2 groups with 8. Nothing in the data can tell you the direction of an arrow, so controlling cannot fix reverse causation. And controlling for the wrong thing can create bias: holding fixed a consequence of $X$ (a mediator) hides a real effect, and holding fixed a common consequence of $X$ and $Y$ (a collider, like admission to the university above) creates a false one. That is why causal claims ultimately lean on <a href="../../01-foundations-methods/experiments/index.html">experiments</a>, where $X$ is assigned by chance.</p>
+<h2>Evidence check</h2>
+<ul>
+  <li><b>The marshmallow test.</b> Walter Mischel's delay-of-gratification studies at Stanford in the late 1960s were followed up by Yuichi Shoda, Mischel and Philip Peake (1990), who reported sizeable correlations between preschool waiting time and later SAT scores in a small sample of children from the Stanford campus community. Tyler Watts, Greg Duncan and Haonan Quan (2018) repeated the analysis in a larger and more diverse national sample: the correlation with achievement at age 15 was about half as large as in the original reports, and controlling for family background, early cognitive ability and the home environment cut it by about two thirds more. A partial replication of the correlation, and a warning about its causal reading; later re-analyses argue over how much of the remainder is self-control.</li>
+  <li><b>Screen time and adolescent well-being.</b> Amy Orben and Andrew Przybylski (2019) analysed three large data sets (about 355,000 adolescents) under thousands of reasonable analysis choices: technology use explained at most 0.4 % of the variation in well-being (a correlation of about −0.06 at most), and the direction of cause is unknown.</li>
+  <li><b>Simpson's paradox at Berkeley.</b> In 1973 the University of California, Berkeley, admitted 44 % of male and 35 % of female graduate applicants. Peter Bickel, Eugene Hammel and J. William O'Connell (1975) showed that within most departments women were admitted at similar or higher rates: women had applied more often to departments that rejected most applicants. The department was the hidden third variable.</li>
+</ul>
+<div class="callout"><b>Ethics: when the correlations themselves were invented</b>The British psychologist Cyril Burt reported that the IQs of identical twins raised apart correlated at 0.771, and the figure stayed the same to three decimal places across papers from the 1950s and 1960s while his sample supposedly grew from 21 to 53 pairs. Leon Kamin pointed this out in the 1970s; Burt's biographer concluded that data had been fabricated, and the British Psychological Society accepted that finding in 1980, although some later authors defended him. Independent twin studies have since been done properly; Burt's numbers are not used.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"A strong correlation must mean something causal."</b> In the lab a correlation of 0.49 arises with zero direct effect.</li>
+  <li><b>"A weak correlation means no causal effect."</b> Effects can be masked by a confounder that pushes the other way: set the direct effect to −0.3 and the overall correlation is still positive.</li>
+  <li><b>"Controlling for more variables is always safer."</b> Controlling for mediators or colliders introduces bias; what to control follows from the causal diagram, not from the list of available variables.</li>
+  <li><b>"Correlational research is second-rate."</b> It is often the only ethical option, and careful designs (twin and sibling comparisons, long-term follow-ups, natural experiments) can rule out many alternative explanations.</li>
+</ul></div>
+<p><b>About the model.</b> All data in the lab are simulated. Each child's background $Z$ is drawn from a standard normal distribution; waiting time is $X = aZ + \sqrt{1-a^2}\,e_1$ and school results are $Y = bX + aZ + \sqrt{1-a^2}\,e_2$, with independent standard normal noise $e_1, e_2$. So $X$ and $Z$ are standardised, and the arrows are straight lines with no interactions. Real family background is many things measured imperfectly, which leaves more confounding behind than the exact $Z$ the lab can use. The "groups of similar background" split the sample into equal-sized slices by $Z$; the adjusted slope is an ordinary least-squares regression of $Y$ on $X$ and $Z$.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (confounding 0.70, direct effect 0, 300 children, 1 group): the correlation is 0.51 (the formula expects 0.49), and the raw slope says each SD of waiting goes with 0.55 SD better school results, although the true direct effect is zero.</li>
+  <li>Compare within 2 groups of background: the average correlation inside the groups drops to 0.23; with 3 groups to 0.13; with 8 groups to 0.02. Coarse controls leave confounding behind.</li>
+  <li>The slope adjusted for $Z$ stays near the true direct effect whatever the groups (−0.01 here). Set the direct effect to +0.30: the adjusted slope follows (0.29), while the correlation rises to 0.68 and the raw slope to 0.85.</li>
+  <li>Set the direct effect to −0.30 (waiting would harm school results): the overall correlation is still positive, 0.26. With 8 groups the correlation inside the groups turns negative (−0.26) and the adjusted slope is −0.31.</li>
+</ul></div>
+<div class="refs">References: F. Galton, "Co-relations and their measurement, chiefly from anthropometric data", Proceedings of the Royal Society of London 45, 135–145 (1888); K. Pearson, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", Philosophical Transactions of the Royal Society A 187, 253–318 (1896); G. U. Yule, "An investigation into the causes of changes in pauperism in England", Journal of the Royal Statistical Society 62, 249–295 (1899); G. U. Yule, "Why do we sometimes get nonsense-correlations between time-series?", Journal of the Royal Statistical Society 89, 1–63 (1926); J. Pearl and D. Mackenzie, "The Book of Why" (Basic Books, 2018); Y. Shoda, W. Mischel and P. K. Peake, "Predicting adolescent cognitive and self-regulatory competencies from preschool delay of gratification", Developmental Psychology 26, 978–986 (1990); T. W. Watts, G. J. Duncan and H. Quan, "Revisiting the marshmallow test: a conceptual replication investigating links between early delay of gratification and later outcomes", Psychological Science 29, 1159–1177 (2018); A. Orben and A. K. Przybylski, "The association between adolescent well-being and digital technology use", Nature Human Behaviour 3, 173–182 (2019); P. J. Bickel, E. A. Hammel and J. W. O'Connell, "Sex bias in graduate admissions: data from Berkeley", Science 187, 398–404 (1975); L. J. Kamin, "The Science and Politics of I.Q." (Erlbaum, 1974); L. S. Hearnshaw, "Cyril Burt, Psychologist" (Hodder and Stoughton, 1979).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c2"></canvas><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NMAX = 2000;
+let seed = 11, Zs = [], E1 = [], E2 = [], Xs = [], Ys = [], shown = 300, groups = [], fit = {};
+const P = new L.Plot("#c", { height: 300, xlim: [-3.5, 3.5], ylim: [-3.5, 3.5], pad: { l: 48, b: 34, r: 12 } });
+const PD = new L.Plot("#c2", { height: 120, xlim: [0, 1], ylim: [0, 1], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const ui = L.controls("#ctl", {
+  a: { label: "confounding: background → waiting and → school (a)", min: 0, max: 0.9, step: 0.05, value: 0.7, fmt: (v) => v.toFixed(2) },
+  b: { label: "true direct effect: waiting → school (b)", min: -0.5, max: 0.5, step: 0.05, value: 0, fmt: (v) => (v > 0 ? "+" : "") + v.toFixed(2) },
+  n: { label: "children in the study", min: 50, max: 2000, step: 50, value: 300 },
+  k: { label: "groups of similar background compared", min: 1, max: 8, step: 1, value: 1, fmt: (v) => (v === 1 ? "1 (no control)" : String(v)) },
+  btns: { type: "buttons", items: [{ label: "▶ Recruit children", primary: true, id: "play" }, { label: "New sample", onClick: () => { seed++; init(); compute(); shown = ui.v.n; draw(); } }] },
+}, () => { compute(); shown = ui.v.n; draw(); });
+
+function init() { const R = L.Random(seed); Zs = L.range(NMAX).map(() => R.n()); E1 = L.range(NMAX).map(() => R.n()); E2 = L.range(NMAX).map(() => R.n()); }
+const corr = (x, y) => { const mx = L.mean(x), my = L.mean(y); let sxy = 0, sx = 0, sy = 0; x.forEach((v, i) => { sxy += (v - mx) * (y[i] - my); sx += (v - mx) ** 2; sy += (y[i] - my) ** 2; }); return sxy / Math.sqrt(sx * sy); };
+const slope = (x, y) => { const mx = L.mean(x), my = L.mean(y); let sxy = 0, sx = 0; x.forEach((v, i) => { sxy += (v - mx) * (y[i] - my); sx += (v - mx) ** 2; }); return { m: sxy / sx, c: my - (sxy / sx) * mx }; };
+function adjSlope(x, z, y) {   // OLS of y on x and z (centred): returns the coefficient of x
+  const mx = L.mean(x), mz = L.mean(z), my = L.mean(y); let xx = 0, xz = 0, zz = 0, xy = 0, zy = 0;
+  x.forEach((v, i) => { const a = v - mx, c = z[i] - mz, d = y[i] - my; xx += a * a; xz += a * c; zz += c * c; xy += a * d; zy += c * d; });
+  return (xy * zz - zy * xz) / (xx * zz - xz * xz);
+}
+function compute() {
+  const a = ui.v.a, b = ui.v.b, n = ui.v.n, s = Math.sqrt(1 - a * a);
+  Xs = L.range(n).map((i) => a * Zs[i] + s * E1[i]);
+  Ys = L.range(n).map((i) => b * Xs[i] + a * Zs[i] + s * E2[i]);
+  const ord = L.range(n).sort((i, j) => Zs[i] - Zs[j]), K = ui.v.k;
+  groups = L.range(K).map((g) => { const idx = ord.slice(Math.floor(g * n / K), Math.floor((g + 1) * n / K)); const x = idx.map((i) => Xs[i]), y = idx.map((i) => Ys[i]);
+    return { idx, r: corr(x, y), f: slope(x, y), zm: L.mean(idx.map((i) => Zs[i])), x0: Math.min(...x), x1: Math.max(...x) }; });
+  const z = Zs.slice(0, n);
+  fit = { r: corr(Xs, Ys), raw: slope(Xs, Ys), adj: adjSlope(Xs, z, Ys), rIn: L.mean(groups.map((g) => g.r)), theory: (b + a * a) / Math.sqrt(1 + b * b + 2 * a * a * b), part: 0 };
+  const rxz = corr(Xs, z), ryz = corr(Ys, z); fit.part = (fit.r - rxz * ryz) / Math.sqrt((1 - rxz * rxz) * (1 - ryz * ryz));
+}
+const zcol = (z) => L.rgbStr(L.mix(L.hex2rgb(L.col("s1")), L.hex2rgb(L.col("s2")), (L.clamp(z / 2, -1, 1) + 1) / 2));   // blue = low background, orange = high
+function drawDiagram() {
+  const a = ui.v.a, b = ui.v.b, held = ui.v.k > 1;
+  PD.clear();
+  const bx = (cx, cy, w, lab, tone) => { PD.rect(cx - w / 2, cy - 0.17, cx + w / 2, cy + 0.17, { fill: L.col(tone), alpha: 0.18, stroke: L.col(tone), width: 1.5 }); PD.text(lab, cx, cy, { size: 12, align: "center", baseline: "middle", color: L.col("ink") }); };
+  const zc = held ? "ink2" : "s7";
+  PD.arrow(0.43, 0.68, 0.2, 0.36, { color: L.col(zc), width: 1 + 5 * a, alpha: a > 0 ? 1 : 0.25, dash: a > 0 ? null : [4, 4] });
+  PD.arrow(0.57, 0.68, 0.8, 0.36, { color: L.col(zc), width: 1 + 5 * a, alpha: a > 0 ? 1 : 0.25, dash: a > 0 ? null : [4, 4] });
+  PD.arrow(0.3, 0.2, 0.68, 0.2, { color: L.col(b === 0 ? "ink2" : b > 0 ? "s3" : "s8"), width: 1 + 8 * Math.abs(b), dash: b === 0 ? [4, 4] : null });
+  bx(0.5, 0.8, 0.36, held ? "family background Z (held fixed)" : "family background Z", zc);
+  bx(0.15, 0.2, 0.26, "waiting X", "s1"); bx(0.85, 0.2, 0.26, "school results Y", "s2");
+  PD.text("a = " + a.toFixed(2), 0.27, 0.56, { size: 11, align: "right", color: L.col("ink2") });
+  PD.text("a = " + a.toFixed(2), 0.73, 0.56, { size: 11, align: "left", color: L.col("ink2") });
+  PD.text("b = " + b.toFixed(2), 0.5, 0.2, { size: 11, align: "center", dy: -12, color: L.col("ink2") });
+}
+function draw() {
+  drawDiagram();
+  const n = ui.v.n, m = Math.min(shown, n), K = ui.v.k;
+  P.clear().axes({ xlabel: "waiting time X (SD)", ylabel: "school results Y (SD)" });
+  P.clip(true);
+  for (let i = 0; i < m; i++) P.dot(Xs[i], Ys[i], { r: n > 800 ? 2 : 2.8, color: zcol(Zs[i]), alpha: 0.85 });
+  if (m === n) {
+    P.line([-3.5, 3.5], [fit.raw.c - 3.5 * fit.raw.m, fit.raw.c + 3.5 * fit.raw.m], { color: L.col("ink"), width: 2.2, dash: [7, 4] });
+    if (K > 1) groups.forEach((g) => P.line([g.x0, g.x1], [g.f.c + g.f.m * g.x0, g.f.c + g.f.m * g.x1], { color: zcol(g.zm * 1.4), width: 3 }));
+  }
+  P.clip(false);
+  L.readout("#ro", {
+    "correlation r (everyone)": m === n ? fit.r.toFixed(2) : "…",
+    ["average r within " + K + (K === 1 ? " group" : " groups")]: m === n ? fit.rIn.toFixed(2) : "…",
+    "raw slope of Y on X": m === n ? fit.raw.m.toFixed(2) : "…",
+    "slope adjusted for Z": m === n ? fit.adj.toFixed(2) : "…",
+    "true direct effect b": ui.v.b.toFixed(2),
+  });
+}
+P.ondraw = draw; PD.ondraw = draw;
+L.legend("#leg", [{ label: "low background", color: zcol(-2), kind: "dot" }, { label: "high background", color: zcol(2), kind: "dot" },
+  { label: "fit to everyone", color: L.col("ink"), kind: "dash" }, { label: "fit within each group", color: zcol(1.4), kind: "line" }]);
+const loop = L.loop((dt) => { if (shown >= ui.v.n) shown = 0; shown = Math.min(ui.v.n, shown + Math.max(1, Math.round(ui.v.n * dt / 4))); draw(); if (shown >= ui.v.n) return false; });
+L.playButton(ui.els.play, loop, ["▶ Recruit children", "⏸ Pause"]);
+
+// mechanism flow: the lab's default world, one child, then many, then held fixed
+(() => {
+  init(); compute();
+  const a = 0.7, s = Math.sqrt(1 - a * a), n = 300;
+  const X3 = L.range(n).map((i) => a * Zs[i] + s * E1[i]), Y3 = L.range(n).map((i) => a * Zs[i] + s * E2[i]);
+  const r = corr(X3, Y3), ord = L.range(n).sort((i, j) => Zs[i] - Zs[j]);
+  const thirds = [0, 1, 2].map((g) => ord.slice(g * 100, (g + 1) * 100));
+  const rT = thirds.map((idx) => corr(idx.map((i) => X3[i]), idx.map((i) => Y3[i])));
+  const mid = thirds[1], rMid = rT[1];
+  const c0 = 0;                                   // child 0 is the example
+  const tag = (g, x, y, t, tone, al = 1) => { g.font(12, true); const w = g.ctx.measureText(t).width + 16; g.box(x - w / 2, y - 11, w, 22, { tone, alpha: al, r: 11 }); g.text(x, y, t, { size: 12, bold: true, color: "ink", alpha: al }); };
+  const zc = (z) => g0col(z);
+  const g0col = (z) => zcol(z);
+  const diag = (g, hl, held) => {
+    const W = g.W, bw = Math.min(170, W * 0.26);
+    const Zb = [W / 2 - bw / 2, 20, bw, 44], Xb = [24, 150, bw, 44], Yb = [W - 24 - bw, 150, bw, 44];
+    g.box(...Zb, { tone: held ? "ink2" : "s7", text: held ? "background Z: fixed" : "family background Z", glow: hl === 0 ? 1 : 0, size: 12.5 });
+    g.box(...Xb, { tone: "s1", text: "waiting X", glow: hl === 1 ? 1 : 0, size: 12.5 });
+    g.box(...Yb, { tone: "s2", text: "school results Y", glow: hl === 1 ? 1 : 0, size: 12.5 });
+    g.arrow(W / 2 - 30, 66, 24 + bw / 2 + 20, 148, { color: held ? "grid" : "s7", lw: 3 });
+    g.arrow(W / 2 + 30, 66, W - 24 - bw / 2 - 20, 148, { color: held ? "grid" : "s7", lw: 3 });
+    g.arrow(24 + bw + 6, 172, W - 24 - bw - 8, 172, { color: "ink2", lw: 1.5, dash: [5, 4] });
+    g.text(W / 2, 186, "no arrow: b = 0", { size: 11, color: "ink2" });
+    g.text(W / 2 - 70, 104, "a = 0.7", { size: 11, color: "ink2", align: "right" }); g.text(W / 2 + 70, 104, "a = 0.7", { size: 11, color: "ink2", align: "left" });
+  };
+  const scat = (g, idx, al, lines) => {
+    const x0 = 58, x1 = g.W - 20, y0 = 20, y1 = g.H - 34, X = (v) => x0 + (x1 - x0) * (v + 3.2) / 6.4, Y = (v) => y1 - (y1 - y0) * (v + 3.2) / 6.4;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1.2 });
+    [-2, 0, 2].forEach((v) => { g.text(X(v), y1 + 13, String(v), { size: 10.5, color: "ink2" }); g.text(x0 - 6, Y(v), String(v), { size: 10.5, color: "ink2", align: "right" }); });
+    g.text(x1, y1 + 27, "waiting X (SD)", { size: 10.5, color: "ink2", align: "right" });
+    g.text(x0 + 4, y0 + 2, "school results Y (SD)", { size: 10.5, color: "ink2", align: "left" });
+    idx.forEach((i) => g.dot(X(L.clamp(X3[i], -3.1, 3.1)), Y(L.clamp(Y3[i], -3.1, 3.1)), 3, { fill: zc(Zs[i]), alpha: al(i) }));
+    (lines || []).forEach(([sl, ic, xa, xb, col, lw, dash]) => g.line([[X(xa), Y(ic + sl * xa)], [X(xb), Y(ic + sl * xb)]], { color: col, lw, dash }));
+    return { X, Y };
+  };
+  const all = slope(X3, Y3), fm = slope(mid.map((i) => X3[i]), mid.map((i) => Y3[i]));
+  const steps = [
+    { how: 0, title: "A background nobody chose", dur: 3.5,
+      text: "Simulated child 1 comes from a family background of $Z = " + Zs[c0].toFixed(2) + "$ SD: resources, stability, how believable promises are at home. The study only observes it.",
+      draw(g, p) { diag(g, 0, false); tag(g, g.W / 2, 122, "Z = " + Zs[c0].toFixed(2), "s7", g.seg(p, 0.3, 0.7)); } },
+    { how: 1, title: "Z pushes both", dur: 4.5,
+      text: "Background sets both scores: waiting $X = 0.7 Z + \\text{noise} = " + X3[c0].toFixed(2) + "$ and school $Y = 0.7 Z + \\text{noise} = " + Y3[c0].toFixed(2) + "$. There is no arrow from waiting to school.",
+      draw(g, p) { diag(g, 1, false); const W = g.W, bw = Math.min(170, W * 0.26);
+        const u = g.seg(p, 0.1, 0.7); g.dot(g.lerp(W / 2 - 30, 24 + bw / 2 + 20, u), g.lerp(66, 148, u), 6, { tone: "s7" }); g.dot(g.lerp(W / 2 + 30, W - 24 - bw / 2 - 20, u), g.lerp(66, 148, u), 6, { tone: "s7" });
+        tag(g, 24 + bw / 2, 222, "X = " + X3[c0].toFixed(2), "s1", g.seg(p, 0.7, 1)); tag(g, W - 24 - bw / 2, 222, "Y = " + Y3[c0].toFixed(2), "s2", g.seg(p, 0.7, 1)); } },
+    { how: 2, title: "Many children: a correlation", dur: 4.5,
+      text: "Repeat for 300 children (colour = background, blue low, orange high). Waiting and school results rise together: $r = " + r.toFixed(2) + "$, with zero direct effect.",
+      draw(g, p) { const k = Math.round(n * g.seg(p, 0, 0.7)); scat(g, L.range(k), () => 0.85, p > 0.75 ? [[all.m, all.c, -3, 3, "ink", 2.2, [7, 4]]] : []); tag(g, g.W - 90, 40, "r = " + r.toFixed(2), "ink2", g.seg(p, 0.75, 1)); } },
+    { how: 3, title: "Hold the background fixed", dur: 4,
+      text: "Now keep only the middle third of backgrounds (Z between " + Zs[mid[0]].toFixed(2) + " and " + Zs[mid[99]].toFixed(2) + "): children whose families are alike. The others fade out.",
+      draw(g, p) { const inMid = new Set(mid); scat(g, L.range(n), (i) => (inMid.has(i) ? 0.9 : 0.9 - 0.8 * g.seg(p, 0.1, 0.8)), [[all.m, all.c, -3, 3, "ink", 1.6, [7, 4]]]); } },
+    { how: 4, title: "What is left: the direct effect", dur: 4.5,
+      text: "Within the middle third the correlation is $r = " + rMid.toFixed(2) + "$. In the outer thirds, where backgrounds still differ a lot, " + rT[0].toFixed(2) + " and " + rT[2].toFixed(2) + " remain: coarse groups leave some confounding behind.",
+      draw(g, p) { const inMid = new Set(mid); scat(g, L.range(n), (i) => (inMid.has(i) ? 0.9 : 0.1), [[all.m, all.c, -3, 3, "ink", 1.6, [7, 4]], [fm.m, fm.c, -2.6, 2.6, "s3", 3.2 * g.seg(p, 0.2, 0.6) + 0.01]]);
+        tag(g, g.W - 110, 40, "within: r = " + rMid.toFixed(2), "s3", g.seg(p, 0.5, 0.9)); } },
+  ];
+  L.flow({ title: "Watch a confounder make a correlation", steps, height: (w) => Math.max(290, Math.min(360, w * 0.55)) });
+})();
+init(); compute(); shown = ui.v.n; draw();
+</script>
+</body></html>

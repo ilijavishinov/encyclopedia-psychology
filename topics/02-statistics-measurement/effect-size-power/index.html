@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect sizes and statistical power</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="effect-size-power">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>"Significant" only says that a difference is probably not zero. It does not say whether it is big enough to matter. An <b>effect size</b> answers that: it measures the difference between two groups in units of how much people differ within a group. If a therapy shifts the average by half the usual spread between people, that is $d = 0.5$, whatever the questionnaire. The flip side is <b>statistical power</b>: the chance that a study of a given size will find an effect that is really there. A study with too few people is like a blurry photograph; it often misses what is there, and the few times it does "see" something, it tends to see it too big, because only the lucky, inflated estimates clear the bar of significance. The lab simulates a thousand such studies at once.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Measure two groups and divide the difference between their averages by the spread within the groups: that is Cohen's $d$.</li>
+    <li>In a small study the estimate $\hat d$ scatters around the true $d$, by about $\sqrt{2/n}$ with $n$ people per group.</li>
+    <li>The study counts as significant when $\hat d$ lies far enough from zero: beyond about $1.96\sqrt{2/n}$ for $\alpha = 0.05$.</li>
+    <li>Power is the share of studies that cross that line when the effect is real.</li>
+    <li>If only significant studies are noticed, their average $\hat d$ overshoots the true $d$: low power means exaggeration.</li>
+  </ol>
+</div>
+<h2>Cohen's warning</h2>
+<p>In 1962 the psychologist and statistician Jacob Cohen went through a volume of the <i>Journal of Abnormal and Social Psychology</i> (1960) and asked, for each of over 2,000 statistical tests, what chance it had had of detecting an effect of medium size. The typical answer was below one half: the median power was about 0.46. Most studies were so small that they would miss a real, medium-sized effect more often than they found it. Peter Sedlmeier and Gerd Gigerenzer repeated the survey for the same journal in 1984 and found that nothing had improved (median 0.37), and Katherine Button and colleagues estimated a median power of about 21 % across neuroscience meta-analyses in 2013. Cohen's book <i>Statistical Power Analysis for the Behavioral Sciences</i> (1969; 2nd edition 1988) gave researchers the tools to plan sample sizes, together with the famous rough benchmarks for $d$: 0.2 small, 0.5 medium, 0.8 large. He meant them as a last resort when nothing better is known, not as a universal scale.</p>
+$$ d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}, \qquad s_p = \sqrt{\frac{(n_1 - 1)\,s_1^2 + (n_2 - 1)\,s_2^2}{n_1 + n_2 - 2}} $$
+<span class="fx"><b>In words:</b> the difference between the two group averages, measured in "typical person-to-person differences". The pooled standard deviation $s_p$ is the spread of scores inside the groups, averaged over both. Because the questionnaire's own units cancel, a $d$ from a depression scale and one from a reaction-time task can be compared.<span class="sym">$\bar x_1, \bar x_2$ — group averages (units of the measure); $s_1, s_2$ — standard deviations inside each group (same units); $n_1, n_2$ — group sizes; $s_p$ — pooled standard deviation; $d$ — standardised mean difference (no unit)</span></span>
+<p>What does a given $d$ look like? With normal distributions of equal spread, $d = 0.5$ means that 69 % of the treated group score above the control group's average, that a randomly chosen treated person beats a randomly chosen control person 64 % of the time, and that the two distributions still overlap by about 80 %. Most real psychological effects are of this size or smaller: a review of a century of social psychology (F. D. Richard, Charles Bond and Juli Stokes-Zoota, 2003) found an average correlation of about $r = 0.21$, roughly $d = 0.43$. For two equal groups $d$ and the correlation $r$ between group membership and outcome convert into each other:</p>
+$$ r = \frac{d}{\sqrt{d^2 + 4}} $$
+<span class="fx"><b>In words:</b> a difference between two groups can also be expressed as a correlation between "which group" (coded 0 or 1) and the score. Small values convert roughly as $r \approx d/2$: $d = 0.2, 0.5, 0.8$ correspond to $r \approx 0.10, 0.24, 0.37$.<span class="sym">$r$ — correlation (no unit); $d$ — standardised mean difference (no unit)</span></span>
+<h2>Power and how it is planned</h2>
+<p>For a comparison of two groups with $n$ people each, the estimate $\hat d$ has a standard error of about $\sqrt{2/n}$. A two-sided test at level $\alpha$ calls the result significant when $\hat d$ lies more than about $z_{1-\alpha/2}$ standard errors from zero. The chance of that, when the true value is $d$, is the power:</p>
+$$ 1 - \beta \;\approx\; \Phi\!\left( d\,\sqrt{\frac{n}{2}} \;-\; z_{1-\alpha/2} \right) $$
+<span class="fx"><b>In words:</b> the true effect, measured in standard errors, minus the distance to the significance line; the normal curve turns the result into a probability. If the effect sits exactly on the line, power is one half. Power grows with the square root of $n$: to detect an effect half as big you need four times as many people. For $d = 0.5$ and $\alpha = 0.05$, 80 % power needs about 64 people per group; for $d = 0.2$ it needs about 394.<span class="sym">$1-\beta$ — power (probability); $\beta$ — chance of missing a real effect (type II error); $\Phi$ — cumulative standard normal distribution; $z_{1-\alpha/2}$ — critical value, 1.96 for $\alpha = 0.05$; $n$ — people per group</span></span>
+<p>The lab uses the slightly more accurate $t$ distribution with $2n - 2$ degrees of freedom instead of the normal curve, and checks the formula by simulation.</p>
+<h2>Why small significant studies exaggerate</h2>
+<p>When power is low, the significance line lies far out in the tail of the distribution of estimates. The studies that cross it are the ones that, by luck, overestimated the effect. If journals, readers or researchers themselves pay attention mainly to significant results, the literature fills with inflated effects. Andrew Gelman and John Carlin (2014) call this a type M (magnitude) error, and John Ioannidis (2008) the winner's curse. The pattern is visible in the replication projects: replications run with large samples found effects about half the size of the originals (see <a href="../../02-statistics-measurement/replication-crisis/index.html">the replication crisis</a>).</p>
+<div class="callout"><b>Ethics: underpowered studies are not harmless</b>Every participant gives time, sometimes discomfort or risk, in exchange for a contribution to knowledge. Scott Halpern, Jason Karlawish and Jesse Berlin (2002) argued that clinical trials too small to answer their question are therefore unethical, except in rare diseases with a plan to combine trials, or in early-phase studies; participants should at least be told how little such a study can show. The same reasoning applies to psychology studies: many research funders and ethics committees now ask for a power calculation before data are collected.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Significant means large."</b> With 10,000 people per group a difference of $d = 0.04$ is significant; with 10 per group a real $d = 0.5$ is usually not.</li>
+  <li><b>"A significant result from a small study is especially impressive."</b> The opposite: it was more likely a lucky overestimate (in the lab's defaults, 1.7 times the true size).</li>
+  <li><b>"Not significant means no effect."</b> At 33 % power, two thirds of studies of a real effect come out non-significant.</li>
+  <li><b>"Cohen's 0.2 / 0.5 / 0.8 tell you whether an effect matters."</b> A $d$ of 0.1 on mortality matters a lot; the benchmarks are conventions, and the benefit, cost and context decide.</li>
+</ul></div>
+<p><b>About the model.</b> The lab's studies are simulated: in each, $n$ scores per group are drawn from normal distributions with a standard deviation of 1 and means 0 and $d$; $\hat d$ uses the pooled standard deviation, and a two-sided $t$ test with $2n - 2$ degrees of freedom decides significance at the chosen $\alpha$. "Exaggeration" is the average $\hat d$ of the significant studies in the right direction divided by the true $d$. Real studies add measurement error, unequal groups and analysis choices; none of that is modelled.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults ($d = 0.5$, 20 per group, $\alpha = 0.05$): the formula gives a power of 0.33, and 32 % of the 1000 simulated studies come out significant. Their average $\hat d$ is 0.87: the significant studies overstate the effect by a factor of 1.7.</li>
+  <li>Raise the group size to 64: power reaches 0.80 (79 % of the simulated studies are significant), and the significant ones average 0.56, only 1.1 times the truth.</li>
+  <li>Set $d = 0.2$ with 20 per group: power drops to 0.09, and the significant studies report on average $\hat d = 0.84$, more than four times the true effect. In this situation a significant result says almost nothing about the size.</li>
+  <li>Set $d = 0$: about 5 % of studies are still significant (6 % in this run, that is $\alpha$ plus chance), split between both directions. Switch $\alpha$ to 0.005: 0.6 %.</li>
+</ul></div>
+<div class="refs">References: J. Cohen, "The statistical power of abnormal-social psychological research: a review", Journal of Abnormal and Social Psychology 65, 145–153 (1962); J. Cohen, "Statistical Power Analysis for the Behavioral Sciences", 2nd edition (Lawrence Erlbaum, 1988); J. Cohen, "A power primer", Psychological Bulletin 112, 155–159 (1992); P. Sedlmeier and G. Gigerenzer, "Do studies of statistical power have an effect on the power of studies?", Psychological Bulletin 105, 309–316 (1989); K. S. Button, J. P. A. Ioannidis, C. Mokrysz, B. A. Nosek, J. Flint, E. S. J. Robinson and M. R. Munafò, "Power failure: why small sample size undermines the reliability of neuroscience", Nature Reviews Neuroscience 14, 365–376 (2013); F. D. Richard, C. F. Bond and J. J. Stokes-Zoota, "One hundred years of social psychology quantitatively described", Review of General Psychology 7, 331–363 (2003); A. Gelman and J. Carlin, "Beyond power calculations: assessing type S (sign) and type M (magnitude) errors", Perspectives on Psychological Science 9, 641–651 (2014); J. P. A. Ioannidis, "Why most discovered true associations are inflated", Epidemiology 19, 640–648 (2008); S. D. Halpern, J. H. T. Karlawish and J. A. Berlin, "The continuing unethical conduct of underpowered clinical trials", JAMA 288, 358–362 (2002); G. Cumming, "Understanding the New Statistics" (Routledge, 2012).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><canvas id="c2"></canvas><canvas id="c3"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NS = 1000;
+let seed = 21, est = [], sig = [], nShown = NS, crit = 0;
+const P = new L.Plot("#c", { height: 170, xlim: [-3.5, 5], ylim: [0, 0.48], pad: { l: 48, b: 30, r: 12 } });
+const P2 = new L.Plot("#c2", { height: 150, xlim: [Math.log(5), Math.log(500)], ylim: [0, 1], pad: { l: 48, b: 30, r: 12 } });
+const P3 = new L.Plot("#c3", { height: 180, xlim: [-1.5, 2.5], ylim: [0, 1], pad: { l: 48, b: 30, r: 12 } });
+const ui = L.controls("#ctl", {
+  d: { label: "true effect size d", min: 0, max: 1.5, step: 0.05, value: 0.5, fmt: (v) => v.toFixed(2) },
+  n: { label: "people per group n", min: 5, max: 300, step: 1, value: 20 },
+  alpha: { type: "select", label: "significance level α", options: { "0.05": "0.05", "0.01": "0.01", "0.005": "0.005" }, value: "0.05" },
+  btns: { type: "buttons", items: [{ label: "▶ Run 1000 studies", primary: true, id: "play" }, { label: "New studies", onClick: () => { seed++; compute(); nShown = NS; draw(); } }] },
+}, () => { compute(); nShown = NS; draw(); });
+const tcrit = (alpha, n) => L.tInv(1 - alpha / 2, 2 * n - 2);
+function power(d, n, alpha) { const nu = 2 * n - 2, tc = tcrit(alpha, n), del = d * Math.sqrt(n / 2); return 1 - L.tCdf(tc - del, nu) + L.tCdf(-tc - del, nu); }
+function compute() {
+  const d = ui.v.d, n = ui.v.n, alpha = +ui.v.alpha, R = L.Random(seed);
+  const tc = tcrit(alpha, n); crit = tc * Math.sqrt(2 / n);
+  est = new Array(NS); sig = new Array(NS);
+  for (let k = 0; k < NS; k++) {
+    let s1 = 0, q1 = 0, s2 = 0, q2 = 0;
+    for (let i = 0; i < n; i++) { const a = R.n(), b = R.n() + d; s1 += a; q1 += a * a; s2 += b; q2 += b * b; }
+    const m1 = s1 / n, m2 = s2 / n, v1 = (q1 - n * m1 * m1) / (n - 1), v2 = (q2 - n * m2 * m2) / (n - 1), sp = Math.sqrt((v1 + v2) / 2);
+    est[k] = (m2 - m1) / sp; const t = est[k] * Math.sqrt(n / 2); sig[k] = Math.abs(t) > tc ? (t > 0 ? 1 : -1) : 0;
+  }
+}
+function summary(m) {
+  let ns = 0, npos = 0, sp = 0; for (let k = 0; k < m; k++) { if (sig[k]) ns++; if (sig[k] === 1) { npos++; sp += est[k]; } }
+  return { share: ns / m, pos: npos / m, meanSig: npos ? sp / npos : NaN };
+}
+function draw() {
+  const d = ui.v.d, n = ui.v.n, alpha = +ui.v.alpha, pw = power(d, n, alpha), m = Math.min(nShown, NS), S = summary(m);
+  // 1. the two populations
+  P.clear().axes({ xlabel: "score (SD units)", ylabel: "density", yticks: [0, 0.2, 0.4] });
+  P.fnArea((x) => Math.min(L.normPdf(x, 0, 1), L.normPdf(x, d, 1)), -3.5, 5, { color: L.col("s7"), alpha: 0.25 });
+  P.fn((x) => L.normPdf(x, 0, 1), { from: -3.5, to: 5, color: L.col("s1"), width: 2.2 });
+  P.fn((x) => L.normPdf(x, d, 1), { from: -3.5, to: 5, color: L.col("s2"), width: 2.2 });
+  P.vline(0, { color: L.col("s1"), dash: [3, 3], width: 1 }); P.vline(d, { color: L.col("s2"), dash: [3, 3], width: 1 });
+  if (d > 0.15) P.arrow(0, 0.44, d, 0.44, { color: L.col("ink"), width: 1.5, head: 7 });
+  P.text("d = " + d.toFixed(2), d / 2, 0.44, { size: 11.5, align: "center", dy: -10, color: L.col("ink") });
+  // 2. power curve against n
+  const lx = (v) => Math.log(v);
+  P2.clear().axes({ xlabel: "people per group n (log scale)", ylabel: "power", xticks: [5, 10, 20, 50, 100, 200, 500].map(lx), xfmt: (t) => String(Math.round(Math.exp(t))), yticks: [0, 0.5, 0.8, 1] });
+  P2.hline(0.8, { color: L.col("ink2"), dash: [4, 4], width: 1 });
+  P2.fn((t) => power(d, Math.exp(t), alpha), { from: lx(5), to: lx(500), n: 160, color: L.col("s3"), width: 2.4 });
+  P2.dot(lx(n), pw, { r: 6, color: L.col("s3") });
+  P2.text("power " + pw.toFixed(2) + " at n = " + n, lx(n), pw, { size: 11.5, align: lx(n) > lx(120) ? "right" : "left", dx: lx(n) > lx(120) ? -10 : 10, dy: pw > 0.85 ? 14 : -10, color: L.col("ink") });
+  // 3. the simulated studies
+  const se = Math.sqrt(2 / n), lo = Math.min(-crit - 0.3, d - 4 * se), hi = Math.max(crit + 0.5, d + 4.5 * se), B = 60;
+  const w = (hi - lo) / B, cS = new Array(B).fill(0), cN = new Array(B).fill(0);
+  for (let k = 0; k < m; k++) { const b = Math.floor((est[k] - lo) / w); if (b < 0 || b >= B) continue; if (sig[k]) cS[b]++; else cN[b]++; }
+  const top = Math.max(5, ...cS.map((v, i) => v + cN[i]));
+  P3.setLimits([lo, hi], [0, top * 1.2]);
+  P3.clear().axes({ xlabel: "estimated effect d̂ in each simulated study", ylabel: "studies" });
+  const xs = L.range(B).map((i) => lo + (i + 0.5) * w);
+  xs.forEach((x, i) => { const h = w * 0.45;
+    if (cN[i]) P3.rect(x - h, 0, x + h, cN[i], { fill: L.col("ink2"), alpha: 0.45 });
+    if (cS[i]) P3.rect(x - h, cN[i], x + h, cN[i] + cS[i], { fill: L.col("s2"), alpha: 0.85 }); });
+  [crit, -crit].forEach((c) => P3.vline(c, { color: L.col("s8"), dash: [4, 3], width: 1.4 }));
+  P3.vline(d, { color: L.col("ink"), width: 2 });
+  if (isFinite(S.meanSig)) P3.vline(S.meanSig, { color: L.col("s2"), width: 2.4, dash: [7, 3] });
+  P3.text("significance line ±" + crit.toFixed(2), crit, top * 1.12, { size: 11, align: "left", dx: 4, color: L.col("s8") });
+  L.readout("#ro", {
+    "power (formula)": pw.toFixed(2),
+    ["significant in " + m + " studies"]: L.pct(S.share, 1),
+    "average d̂ of significant studies": isFinite(S.meanSig) ? S.meanSig.toFixed(2) : "–",
+    "exaggeration": d > 0 && isFinite(S.meanSig) ? "× " + (S.meanSig / d).toFixed(2) : "–",
+    "overlap of the two groups": L.pct(2 * L.normCdf(-d / 2, 0, 1), 0),
+    "treated above control average": L.pct(L.normCdf(d, 0, 1), 0),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw; P3.ondraw = draw;
+L.legend("#leg", [{ label: "control group", color: L.col("s1"), kind: "line" }, { label: "treated group", color: L.col("s2"), kind: "line" }, { label: "overlap", color: L.col("s7"), kind: "box" },
+  { label: "power curve", color: L.col("s3"), kind: "line" }, { label: "significant study", color: L.col("s2"), kind: "box" }, { label: "not significant", color: L.col("ink2"), kind: "box" },
+  { label: "true d", color: L.col("ink"), kind: "line" }, { label: "average of significant", color: L.col("s2"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (nShown >= NS) nShown = 0; nShown = Math.min(NS, nShown + Math.ceil(NS * dt / 4)); draw(); if (nShown >= NS) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run 1000 studies", "⏸ Pause"]);
+
+// mechanism flow: one small study, then many, at the lab's defaults (d = 0.5, n = 20)
+(() => {
+  const d = 0.5, n = 20, R = L.Random(77);
+  const A = L.range(n).map(() => R.n()), B = L.range(n).map(() => R.n() + d);
+  const mA = L.mean(A), mB = L.mean(B), sp = Math.sqrt((L.variance(A, 1) + L.variance(B, 1)) / 2), d1 = (mB - mA) / sp;
+  const tc = L.tInv(0.975, 2 * n - 2), cr = tc * Math.sqrt(2 / n), K = 120;
+  const many = L.range(K).map(() => { const a = L.range(n).map(() => R.n()), b = L.range(n).map(() => R.n() + d); return (L.mean(b) - L.mean(a)) / Math.sqrt((L.variance(a, 1) + L.variance(b, 1)) / 2); });
+  const sigs = many.filter((v) => v > cr), meanSig = L.mean(sigs);
+  const tag = (g, x, y, t, tone, al = 1) => { g.font(12, true); const w = g.ctx.measureText(t).width + 16; g.box(x - w / 2, y - 11, w, 22, { tone, alpha: al, r: 11 }); g.text(x, y, t, { size: 12, bold: true, color: "ink", alpha: al }); };
+  const axisD = (g, y) => { const X = (v) => 50 + (g.W - 80) * (v + 0.8) / 2.6; g.line([[X(-0.8), y], [X(1.8), y]], { color: "axis", lw: 1 });
+    [-0.5, 0, 0.5, 1, 1.5].forEach((v) => g.text(X(v), y + 13, v.toFixed(1), { size: 10.5, color: "ink2" })); g.text(X(1.8), y + 27, "estimated d̂", { size: 10.5, color: "ink2", align: "right" }); return X; };
+  const strip = (g, u, colorOf, alphaOf) => { const y0 = g.H - 60, X = axisD(g, y0); const k = Math.round(K * u);
+    for (let i = 0; i < k; i++) { const v = L.clamp(many[i], -0.75, 1.75), row = Math.floor(((v + 0.8) / 2.6) * 1000) % 1; g.dot(X(v), y0 - 8 - ((i * 37) % 11) * 9.5, 4, { tone: colorOf(i), alpha: alphaOf(i) }); }
+    g.line([[X(d), y0 + 4], [X(d), y0 - 120]], { color: "ink", lw: 2 }); g.text(X(d) - 6, y0 - 128, "true d = 0.5", { size: 11, color: "ink", align: "right" }); return X; };
+  const steps = [
+    { how: 0, title: "One study: compute d", dur: 5,
+      text: "20 simulated people per group, true $d = 0.5$. Averages: control " + mA.toFixed(2) + ", treated " + mB.toFixed(2) + "; spread inside the groups $s_p = " + sp.toFixed(2) + "$. So $\\hat d = (" + mB.toFixed(2) + " - " + mA.toFixed(2) + ")/" + sp.toFixed(2) + " = " + d1.toFixed(2) + "$.",
+      draw(g, p) { const X = (v) => 60 + (g.W - 90) * (v + 3) / 6.5, rows = [g.H * 0.35, g.H * 0.68];
+        [[A, "s1", "control"], [B, "s2", "treated"]].forEach(([S, tone, lab], r) => { g.line([[X(-3), rows[r] + 12], [X(3.5), rows[r] + 12]], { color: "axis", lw: 1 }); g.text(52, rows[r], lab, { size: 12, align: "right", bold: true });
+          S.forEach((v, i) => g.dot(X(L.clamp(v, -2.9, 3.4)), rows[r] - (i % 3) * 7, 4.2, { tone, alpha: g.seg(p, 0, 0.4) }));
+          const mm = L.mean(S); g.line([[X(mm), rows[r] - 26], [X(mm), rows[r] + 14]], { color: "ink", lw: 2.6, alpha: g.seg(p, 0.4, 0.6) }); });
+        [-2, -1, 0, 1, 2, 3].forEach((v) => g.text(X(v), rows[1] + 26, String(v), { size: 10.5, color: "ink2" }));
+        tag(g, g.W / 2, 24, "d̂ = " + d1.toFixed(2), "s2", g.seg(p, 0.7, 1)); } },
+    { how: 1, title: "Many studies scatter", dur: 5,
+      text: "Run the same study " + K + " times with new people. The estimates scatter around 0.5 with a standard error of about $\\sqrt{2/20} = " + Math.sqrt(0.1).toFixed(2) + "$: anywhere from about 0 to 1 is normal.",
+      draw(g, p) { strip(g, g.seg(p, 0, 0.9), () => "ink2", () => 0.8); } },
+    { how: 2, title: "The significance line", dur: 4.5,
+      text: "With 20 per group a result is significant ($\\alpha = 0.05$, two-sided) only if $|\\hat d| > " + cr.toFixed(2) + "$. That line lies above the true effect of 0.5.",
+      draw(g, p) { const X = strip(g, 1, (i) => (many[i] > cr && p > 0.5 ? "s2" : "ink2"), () => 0.8); const y0 = g.H - 60, u = g.seg(p, 0.1, 0.5);
+        g.line([[X(cr), y0 + 4], [X(cr), y0 - 140 * u]], { color: "s8", lw: 2, dash: [5, 4] }); g.text(X(cr) + 6, y0 - 128, "significance line " + cr.toFixed(2), { size: 11, color: "s8", align: "left", alpha: u }); } },
+    { how: 3, title: "Power: the share that crosses", dur: 4,
+      text: sigs.length + " of " + K + " studies (" + Math.round(100 * sigs.length / K) + " %) cross the line; the formula's power is 0.33, and a sample of " + K + " studies wobbles around it. Most studies of this real effect come out non-significant.",
+      draw(g, p) { const X = strip(g, 1, (i) => (many[i] > cr ? "s2" : "ink2"), (i) => (many[i] > cr ? 1 : 0.8 - 0.4 * g.seg(p, 0.2, 0.7))); const y0 = g.H - 60;
+        g.line([[X(cr), y0 + 4], [X(cr), y0 - 140]], { color: "s8", lw: 2, dash: [5, 4] }); tag(g, g.W / 2, 24, Math.round(100 * sigs.length / K) + " % significant (power 0.33)", "s2", g.seg(p, 0.5, 0.9)); } },
+    { how: 4, title: "The survivors exaggerate", dur: 5,
+      text: "Keep only the significant studies: their average is $\\hat d = " + meanSig.toFixed(2) + "$, about " + (meanSig / d).toFixed(1) + " times the true 0.5. A literature of significant small studies overstates effects.",
+      draw(g, p) { const X = strip(g, 1, (i) => (many[i] > cr ? "s2" : "ink2"), (i) => (many[i] > cr ? 1 : 0.15)); const y0 = g.H - 60, u = g.seg(p, 0.2, 0.6);
+        g.line([[X(cr), y0 + 4], [X(cr), y0 - 140]], { color: "s8", lw: 2, dash: [5, 4] });
+        g.line([[X(meanSig), y0 + 4], [X(meanSig), y0 - 120 * u]], { color: "s2", lw: 3 }); g.arrow(X(d), y0 - 106, X(meanSig) - 4, y0 - 106, { p: g.seg(p, 0.5, 0.8), color: "ink", lw: 1.6 });
+        tag(g, g.W / 2, 24, "significant studies average " + meanSig.toFixed(2), "s2", g.seg(p, 0.6, 1)); } },
+  ];
+  L.flow({ title: "Watch small studies find, miss and inflate an effect", steps, height: (w) => Math.max(300, Math.min(370, w * 0.56)) });
+})();
+compute(); draw();
+</script>
+</body></html>

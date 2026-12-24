@@ -39,6 +39,21 @@ window.CATS = /*CATS*/{
 // Area `dir` = its folder: topics/<dir>/<slug>/ holds the page (index.html) and, on sites with Python, its script.
 // `year` (or null) places the page on the timeline; `who` and `paper` are the historical anchors (may be empty).
 window.TOPICS = [
+  { slug: "what-is-psychology", cat: "found", year: null, title: "What psychology is and why common sense is not enough",
+    who: "Wilhelm Wundt (1879), William James (1890)", paper: "W. James, The Principles of Psychology (1890)",
+    blurb: "Psychology is the science of mind and behaviour; it measures people because the vivid cases we remember give a distorted picture." },
+  { slug: "correlation-causation", cat: "found", year: 1888, title: "Correlation is not causation",
+    who: "Francis Galton (1888), Karl Pearson (1896), G. Udny Yule (1899)", paper: "F. Galton, Co-relations and their measurement, chiefly from anthropometric data (1888)",
+    blurb: "Two things can rise and fall together because a hidden third factor drives both; holding that factor fixed shows what is left." },
+  { slug: "experiments", cat: "found", year: 1885, title: "The experiment",
+    who: "Charles S. Peirce and Joseph Jastrow (1885), Ronald A. Fisher (1935)", paper: "R. A. Fisher, The Design of Experiments (1935)",
+    blurb: "Change one thing on purpose, decide by chance who gets it, and the difference between the groups measures what that one thing does." },
+  { slug: "effect-size-power", cat: "stats", year: 1988, title: "Effect sizes and statistical power",
+    who: "Jacob Cohen (1962, 1988)", paper: "J. Cohen, Statistical Power Analysis for the Behavioral Sciences, 2nd edition (1988)",
+    blurb: "An effect size says how big a difference is; power is the chance a study will detect it, and small studies that do detect it overstate it." },
+  { slug: "replication-crisis", cat: "stats", year: 2015, title: "The replication crisis",
+    who: "John Ioannidis (2005), Open Science Collaboration (2015)", paper: "Open Science Collaboration, Estimating the reproducibility of psychological science, Science 349 (2015)",
+    blurb: "When large teams repeated published psychology studies, only about a third came out significant again; low power, flexible analysis and selective publishing explain why." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

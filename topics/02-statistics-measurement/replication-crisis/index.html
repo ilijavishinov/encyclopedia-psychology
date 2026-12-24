@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The replication crisis</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="replication-crisis">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A journal is not a random sample of what researchers tried; it is a sample of what "worked". Imagine a field where only a quarter of the ideas being tested are true, the studies are small, and a non-significant result can often be nudged over the line by trying another analysis. Most true ideas are missed, a few false ones slip through as lucky flukes, and only the significant results get printed. Open the journal and a large share of its findings are false positives, and even the true ones are reported too big. Repeat those studies carefully with large samples and many will fail. That is, in outline, what happened to psychology in the 2010s, and the lab lets you run such a field and its replications yourself.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A field tests many hypotheses, and only a share of them are true.</li>
+    <li>Each original study detects a true effect with a probability equal to its power, and "detects" a false one with probability $\alpha$.</li>
+    <li>Flexible analysis turns some non-significant results into significant ones, and mainly significant results get published.</li>
+    <li>The published literature is a mix of true findings and false positives; the share that is true is the positive predictive value.</li>
+    <li>Large replications re-test the published findings: true effects replicate at the replication's power, false ones only by chance.</li>
+  </ol>
+</div>
+<h2>2011: a bad year, and what it started</h2>
+<p>Doubts had been voiced for decades (Jacob Cohen's warnings about power date from 1962, see <a href="../../02-statistics-measurement/effect-size-power/index.html">effect sizes and power</a>), but in 2011 they came to a head. A leading social-psychology journal published Daryl Bem's experiments claiming that people could feel future events, using standard methods; if standard methods could support precognition, something was wrong with the methods. Joseph Simmons, Leif Nelson and Uri Simonsohn showed in "False-positive psychology" that four common, individually defensible choices (which outcome to report, whether to add participants, which covariate to include, which conditions to compare) together raised the real false-positive rate of a 5 % test to about 61 %. The same year the Dutch social psychologist Diederik Stapel was found to have fabricated data; the investigating committees later found fraud in 55 of his publications. Already in 2005 the epidemiologist John Ioannidis had argued, with a simple model like the lab's, that "most published research findings are false" in fields with small studies, small effects and flexible designs.</p>
+$$ \mathrm{PPV} = \frac{\pi\,(1 - \beta + u\beta)}{\pi\,(1 - \beta + u\beta) + (1 - \pi)\,\big(\alpha + u(1 - \alpha)\big)} $$
+<span class="fx"><b>In words:</b> the positive predictive value is the share of significant (published) findings that are true. The top counts true hypotheses that come out significant, either honestly (with the power $1 - \beta$) or because a missed result is pushed over the line (share $u$ of the misses). The bottom adds the false hypotheses that come out significant, by chance ($\alpha$) or by the same pushing. Few true hypotheses, low power and much flexibility all lower the PPV.<span class="sym">$\pi$ — share of tested hypotheses that are true; $1 - \beta$ — power of the original studies; $\alpha$ — significance level, 0.05; $u$ — share of non-significant results turned into significant ones by flexible analysis (bias); PPV — share of published findings that are true</span></span>
+$$ \text{replication rate} = \mathrm{PPV}\cdot(1 - \beta_{\text{rep}}) + (1 - \mathrm{PPV})\cdot\frac{\alpha}{2} $$
+<span class="fx"><b>In words:</b> a published true effect comes out significant again with the power of the replication; a false positive does so only by luck, and only half of those lucky results point in the original direction. Even a perfect replication cannot rescue a literature full of false positives.<span class="sym">$1 - \beta_{\text{rep}}$ — power of the replication study</span></span>
+<h2>What the big replication projects found</h2>
+<ul>
+  <li><b>Reproducibility Project: Psychology</b> (Open Science Collaboration, 2015). 270 researchers repeated 100 studies from three leading journals of 2008, with the original materials where possible and samples planned for an average power of 92 %. Of the 97 original studies with significant results, 35 (36 %) were significant again. The average effect size fell from $r = 0.40$ to $r = 0.20$, half the size. Other criteria gave 39 % (subjective judgement of the teams) to 47 % (original effect inside the replication's confidence interval). Cognitive psychology fared better (21 of 42, 50 %) than social psychology (14 of 55, 25 %).</li>
+  <li><b>Many Labs 1</b> (Richard Klein and colleagues, 2014): 13 effects in 36 samples with 6,344 participants. 10 replicated consistently, among them anchoring and the framing of gains versus losses; two "priming" effects (a flag and money) did not.</li>
+  <li><b>Many Labs 2</b> (2018): 28 classic and newer findings, about 15,000 participants in 36 countries and territories; 15 (54 %) were significant in the original direction at $p &lt; 0.05$, and the median effect size fell from $d = 0.60$ to $d = 0.15$.</li>
+  <li><b>Social science papers in Nature and Science</b> (Colin Camerer and colleagues, 2018): 13 of 21 experiments from 2010–2015 replicated, with effects on average about half the original size. Prediction markets in which researchers bet on the outcomes forecast most of the results correctly: the community could tell which findings were shaky.</li>
+</ul>
+<h2>Famous effects that failed</h2>
+<ul>
+  <li><b>Ego depletion</b>, the idea that self-control draws on a limited resource that a first task can use up (Roy Baumeister and colleagues, 1998). A meta-analysis had reported a medium effect, $d = 0.62$. A pre-registered replication in 23 laboratories with 2,141 participants (Martin Hagger, Nikos Chatzisarantis and many others, 2016) found $d = 0.04$, with a 95 % interval from −0.07 to 0.15. A second multi-site test (Kathleen Vohs and colleagues, 2021) also found an effect close to zero. Defenders argue that the task used may not deplete anyone.</li>
+  <li><b>Power posing.</b> Dana Carney, Amy Cuddy and Andy Yap (2010) reported that holding an expansive pose for two minutes raised testosterone, lowered cortisol and increased risk-taking, in 42 people. Eva Ranehill and colleagues (2015) tested 200 people and found no effect on hormones or behaviour, only on how powerful people said they felt. In 2016 Carney stated publicly that she no longer believed the effects were real.</li>
+  <li><b>Behavioural priming.</b> John Bargh, Mark Chen and Lara Burrows (1996) reported that people who unscrambled words linked to old age walked more slowly down the corridor afterwards. Stéphane Doyen and colleagues (2012) timed walking with infrared sensors and found no effect, except when the experimenters were led to expect one.</li>
+</ul>
+<h2>What changed</h2>
+<p>The response has been unusually constructive. <b>Pre-registration</b> means writing down the hypotheses, sample size and analysis before collecting data, which removes most of the flexibility that the lab's bias knob represents. In a <b>registered report</b> (introduced at the journal <i>Cortex</i> in 2013, now offered by hundreds of journals) the journal accepts the study on the strength of its question and methods, before the results exist, which removes publication bias for that study. Open data and materials make re-analysis possible, and many-lab collaborations such as the Psychological Science Accelerator (2017) run studies large enough to measure small effects. Researchers now report effect sizes with confidence intervals and plan their samples for adequate power.</p>
+<div class="callout"><b>Ethics: fraud, and the participants' trust</b>Fabrication like Stapel's is rare, and most failed replications have nothing to do with dishonesty: they follow from small samples, flexible analysis and selective publication, which used to be normal practice. But the costs are real either way. Participants give their time on the understanding that it serves knowledge; students, clinicians and policy-makers build on published results; and whole research programmes (on ego depletion, for example) spent years on effects that may not exist. Research integrity rules, data sharing and the reforms above are as much an ethical as a statistical response.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"36 % means that two thirds of psychology is false."</b> The 100 studies were not a random sample of psychology, a single replication can fail by chance or because of real differences, and other criteria give higher rates (up to 68 % when original and replication are combined). The clear findings are the halved effect sizes and the large differences between fields.</li>
+  <li><b>"A failed replication proves the original was a fraud or a mistake."</b> It is evidence, not proof; the original may have been a false positive, an overestimate of a small true effect, or a result that holds only in some settings.</li>
+  <li><b>"The crisis shows psychology is not a science."</b> Psychologists found the problem by applying the scientific method to their own field, and changed their practice; the same issues have been documented in medicine, neuroscience, economics and cancer biology.</li>
+  <li><b>"More replication fixes everything."</b> In the lab, a field with few true hypotheses and much bias replicates badly even with perfect replications: the cure is upstream, in power and pre-registration.</li>
+</ul></div>
+<p><b>About the model.</b> The field in the lab is simulated: 1000 hypotheses, each true with probability $\pi$. A study of a true hypothesis comes out significant with the chosen power; a study of a false one with $\alpha = 0.05$. A share $u$ of the remaining non-significant studies is turned significant by flexible analysis; only significant results are published. Each published finding is then replicated once: true ones succeed with the replication power, false ones with $\alpha/2 = 0.025$ (significant in the original direction). Real fields have effects of many sizes rather than "true or false", originals whose inflated effect sizes make replications less powerful than planned, and partial publication of null results. The defaults are illustrative, not fitted to any real field: many combinations of the knobs give a replication rate near 36 %.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (25 % of hypotheses true, original power 0.35, bias 0.20, replication power 0.90): 267 of the 1000 studies get published, 155 of them thanks to flexible analysis. Only 42 % of the published findings are true (the formula expects 40 %), and 39 % of the replications succeed (formula 38 %), in the region of the Reproducibility Project's 36 %.</li>
+  <li>Set the bias to 0: far fewer findings get published (112), but 72 % of them are true and 68 % replicate. Flexibility mostly adds false positives.</li>
+  <li>Back at bias 0.20, raise the original power to 0.90: the share of true findings rises to 60 % and replication to 55 %. Power helps, but bias still lets many false positives through.</li>
+  <li>Set the share of true hypotheses to 5 % (a field testing long shots), with power 0.35 and bias 0.20: just 9 % of the published findings are true and 11 % replicate.</li>
+</ul></div>
+<div class="refs">References: Open Science Collaboration, "Estimating the reproducibility of psychological science", Science 349, aac4716 (2015); J. P. A. Ioannidis, "Why most published research findings are false", PLoS Medicine 2, e124 (2005); J. P. Simmons, L. D. Nelson and U. Simonsohn, "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant", Psychological Science 22, 1359–1366 (2011); D. J. Bem, "Feeling the future", Journal of Personality and Social Psychology 100, 407–425 (2011); Levelt, Noort and Drenth Committees, "Flawed science: the fraudulent research practices of social psychologist Diederik Stapel" (Tilburg, Amsterdam and Groningen, 2012); R. A. Klein and colleagues, "Investigating variation in replicability: a 'Many Labs' replication project", Social Psychology 45, 142–152 (2014); R. A. Klein and colleagues, "Many Labs 2: investigating variation in replicability across samples and settings", Advances in Methods and Practices in Psychological Science 1, 443–490 (2018); C. F. Camerer and colleagues, "Evaluating the replicability of social science experiments in Nature and Science between 2010 and 2015", Nature Human Behaviour 2, 637–644 (2018); M. S. Hagger, N. L. D. Chatzisarantis and colleagues, "A multilab preregistered replication of the ego-depletion effect", Perspectives on Psychological Science 11, 546–573 (2016); D. R. Carney, A. J. C. Cuddy and A. J. Yap, "Power posing", Psychological Science 21, 1363–1368 (2010); E. Ranehill and colleagues, "Assessing the robustness of power posing: no effect on hormones and risk tolerance in a large sample of men and women", Psychological Science 26, 653–656 (2015); J. A. Bargh, M. Chen and L. Burrows, "Automaticity of social behavior", Journal of Personality and Social Psychology 71, 230–244 (1996); S. Doyen, O. Klein, C.-L. Pichon and A. Cleeremans, "Behavioral priming: it's all in the mind, but whose mind?", PLoS ONE 7, e29081 (2012); C. D. Chambers, "Registered Reports: a new publishing initiative at Cortex", Cortex 49, 609–610 (2013).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NH = 1000, COLS = 50, ALPHA = 0.05;
+let seed = 8, U1 = [], U2 = [], U3 = [], U4 = [], H = [], shown = NH, phase = 2, stats = {};
+const P = new L.Plot("#c", { height: 280, xlim: [0, COLS], ylim: [0, NH / COLS], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 120, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 22, b: 26 } });
+const ui = L.controls("#ctl", {
+  prior: { label: "share of tested hypotheses that are true π", min: 0.01, max: 0.9, step: 0.01, value: 0.25, fmt: (v) => L.pct(v, 0) },
+  power: { label: "power of the original studies", min: 0.05, max: 0.95, step: 0.01, value: 0.35, fmt: (v) => v.toFixed(2) },
+  bias: { label: "flexible analysis: misses turned significant u", min: 0, max: 0.6, step: 0.01, value: 0.2, fmt: (v) => v.toFixed(2) },
+  rep: { label: "power of the replications", min: 0.3, max: 0.99, step: 0.01, value: 0.9, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Run the field", primary: true, id: "play" }, { label: "New field", onClick: () => { seed++; init(); compute(); shown = NH; phase = 2; draw(); } }] },
+}, () => { compute(); shown = NH; phase = 2; draw(); });
+function init() { const R = L.Random(seed); U1 = L.range(NH).map(() => R.u()); U2 = L.range(NH).map(() => R.u()); U3 = L.range(NH).map(() => R.u()); U4 = L.range(NH).map(() => R.u()); }
+function ppvFormula(pi, pw, u, a) { const b = 1 - pw, t = pi * (pw + u * b), f = (1 - pi) * (a + u * (1 - a)); return t / (t + f); }
+function compute() {
+  const pi = ui.v.prior, pw = ui.v.power, u = ui.v.bias, pr = ui.v.rep;
+  H = L.range(NH).map((k) => {
+    const tru = U1[k] < pi, honest = U2[k] < (tru ? pw : ALPHA), hacked = !honest && U3[k] < u, pub = honest || hacked;
+    const rep = pub ? U4[k] < (tru ? pr : ALPHA / 2) : null;
+    return { tru, pub, hacked, rep };
+  });
+  const pubs = H.filter((h) => h.pub), nT = pubs.filter((h) => h.tru).length, nRep = pubs.filter((h) => h.rep).length;
+  const ppv = ppvFormula(pi, pw, u, ALPHA);
+  stats = { nPub: pubs.length, nTrue: H.filter((h) => h.tru).length, ppv: pubs.length ? nT / pubs.length : NaN, rep: pubs.length ? nRep / pubs.length : NaN,
+    ppvF: ppv, repF: ppv * pr + (1 - ppv) * ALPHA / 2, nHack: pubs.filter((h) => h.hacked).length,
+    TR: pubs.filter((h) => h.tru && h.rep).length, TF: pubs.filter((h) => h.tru && !h.rep).length, FR: pubs.filter((h) => !h.tru && h.rep).length, FF: pubs.filter((h) => !h.tru && !h.rep).length };
+}
+function draw() {
+  const m = Math.min(shown, NH);
+  P.clear();
+  const rows = NH / COLS;
+  for (let k = 0; k < NH; k++) {
+    const c = k % COLS, r = Math.floor(k / COLS), y0 = rows - r - 1, h = H[k];
+    if (k >= m) { P.rect(c + 0.08, y0 + 0.08, c + 0.92, y0 + 0.92, { fill: L.col("neutral"), alpha: 0.5 }); continue; }
+    const col = L.col(h.tru ? "s3" : "s8");
+    P.rect(c + 0.08, y0 + 0.08, c + 0.92, y0 + 0.92, { fill: col, alpha: h.pub ? 0.9 : 0.14 });
+    if (h.pub && h.hacked) P.rect(c + 0.08, y0 + 0.08, c + 0.92, y0 + 0.92, { fill: false, stroke: L.col("ink"), width: 1.4 });
+    if (h.pub && phase === 2 && !h.rep) { P.line([c + 0.25, c + 0.75], [y0 + 0.25, y0 + 0.75], { color: L.col("ink"), width: 1.4 }); P.line([c + 0.25, c + 0.75], [y0 + 0.75, y0 + 0.25], { color: L.col("ink"), width: 1.4 }); }
+  }
+  // the published findings, sorted by truth and replication
+  P2.clear();
+  const S = stats, tot = Math.max(1, S.nPub);
+  const segs = [[S.TR, "s3", 0.9, "true, replicated"], [S.TF, "s3", 0.4, "true, failed"], [S.FR, "s8", 0.4, "false, 'replicated' by luck"], [S.FF, "s8", 0.9, "false, failed"]];
+  let x = 0;
+  segs.forEach(([v, tone, al]) => { if (v) P2.rect(x, 0.15, x + v / tot, 0.85, { fill: L.col(tone), alpha: phase === 2 ? al : 0.65, stroke: L.col("surface"), width: 1 }); x += v / tot; });
+  if (phase === 2) { x = 0; segs.forEach(([v, , , name]) => { if (v / tot > 0.06) P2.text(v / tot > 0.3 ? name + ": " + v : String(v), x + v / tot / 2, 0.5, { size: 12, align: "center", baseline: "middle", color: L.col("ink") }); x += v / tot; }); }
+  P2.text("the " + S.nPub + " published findings", 0, 1, { size: 11.5, align: "left", baseline: "bottom", dy: -4, color: L.col("ink2") });
+  P2.vline(S.TR / tot + S.TF / tot, { color: L.col("ink"), width: 1.5, dash: [3, 3] });
+  P2.text("true | false", (S.TR + S.TF) / tot, 0, { size: 11, align: "center", baseline: "top", dy: 6, color: L.col("ink2") });
+  L.readout("#ro", {
+    "true hypotheses": S.nTrue + " of " + NH,
+    "published (significant)": m >= NH ? S.nPub + (S.nHack ? " (" + S.nHack + " by flexible analysis)" : "") : "…",
+    "published findings that are true": m >= NH ? L.pct(S.ppv, 0) + " (formula " + L.pct(S.ppvF, 0) + ")" : "…",
+    "replications that succeed": phase === 2 ? L.pct(S.rep, 0) + " (formula " + L.pct(S.repF, 0) + ")" : "…",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "true hypothesis, published", color: L.col("s3"), kind: "box" }, { label: "false hypothesis, published (false positive)", color: L.col("s8"), kind: "box" },
+  { label: "pale: not significant, not published", color: L.col("ink2"), kind: "box" }, { label: "× replication failed", color: L.col("ink"), kind: "dot" }, { label: "outlined: made significant by flexible analysis", color: L.col("ink"), kind: "line" }]);
+let wait = 0;
+const loop = L.loop((dt) => {
+  if (phase === 2 && shown >= NH && wait === 0) { shown = 0; phase = 1; }
+  if (phase === 1) { shown = Math.min(NH, shown + Math.ceil(NH * dt / 3)); if (shown >= NH) { wait += dt; if (wait > 0.8) { phase = 2; wait = 0; draw(); return false; } } }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Run the field", "⏸ Pause"]);
+
+// mechanism flow: a field of 100 hypotheses at the lab's default settings
+(() => {
+  init(); compute();
+  const K = 100, F = H.slice(0, K), C = 20;
+  const nT = F.filter((h) => h.tru).length, honT = F.filter((h) => h.tru && h.pub && !h.hacked).length, honF = F.filter((h) => !h.tru && h.pub && !h.hacked).length;
+  const hk = F.filter((h) => h.hacked).length, pub = F.filter((h) => h.pub), pT = pub.filter((h) => h.tru).length, rep = pub.filter((h) => h.rep).length;
+  const tag = (g, x, y, t, tone, al = 1) => { g.font(12, true); const w = g.ctx.measureText(t).width + 16; g.box(x - w / 2, y - 11, w, 22, { tone, alpha: al, r: 11 }); g.text(x, y, t, { size: 12, bold: true, color: "ink", alpha: al }); };
+  const grid = (g, cell) => { const s = Math.min((g.W - 40) / C, (g.H - 90) / 5), x0 = (g.W - s * C) / 2, y0 = 52;
+    F.forEach((h, k) => { const c = k % C, r = Math.floor(k / C), o = cell(h, k); if (!o) return; const x = x0 + c * s, y = y0 + r * s;
+      g.box(x + 2, y + 2, s - 4, s - 4, { fill: o.fill, stroke: o.stroke || o.fill, alpha: o.alpha, r: 3, lw: o.lw || 1 });
+      if (o.cross) { g.line([[x + s * 0.3, y + s * 0.3], [x + s * 0.7, y + s * 0.7]], { color: "ink", lw: 2 }); g.line([[x + s * 0.7, y + s * 0.3], [x + s * 0.3, y + s * 0.7]], { color: "ink", lw: 2 }); } });
+    return { s, x0, y0 }; };
+  const base = (h) => ({ fill: h.tru ? "s3" : "s8" });
+  const steps = [
+    { how: 0, title: "A field of 100 ideas", dur: 4,
+      text: "A simulated field tests 100 hypotheses. " + nT + " of them are true (green); the rest are false (red). Nobody knows which is which.",
+      draw(g, p) { grid(g, (h, k) => ({ ...base(h), alpha: g.seg(p, k / K * 0.7, k / K * 0.7 + 0.2) * 0.85 })); tag(g, g.W / 2, 24, nT + " true, " + (K - nT) + " false", "ink2", g.seg(p, 0.7, 1)); } },
+    { how: 1, title: "Small studies test each one", dur: 5,
+      text: "With power 0.35, " + honT + " of the " + nT + " true effects come out significant; by chance ($\\alpha = 0.05$) so do " + honF + " of the " + (K - nT) + " false ones. The rest fade: not significant.",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.7); grid(g, (h) => ({ ...base(h), alpha: h.pub && !h.hacked ? 0.9 : 0.85 - 0.7 * u })); tag(g, g.W / 2, 24, (honT + honF) + " honestly significant", "ink2", g.seg(p, 0.7, 1)); } },
+    { how: 2, title: "Flexible analysis, selective publishing", dur: 5,
+      text: "Trying other outcomes, covariates or sample sizes pushes " + hk + " more non-significant results over the line (outlined). Only significant results are published: " + pub.length + " findings.",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.6); grid(g, (h) => h.pub && h.hacked ? { ...base(h), alpha: 0.15 + 0.75 * u, stroke: "ink", lw: 2.2 } : { ...base(h), alpha: h.pub ? 0.9 : 0.15 }); tag(g, g.W / 2, 24, pub.length + " published", "ink2", g.seg(p, 0.6, 1)); } },
+    { how: 3, title: "What the journals contain", dur: 4.5,
+      text: "Of the " + pub.length + " published findings, " + pT + " are true and " + (pub.length - pT) + " are false positives: the positive predictive value is " + Math.round(100 * pT / pub.length) + " %. Readers cannot see the colours.",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.6); grid(g, (h) => (h.pub ? { ...base(h), alpha: 0.9 } : { ...base(h), alpha: 0.15 * (1 - u) })); tag(g, g.W / 2, 24, "PPV = " + pT + " / " + pub.length, "ink2", g.seg(p, 0.6, 1)); } },
+    { how: 4, title: "Large replications", dur: 5,
+      text: "Each published finding is repeated with power 0.90. True effects mostly succeed; false positives fail (×) except by luck. " + rep + " of " + pub.length + " replicate (" + Math.round(100 * rep / pub.length) + " %).",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.8); let i = 0; grid(g, (h) => { if (!h.pub) return null; i++; return { ...base(h), alpha: 0.9, cross: !h.rep && i / pub.length < u + 0.02 }; }); tag(g, g.W / 2, 24, rep + " of " + pub.length + " replicate", "ink2", g.seg(p, 0.8, 1)); } },
+  ];
+  L.flow({ title: "Watch a literature fill with false positives", steps, height: (w) => Math.max(260, Math.min(330, w * 0.5)) });
+})();
+init(); compute(); shown = NH; phase = 2; draw();
+</script>
+</body></html>
