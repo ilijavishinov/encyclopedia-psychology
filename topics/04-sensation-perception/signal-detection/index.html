@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal detection theory</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="signal-detection">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You are in the shower and think you hear the phone. Water makes noise, and noise sometimes sounds like a phone. If you expect an important call, you jump out at the faintest hint: you will not miss the call, but you will stand dripping in front of a silent phone a few times. If you expect nobody, you ignore everything but a clear ring, stay dry, and miss a call now and then. Your ears are the same on both days. What changed is how much evidence you demand before you say "yes". Signal detection theory separates the two: <b>sensitivity</b> is how well the evidence tells a phone from water, the <b>criterion</b> is where you draw the line. A count of hits alone cannot tell them apart, because anyone can score 100 % hits by always saying yes.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Even when nothing is there, the senses deliver some evidence. It varies from moment to moment: noise.</li>
+    <li>A real signal shifts the evidence upwards. The two ranges overlap, so some values can come from either. The distance between them is the sensitivity, $d'$.</li>
+    <li>The observer needs a rule: say "yes" whenever the evidence is above a criterion.</li>
+    <li>This gives four outcomes: hits, misses, false alarms and correct rejections.</li>
+    <li>Move the criterion, and hits and false alarms rise or fall <i>together</i>. You can trade one error for the other, but not get rid of both.</li>
+    <li>Plot hits against false alarms for every criterion: the ROC curve. Only a larger $d'$ lifts the whole curve.</li>
+  </ol>
+</div>
+<h2>From radar screens to the mind</h2>
+<p>The mathematics came from engineers who asked how well a receiver, such as a radar set, could possibly detect a weak echo in noise. In 1954 W. Wesley Peterson, Theodore Birdsall and William Fox published a general theory of signal detectability at the University of Michigan. In the same year Wilson Tanner and John Swets, also in Michigan, applied it to people who looked for faint flashes on a lit background. The older view was that a sense has a fixed threshold and that false alarms are mere guesses. The data fitted better with an observer who always receives graded, noisy evidence and has to <i>decide</i>. The book by David Green and John Swets (1966) made the theory a standard tool. Today it is used for medical images, airport security, recognition memory, eyewitness line-ups, weather warnings and the testing of diagnostic methods.</p>
+$$ d' = z(H) - z(F) $$
+<span class="fx"><b>In words:</b> turn the hit rate and the false alarm rate into positions on the normal curve and subtract. What remains is how far the signal pushes the evidence, counted in standard deviations of the noise. It is 0 when the observer cannot tell at all, about 1 for a hard task and above 3 for an easy one. It does not matter how often the observer likes to say yes.<span class="sym">$d'$ — sensitivity, "d-prime" (in standard deviations); $H$ — hit rate, the share of signals answered "yes"; $F$ — false alarm rate, the share of noise trials answered "yes"; $z$ — inverse of the normal distribution: $z(0.5) = 0$, $z(0.84) \approx 1$</span></span>
+$$ c = -\tfrac12\,\bigl[z(H) + z(F)\bigr] $$
+<span class="fx"><b>In words:</b> the bias. It is 0 when the criterion lies halfway between the two curves, so that both errors are equally common. A positive value means a strict observer who rarely says yes, a negative value a generous one.<span class="sym">$c$ — criterion measured from the midpoint (in standard deviations)</span></span>
+$$ x^{*} = \frac{d'}{2} + \frac{1}{d'}\,\ln\!\left(\frac{1-p}{p}\cdot\frac{C_F}{C_M}\right) $$
+<span class="fx"><b>In words:</b> the criterion that costs least in the long run. With equal chances and equal costs it is the midpoint. If signals are rare, or false alarms expensive, the best observer becomes stricter; if a miss is the worse mistake, more generous. The weaker the evidence ($d'$ small), the further the criterion should move.<span class="sym">$x^{*}$ — best criterion on the evidence axis, where 0 is the average of noise; $p$ — share of trials with a signal; $C_F, C_M$ — cost of a false alarm and of a miss</span></span>
+<h2>What holds up, and how big the effects are</h2>
+<ul>
+  <li><b>The separation of sensitivity and criterion is among the most useful results in psychology.</b> People shift their criterion when signals become rarer or payoffs change, and the measured points move along a curved ROC, as the theory predicts. $d'$ is itself an effect size: it is Cohen's $d$ between the evidence with and without a signal.</li>
+  <li><b>People shift too little.</b> Reviews of such experiments find that observers usually move the criterion in the right direction but stop short of the best place. Why is debated: false ideas about the chances, unsteady criteria, or simply a dislike of saying the same thing every time.</li>
+  <li><b>Rare targets are missed.</b> When Jeremy Wolfe and colleagues (2005) let people search X-ray-like pictures for tools, they missed about 7 % if half of the pictures contained one, but about 30 % if only one in a hundred did. This prevalence effect has been repeated many times, also with trained professionals. It is not purely a shift of the criterion: people also stop searching sooner.</li>
+  <li><b>It matters in the clinic.</b> Karla Evans and colleagues (2013) slipped 50 mammograms with cancer and 50 without into the daily work of a hospital, where under 1 % of women screened have cancer. The radiologists missed 30 % of these cancers. When six of them saw the same 100 cases in a session where half had cancer, they missed 12 %. False alarms were 20 % and 27 %, a difference that was not statistically significant. This was one hospital, so the exact numbers should not be generalised.</li>
+  <li><b>The equal-spread assumption often fails.</b> In recognition memory, "old" items vary more than "new" ones: the ratio of the standard deviations found in most studies is about 0.8 rather than 1. Then $d'$ from a single pair of rates is slightly biased, and researchers measure the whole ROC curve.</li>
+</ul>
+<div class="callout"><b>Ethics: who pays for the errors?</b>The theory can tell you the best criterion only <i>after</i> somebody has decided what a miss and a false alarm cost. In a cancer screening, a miss can cost a life, and a false alarm brings fear and further tests to a healthy person. In court, one error frees a guilty person and the other convicts an innocent one. These weights are moral and political choices, not results of a measurement, and they should be made openly.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"A detector with 99 % hits is excellent."</b> Not if it also raises 99 % false alarms. A hit rate without a false alarm rate says nothing.</li>
+  <li><b>"Just be more careful, and both errors shrink."</b> A stricter criterion turns false alarms into misses. Only better evidence, a larger $d'$, reduces both: a sharper picture, more time, better training, a second reader.</li>
+  <li><b>"If the test says yes, it is probably true."</b> That depends on how common the signal is. With rare signals, most alarms of even a good detector are false (see the lab).</li>
+</ul></div>
+<p>How the smallest noticeable difference is measured is explained in <a href="../../04-sensation-perception/weber-fechner-stevens/index.html">Weber's, Fechner's and Stevens' laws</a>. The two errors of a statistical test, in <a href="../../02-statistics-measurement/effect-size-power/index.html">effect size and power</a>, are the same idea: a false positive is a false alarm, and power is a hit rate.</p>
+<p><b>About the lab.</b> The curves and the 1,000 cases belong to a <b>simulated observer</b>: evidence is normally distributed with a standard deviation of 1, around 0 without a signal and around $d'$ with one. "Cost of a miss" is relative to a false alarm, which costs 1. In <b>your own block</b> you judge 40 squares of random grey dots; in some of them the centre is very slightly brighter. The share of squares with a signal follows the slider. With 40 trials the estimate of $d'$ easily misses by half a unit, and it depends on your screen and lighting. It describes this short task, not your eyesight. To avoid infinite values, 0.5 is added to each count.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults ($d' = 1.5$, criterion 0.75): 77 % hits and 23 % false alarms. Drag the criterion to 1.5 and the false alarms shrink to 7 %, but the hits fall to 50 %. The point slides along the same ROC curve.</li>
+  <li>Set the share of signals to 5 % and leave the criterion at 0.75: only 15 % of the "yes" answers are now right, although the observer is as good as before.</li>
+  <li>Still at 5 %, press "Best criterion": it jumps to 2.71. The observer now misses 89 % of the signals and is still right in 95 % of all cases. Being right most of the time can mean hardly ever finding anything.</li>
+  <li>Now let a miss cost 32 times as much as a false alarm and press "Best criterion" again: it moves to 0.40, with 86 % hits and 34 % false alarms.</li>
+  <li>Press "Start my block" with 50 % signals, then repeat it with 20 %. See whether your point on the ROC plot slides down to the left.</li>
+</ul></div>
+<div class="refs">References: W. W. Peterson, T. G. Birdsall and W. C. Fox, "The theory of signal detectability", Transactions of the IRE Professional Group on Information Theory 4, 171–212 (1954); W. P. Tanner and J. A. Swets, "A decision-making theory of visual detection", Psychological Review 61, 401–409 (1954); D. M. Green and J. A. Swets, "Signal Detection Theory and Psychophysics" (Wiley, 1966); N. A. Macmillan and C. D. Creelman, "Detection Theory: A User's Guide", 2nd edition (Lawrence Erlbaum, 2005); J. M. Wolfe, T. S. Horowitz and N. M. Kenner, "Rare items often missed in visual searches", Nature 435, 439–440 (2005); M. S. Fleck and S. R. Mitroff, "Rare targets are rarely missed in correctable search", Psychological Science 18, 943–947 (2007); J. M. Wolfe and M. J. Van Wert, "Varying target prevalence reveals two dissociable decision criteria in visual search", Current Biology 20, 121–124 (2010); K. K. Evans, R. L. Birdwell and J. M. Wolfe, "If you don't find it often, you often don't find it: why some cancers are missed in breast cancer screening", PLoS ONE 8, e64366 (2013); J. J. Starns, R. Ratcliff and G. McKoon, "Evaluating the unequal-variance and dual-process explanations of zROC slopes with response time data and the diffusion model", Cognitive Psychology 64, 1–34 (2012).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c" style="cursor:ew-resize"></canvas><div id="leg"></div></div>
+<div class="row2"><div class="viz"><canvas id="c2"></canvas></div><div class="viz"><canvas id="c3"></canvas></div></div>
+<div class="viz"><canvas id="c4"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NCASE = 1000, NRUN = 40;
+let cases = [], shown = NCASE, seed = 1, run = null, mine = [], note = "";
+const P = new L.Plot("#c", { height: 210, xlim: [-3.5, 6.5], ylim: [0, 0.46], pad: { l: 14, r: 10, b: 32, t: 8 } });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [0, 1], ylim: [0, 1], pad: { l: 44, b: 32, r: 8, t: 10 } });
+const P3 = new L.Plot("#c3", { height: 220, xlim: [0, 2], ylim: [0, 2], pad: { l: 8, b: 8, r: 8, t: 8 } });
+const P4 = new L.Plot("#c4", { height: 190, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const f2 = (v) => v.toFixed(2), Phi = (x) => L.normCdf(x, 0, 1);
+const ui = L.controls("#ctl", {
+  d: { label: "sensitivity d′", min: 0, max: 4, step: 0.05, value: 1.5, fmt: f2 },
+  x: { label: "criterion (say yes above this)", min: -3, max: 6, step: 0.01, value: 0.75, fmt: f2 },
+  p: { label: "share of cases with a signal", min: 1, max: 99, step: 1, value: 50, fmt: (v) => v + " %" },
+  m: { label: "cost of a miss (false alarm = 1)", min: -5, max: 5, step: 1, value: 0, fmt: (v) => (v >= 0 ? "" + 2 ** v : "1/" + 2 ** -v) },
+  btns: { type: "buttons", items: [{ label: "▶ Run 1,000 cases", primary: true, id: "play" }, { label: "Best criterion", id: "best", onClick: () => { ui.set("x", L.clamp(best(), -3, 6), false); draw(); } }, { label: "Start my block", id: "mine", onClick: () => startRun() }, { label: "Yes, a signal", id: "yes", onClick: () => answer(true) }, { label: "No, only noise", id: "no", onClick: () => answer(false) }] },
+}, (k) => { if (k === "p" && run) { run = null; note = "Block stopped because the share of signals changed."; } if (k !== "x") build(); draw(); });
+function best() { const d = ui.v.d, p = ui.v.p / 100, lb = Math.log((1 - p) / p / 2 ** ui.v.m); return d < 0.01 ? (lb > 0 ? 6 : -3) : d / 2 + lb / d; }
+function rates() { const d = ui.v.d, x = ui.v.x, p = ui.v.p / 100, H = 1 - Phi(x - d), F = 1 - Phi(x); return { H, F, p, ppv: p * H / (p * H + (1 - p) * F), ok: p * H + (1 - p) * (1 - F), cost: 100 * (p * (1 - H) * 2 ** ui.v.m + (1 - p) * F) }; }
+function build() { const R = L.Random(700 + seed); cases = L.range(NCASE).map(() => { const s = R.u() < ui.v.p / 100, z = R.n(); return [s, z + (s ? ui.v.d : 0), R.u()]; }); }
+const dp = (r) => { const H = (r.h + 0.5) / (r.h + r.m + 1), F = (r.f + 0.5) / (r.f + r.c + 1), a = L.normInv(H), b = L.normInv(F); return { H, F, d: a - b, c: -(a + b) / 2 }; };
+// the reader's own block: a square of random grey dots, sometimes with a slightly brighter centre
+const CELL = 48, pic = document.createElement("canvas"); pic.width = pic.height = CELL;
+function makePic(sig) { const g = pic.getContext("2d"), im = g.createImageData(CELL, CELL); for (let i = 0; i < CELL; i++) for (let j = 0; j < CELL; j++) { const r2 = (i - CELL / 2 + 0.5) ** 2 + (j - CELL / 2 + 0.5) ** 2, v = L.clamp(120 + 40 * L.R.n() + (sig ? 14 * Math.exp(-r2 / 32) : 0), 0, 255), k = 4 * (i * CELL + j); im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }
+function next() { run.sig = Math.random() < ui.v.p / 100; makePic(run.sig); }
+function startRun() { run = { h: 0, m: 0, f: 0, c: 0, n: 0, last: "" }; note = ""; next(); draw(); }
+function answer(yes) { if (!run) { note = "Press \"Start my block\" first."; draw(); return; }
+  run[run.sig ? (yes ? "h" : "m") : (yes ? "f" : "c")]++; run.last = run.sig ? (yes ? "Hit: there was a signal." : "Miss: there was a signal.") : (yes ? "False alarm: only noise." : "Correct: only noise."); run.n++;
+  if (run.n >= NRUN) { const r = dp(run); mine.push(Object.assign(r, { p: ui.v.p })); note = "Block finished: " + run.h + " hits, " + run.m + " misses, " + run.f + " false alarms, " + run.c + " correct rejections."; run = null; } else next(); draw(); }
+function stage() { P4.clear(); const c = P4.ctx, W = P4.W, H = P4.H, s = Math.min(H - 20, 170), x0 = 14, y0 = (H - s) / 2, tx = x0 + s + 18, w = W - tx - 10; P4.rect(0, 0, 1, 1, { fill: L.col("neutral"), alpha: 0.18 });
+  if (!run) demoPic(); c.imageSmoothingEnabled = false; c.drawImage(run ? pic : demo, x0, y0, s, s); c.strokeStyle = L.col("axis"); c.lineWidth = 1; c.strokeRect(x0, y0, s, s);
+  const lines = (t, y, o) => { c.font = (o.weight || 400) + " 12.5px system-ui, sans-serif"; let l = ""; t.split(" ").forEach((q) => { if (c.measureText(l + q).width > w && l) { P4.text(l.trim(), tx, y, Object.assign({ px: true, size: 12.5, color: L.col("ink") }, o)); l = ""; y += 17; } l += q + " "; }); P4.text(l.trim(), tx, y, Object.assign({ px: true, size: 12.5, color: L.col("ink") }, o)); return y + 22; };
+  if (run) { let y = lines("Is the centre a little brighter than the rest? Square " + (run.n + 1) + " of " + NRUN + ".", 34, { weight: 600 }); y = lines(ui.v.p + " % of the squares contain a signal.", y, { color: L.col("ink2") }); if (run.last) lines("Last one: " + run.last, y + 6, {}); }
+  else { let y = lines(note || "Your turn: is there a faint bright spot in the noise?", 34, { weight: 600 }); lines(note ? "The orange point in the ROC plot is your block." : "This example has one in the centre, made stronger so that you can see what to look for.", y, { color: L.col("ink2") }); } }
+let demo = null; function demoPic() { if (demo) return; demo = document.createElement("canvas"); demo.width = demo.height = CELL; const g = demo.getContext("2d"), im = g.createImageData(CELL, CELL), R = L.Random(5); for (let i = 0; i < CELL; i++) for (let j = 0; j < CELL; j++) { const r2 = (i - CELL / 2 + 0.5) ** 2 + (j - CELL / 2 + 0.5) ** 2, v = L.clamp(120 + 40 * R.n() + 55 * Math.exp(-r2 / 32), 0, 255), k = 4 * (i * CELL + j); im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }
+function counts(n) { const k = { h: 0, m: 0, f: 0, c: 0 }; for (let i = 0; i < n; i++) { const [s, e] = cases[i], y = e > ui.v.x; k[s ? (y ? "h" : "m") : (y ? "f" : "c")]++; } return k; }
+function draw() {
+  const d = ui.v.d, x = ui.v.x, r = rates(), n0 = (t) => L.normPdf(t, 0, 1), n1 = (t) => L.normPdf(t, d, 1);
+  P.clear().axes({ xlabel: "strength of the evidence (standard deviations of the noise)", yticks: [], grid: false });
+  P.fnArea(n1, x, 6.5, { color: L.col("s3"), alpha: 0.3 }); P.fnArea(n0, x, 6.5, { color: L.col("s8"), alpha: 0.6 });
+  P.fn(n0, { from: -3.5, to: 6.5, n: 240, color: L.col("ink2"), width: 2.2 }); P.fn(n1, { from: -3.5, to: 6.5, n: 240, color: L.col("s1"), width: 2.4 });
+  P.vline(x, { color: L.col("ink"), width: 2.2 }); P.text("no ◂", x, 0.445, { size: 12, weight: 600, align: "right", dx: -6, color: L.col("ink") }); P.text("▸ yes", x, 0.445, { size: 12, weight: 600, dx: 6, color: L.col("ink") });
+  const b = best(); if (b > -3.5 && b < 6.5) { P.line([b, b], [0, 0.05], { color: L.col("s7"), width: 4 }); }
+  P2.clear().axes({ xlabel: "false alarm rate", ylabel: "hit rate", xticks: [0, 0.25, 0.5, 0.75, 1], yticks: [0, 0.25, 0.5, 0.75, 1] });
+  P2.line([0, 1], [0, 1], { color: L.col("ink2"), dash: [4, 4], width: 1.2 }); const F = [], H = []; for (let t = -4; t <= 8; t += 0.08) { F.push(1 - Phi(t)); H.push(1 - Phi(t - d)); } P2.line(F, H, { color: L.col("s1"), width: 2.4 });
+  P2.dot(r.F, r.H, { r: 6.5, color: L.col("s1") }); mine.forEach((q, i) => { P2.dot(q.F, q.H, { r: 6.5, color: L.col("s2") }); if (mine.length > 1) P2.text(String(i + 1), q.F, q.H, { size: 11, weight: 600, dx: 9, color: L.col("ink") }); });
+  // four outcomes among the simulated cases
+  const k = counts(shown); P3.clear(); [["hits", k.h, "s3", 0, 1], ["false alarms", k.f, "s8", 1, 1], ["misses", k.m, "s4", 0, 0], ["correct rejections", k.c, "neutral", 1, 0]].forEach(([t, v, col, i, j]) => { P3.rect(i + 0.02, j + 0.02, i + 0.98, j + 0.82, { fill: L.col(col), alpha: 0.12 + 0.6 * Math.sqrt(v / Math.max(1, shown)) }); P3.text(String(v), i + 0.5, j + 0.5, { size: 20, weight: 700, align: "center", halo: false, color: L.col("ink") }); P3.text(t, i + 0.5, j + 0.18, { size: 11.5, align: "center", halo: false, color: L.col("ink") }); });
+  P3.text("signal", 0.5, 1.92, { size: 12, weight: 600, align: "center", color: L.col("ink") }); P3.text("only noise", 1.5, 1.92, { size: 12, weight: 600, align: "center", color: L.col("ink") });
+  stage(); const me = mine[mine.length - 1];
+  L.readout("#ro", { "hit rate": L.pct(r.H, 0), "false alarm rate": L.pct(r.F, 0), "a yes is right": L.pct(r.ppv, 0), "all answers right": L.pct(r.ok, 0), "bias c": (x - d / 2).toFixed(2), "best criterion": b > 6 ? "above 6" : b < -3 ? "below −3" : b.toFixed(2), "cost per 100 cases": r.cost.toFixed(1), "my last block": me ? "d′ " + me.d.toFixed(1) + ", c " + me.c.toFixed(1) : "none yet" });
+}
+const setX = (x) => { ui.set("x", L.clamp(Math.round(x * 100) / 100, -3, 6), false); draw(); };
+P.interact({ down: (x) => { setX(x); return true; }, drag: (x) => setX(x) });
+[P, P2, P3, P4].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "only noise", color: L.col("ink2"), kind: "line" }, { label: "noise plus signal", color: L.col("s1"), kind: "line" }, { label: "hits", color: L.col("s3"), kind: "box" }, { label: "false alarms", color: L.col("s8"), kind: "box" }, { label: "best criterion", color: L.col("s7"), kind: "line" }, { label: "my blocks", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { if (shown >= NCASE) { shown = 0; seed++; build(); } shown = Math.min(NCASE, shown + Math.max(1, Math.round(NCASE * dt / 5))); draw(); if (shown >= NCASE) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run 1,000 cases", "⏸ Pause"]);
+function init() { seed = 1; build(); shown = NCASE; }
+
+// mechanism flow: d' = 1.5, criterion 0.75, then 0.25
+(() => {
+  const D = 1.5, X0 = 0.75, R = L.Random(12), noise = L.range(14).map(() => L.clamp(R.n(), -2.2, 2.2)), sig = L.range(14).map(() => L.clamp(D + R.n(), -0.8, 3.7)), pc = (v) => Math.round(100 * v) + " %";
+  const geo = (g) => { const x0 = 30, x1 = g.W - 30, y0 = g.H - 44, h = g.H - 96; return { X: (v) => x0 + (x1 - x0) * (v + 3) / 7.5, Y: (v) => y0 - h * v / 0.42, x0, x1, y0 }; };
+  const curve = (g, m, col, al = 1, from = null) => { const { X, Y, y0 } = geo(g), pts = []; for (let t = -3; t <= 4.5; t += 0.1) pts.push([X(t), Y(L.normPdf(t, m, 1))]); if (from != null) { const q = [[X(from), y0]]; for (let t = from; t <= 4.5; t += 0.05) q.push([X(t), Y(L.normPdf(t, m, 1))]); q.push([X(4.5), y0]); g.line(q, { fill: g.a(m ? "s3" : "s8", (m ? 0.35 : 0.6) * al), color: g.a("axis", 0), close: true, lw: 0.1 }); } g.line(pts, { color: g.a(col, al), lw: 2.4 }); };
+  const base = (g) => { const { x0, x1, y0 } = geo(g); g.line([[x0, y0], [x1, y0]], { color: "axis", lw: 1.4 }); g.text(g.W / 2, y0 + 30, "strength of the evidence: weak on the left, strong on the right", { size: 11, color: "ink2" }); };
+  const crit = (g, x, u = 1) => { const { X, y0 } = geo(g), yt = 34; g.line([[X(x), y0], [X(x), y0 - (y0 - yt) * u]], { color: "ink", lw: 2.4 }); g.text(X(x) - 8, yt - 6, "say no", { size: 12, bold: true, align: "right", alpha: u }); g.text(X(x) + 8, yt - 6, "say yes", { size: 12, bold: true, align: "left", alpha: u }); };
+  const rain = (g, vals, tone, p, row) => { const { X, y0 } = geo(g); vals.forEach((v, i) => { const u = g.seg(p, i * 0.05, i * 0.05 + 0.25); if (u > 0) g.dot(X(v), 20 + (y0 - 9 - row * 11 - 20) * u, 4.5, { tone, alpha: 0.85 }); }); };
+  const H = (x) => 1 - L.normCdf(x, D, 1), F = (x) => 1 - L.normCdf(x, 0, 1);
+  const steps = [
+    { how: 0, title: "Nothing there, yet evidence", dur: 4, text: "Moments without any signal. Each dot is the evidence the senses report at one moment: mostly near 0, sometimes surprisingly strong. That is noise.", draw(g, p) { base(g); curve(g, 0, "ink2", g.seg(p, 0.5, 1)); rain(g, noise, "ink2", p, 0); } },
+    { how: 1, title: "A signal shifts it", dur: 4, text: "With a signal the evidence is higher on average, here by $d' = 1.5$ standard deviations. The two ranges still overlap: evidence of 1 can come from either.", draw(g, p) { const { X, Y } = geo(g), u = g.seg(p, 0.6, 1); base(g); curve(g, 0, "ink2"); curve(g, D, "s1", g.seg(p, 0.4, 0.9)); rain(g, sig, "s1", p, 0); g.arrow(X(0), Y(0.4) - 14, X(D), Y(0.4) - 14, { p: u, color: "ink", lw: 2 }); g.text(X(D / 2), Y(0.4) - 26, "d′ = 1.5", { size: 12.5, bold: true, alpha: u }); } },
+    { how: 2, title: "Draw a line", dur: 3.5, text: "The observer cannot see which curve a value came from. All that is possible is a rule: say \"yes\" when the evidence is above the criterion, here 0.75.", draw(g, p) { base(g); curve(g, 0, "ink2"); curve(g, D, "s1"); crit(g, X0, g.seg(p, 0.1, 0.7)); } },
+    { how: 3, title: "Four outcomes", dur: 5, text: "Of 100 cases with a signal, 77 lie above the line (hits) and 23 below (misses). Of 100 cases without one, 23 lie above (false alarms) and 77 below (correct rejections).", draw(g, p) { const { X, Y } = geo(g); base(g); curve(g, D, "s1", 1, X0); curve(g, 0, "ink2", 1, p > 0.2 ? X0 : null); crit(g, X0); const w = 116, y = 52; [["77 hits", "s3", g.W - 30 - w, 0], ["23 false alarms", "s8", g.W - 30 - w, 1], ["23 misses", "s4", 30, 0], ["77 correct rejections", "ink2", 30, 1]].forEach(([t, tone, x, r], i) => { const u = g.seg(p, i * 0.2, i * 0.2 + 0.2); g.box(x, y + r * 28, i === 3 ? 140 : w, 22, { tone, alpha: u, r: 11 }); g.text(x + (i === 3 ? 70 : w / 2), y + r * 28 + 11, t, { size: 11.5, bold: true, color: "ink", alpha: u }); }); } },
+    { how: 4, title: "Move the line", dur: 5, text: "Suppose a miss would be terrible. Lower the criterion to 0.25: hits rise from 77 to 89 of 100, but false alarms rise too, from 23 to 40. The curves have not moved.", draw(g, p) { const x = X0 - 0.5 * g.seg(p, 0.15, 0.8); base(g); curve(g, D, "s1", 1, x); curve(g, 0, "ink2", 1, x); crit(g, x); g.box(g.W - 158, 52, 128, 22, { tone: "s3", r: 11 }); g.text(g.W - 94, 63, "hits " + pc(H(x)), { size: 11.5, bold: true, color: "ink" }); g.box(g.W - 158, 80, 128, 22, { tone: "s8", r: 11 }); g.text(g.W - 94, 91, "false alarms " + pc(F(x)), { size: 11.5, bold: true, color: "ink" }); } },
+    { how: 5, title: "All criteria at once: the ROC", dur: 5, text: "Slide the line from strict to generous and plot the two rates: the point travels along the ROC curve. With better evidence, $d' = 2.5$, the whole curve lies higher.", draw(g, p) { const s = Math.min(g.H - 70, 230), x0 = g.W / 2 - s / 2, y0 = g.H - 44, X = (v) => x0 + s * v, Y = (v) => y0 - s * v, u = g.seg(p, 0, 0.65), v = g.seg(p, 0.7, 1); g.line([[x0, y0 - s], [x0, y0], [x0 + s, y0]], { color: "axis", lw: 1.4 }); g.line([[x0, y0], [x0 + s, y0 - s]], { color: "ink2", lw: 1, dash: [4, 4] });
+      const roc = (d, t1) => { const q = []; for (let t = 5.5; t >= t1; t -= 0.05) q.push([X(1 - L.normCdf(t, 0, 1)), Y(1 - L.normCdf(t, d, 1))]); return q; }; const t = 4.5 - 6 * u; g.line(roc(D, t), { color: "s1", lw: 2.6 }); g.dot(X(F(t)), Y(H(t)), 6, { tone: "s1" }); if (v > 0) g.line(roc(2.5, -2), { color: g.a("s3", v), lw: 2.4 });
+      g.text(x0 + s / 2, y0 + 16, "false alarm rate →", { size: 11.5, color: "ink2" }); g.text(x0 - 10, y0 - s / 2, "hit rate ↑", { size: 11.5, color: "ink2", align: "right" }); g.text(X(0.4), Y(0.62), "d′ = 1.5", { size: 12, bold: true, color: "s1", align: "left", alpha: u }); g.text(x0 + s + 8, Y(0.97), "d′ = 2.5", { size: 12, bold: true, color: "s3", align: "left", alpha: v }); g.text(X(0.62), Y(0.46), "guessing", { size: 11, color: "ink2", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch a yes-or-no decision being made", steps, height: (w) => Math.max(280, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

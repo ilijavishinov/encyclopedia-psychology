@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operant conditioning and shaping</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>.ops{border-collapse:collapse;width:100%;font-size:.93em;margin:.8em 0}.ops th,.ops td{border:1px solid var(--border);padding:.5em .6em;text-align:left;vertical-align:top}.ops th{background:var(--soft)}</style>
+</head>
+<body data-topic="shaping-reinforcement">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You want a pigeon to turn a full circle. Waiting for it to happen and then giving food would take forever: the bird never does it. So you play the children's game "warmer, colder". Any small turn to the left earns a grain. Soon the bird makes small turns all the time, now and then a slightly bigger one. From now on only the bigger ones pay. The habit shifts, and you raise the bar again. After a while the pigeon spins on the spot, a behaviour that did not exist before. This is <b>shaping</b>. It rests on a simple rule, <b>operant conditioning</b>: what is followed by something good is done more often, and what no longer pays fades away. The trainer's art lies in the size of the steps.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Behaviour varies. The bird turns a little more, a little less, or does something else.</li>
+    <li>A consequence follows quickly: food for a turn that is big enough, nothing for the others.</li>
+    <li>Rewarded behaviour becomes more frequent, and the typical turn moves towards the rewarded ones.</li>
+    <li>Raise the criterion a little, so that the best of the current turns still pay.</li>
+    <li>Repeat until the target is reached: successive approximation.</li>
+    <li>If the step is too big, nothing pays any more. The behaviour fades: extinction. The remedy is to go back a step.</li>
+  </ol>
+</div>
+<h2>From puzzle boxes to a flour mill</h2>
+<p>Around 1900 Edward Thorndike showed that cats escape from a puzzle box faster and faster, because actions with satisfying results are repeated; he later called this the law of effect. B. F. Skinner turned this into a precise laboratory science. In his book of 1938 he described rats that press a lever for food in a closed chamber while a pen records every press. He called such behaviour <b>operant</b>, because it operates on the world, in contrast to the reflexes of <a href="../../06-learning/classical-conditioning/index.html">classical conditioning</a>. Shaping by hand came later: in 1943, on the top floor of a flour mill in Minneapolis, Skinner and two co-workers waited for a decision on a wartime project and tried to teach a pigeon to bowl. Waiting for a complete swipe at the ball led nowhere. When they rewarded any movement towards the ball and then better and better ones, it worked within minutes. Animal trainers, speech therapists and sports coaches use the method today.</p>
+<p>Consequences come in four kinds. "Positive" and "negative" do not mean good and bad. They mean that something is <i>added</i> or <i>taken away</i>:</p>
+<table class="ops"><tr><th></th><th>Something is added (positive)</th><th>Something is taken away (negative)</th></tr>
+<tr><th>Behaviour becomes more frequent: reinforcement</th><td><b>Positive reinforcement.</b> The dog sits and gets a treat.</td><td><b>Negative reinforcement.</b> You fasten the seat belt and the beeping stops.</td></tr>
+<tr><th>Behaviour becomes less frequent: punishment</th><td><b>Positive punishment.</b> You touch a hot stove and it hurts.</td><td><b>Negative punishment.</b> A driver speeds and loses the licence.</td></tr></table>
+$$ P(\text{reward}) = r\,\Bigl[1 - \Phi\!\Bigl(\frac{c - \mu}{\sigma}\Bigr)\Bigr] $$
+<span class="fx"><b>In words:</b> how often a turn pays. The turns vary around a typical size; only those beyond the criterion count, and of these a share $r$ is rewarded. If the criterion is one spread above the typical turn, 16 % of the turns qualify; two spreads, 2 %; three spreads, about 1 in 740. A step that is a little too large does not make learning a little slower: it cuts off the rewards.<span class="sym">$\mu, \sigma$ — average and spread of the turns (degrees); $c$ — criterion (degrees); $r$ — share of qualifying turns that are rewarded; $\Phi$ — cumulative normal distribution</span></span>
+$$ \mu \leftarrow \mu + \alpha\, e^{-D/\tau}\,(x - \mu) $$
+<span class="fx"><b>In words:</b> the learning rule of the simulated bird. After a reward the typical turn moves part of the way towards the turn that was rewarded. The later the reward comes, the smaller the move, because by then the bird is already doing something else, and that is strengthened instead.<span class="sym">$x$ — the rewarded turn (degrees); $\alpha$ — learning rate, 0.3 in the lab; $D$ — delay of the reward (seconds); $\tau$ — how fast the effect fades with delay, 4 seconds in the lab</span></span>
+<h2>What holds up, and how well</h2>
+<ul>
+  <li><b>That consequences change behaviour is among the best-replicated findings in psychology</b>, in many species and usually shown in every single animal by switching the reward on and off, not only in group averages.</li>
+  <li><b>It works for hard problems too, while it lasts.</b> In <i>contingency management</i>, people in treatment for addiction receive vouchers or prizes for drug-free tests. A meta-analysis found an effect of $d = 0.42$ (Michael Prendergast and colleagues, 2006). For prizes, another found 0.46 at the end of treatment, 0.33 within three months and no detectable effect after six months (Lois Benishek and colleagues, 2014). When the consequence stops, extinction is a risk.</li>
+  <li><b>Physical punishment of children is linked with harm.</b> A meta-analysis with data on about 160,000 children (Elizabeth Gershoff and Andrew Grogan-Kaylor, 2016) found that spanking goes with <i>worse</i> outcomes such as aggression and mental health problems, on average $d = 0.33$. Most of these studies are correlational, so cause and effect are not fully separated, but there was no evidence of a benefit.</li>
+  <li><b>Biology sets limits.</b> Keller and Marian Breland, students of Skinner who trained animals for shows, reported in 1961 that raccoons taught to put coins into a box began to rub them instead, and pigs rooted them along the ground. Food-related instincts pushed the trained behaviour aside.</li>
+  <li><b>A famous story had to be corrected.</b> In 1948 Skinner fed eight hungry pigeons every 15 seconds, whatever they did. Six developed odd rituals, which he called superstition: accidental rewards. Later studies that watched more closely (John Staddon and Virginia Simmelhag, 1971) found that much of it was typical food-seeking behaviour of pigeons.</li>
+</ul>
+<div class="callout"><b>Ethics</b>Skinner's pigeons were kept hungry, in the 1948 study at 75 % of their normal weight, to make food effective; today such restrictions need approval and must be justified. With people the questions are sharper: who decides which behaviour is wanted, and did the person agree? Programmes in institutions have used pain or withheld food and other basics. Modern professional standards demand consent, goals chosen with the person, and reinforcement before punishment.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Negative reinforcement is punishment."</b> It is the opposite: it makes behaviour <i>more</i> frequent by taking something unpleasant away. Leaving a frightening party brings relief, and the leaving is strengthened.</li>
+  <li><b>"A reward is whatever I think is nice."</b> A reinforcer is defined by its effect. If the behaviour does not increase, it was not one.</li>
+  <li><b>"Punishment teaches what to do."</b> At best it teaches what not to do here and now, often together with fear.</li>
+</ul></div>
+<p><b>About the model.</b> The pigeon is <b>simulated</b>. At every moment it makes a turn with a probability called its tendency (60 % at the start) or does something else. Its turns vary around a typical size of 0 degrees at first, with a spread of 25 degrees; negative values mean the other way. A reward raises the tendency and moves the typical turn, an unrewarded turn lowers the tendency by 2 % and makes the behaviour a little more variable, up to a spread of 45 degrees, as is seen in real extinction. The automatic trainer raises the criterion by one step after four of the last five turns were good enough. Below a tendency of 5 % we call the behaviour extinct. All these numbers were chosen for illustration, so trust the pattern, not the exact counts. In the lowest plot each point stands for 60 simulated pigeons with up to 1,500 moments each.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (steps of 30 degrees): the pigeon reaches the full circle after 147 moments and 57 rewards. Press "Another pigeon" to see how much this varies.</li>
+  <li>Set the step to 120 degrees: this pigeon never makes a turn of that size, no food comes, and the behaviour dies out. In the lowest plot only 6 of 60 pigeons succeed. With steps of 10 degrees all succeed, but the typical (median) pigeon needs 236 moments instead of 167.</li>
+  <li>Delay the food by 2 seconds: with steps of 30 degrees the typical time doubles from 167 to 351 moments. At 5 seconds only 36 of 60 pigeons get there, at 10 seconds none.</li>
+  <li>Reward only 30 % of the good turns: 53 of 60 pigeons still succeed with steps of 30 degrees, but only 23 with steps of 60. Rare rewards need small steps.</li>
+  <li>Choose "I am the trainer" and press ▶: click "Food!" right after a turn you like. Ask for a little more each time.</li>
+</ul></div>
+<div class="refs">References: E. L. Thorndike, "Animal intelligence: an experimental study of the associative processes in animals", Psychological Review Monograph Supplements 2(4) (1898); B. F. Skinner, "The Behavior of Organisms" (Appleton-Century, 1938); B. F. Skinner, "'Superstition' in the pigeon", Journal of Experimental Psychology 38, 168–172 (1948); G. B. Peterson, "A day of great illumination: B. F. Skinner's discovery of shaping", Journal of the Experimental Analysis of Behavior 82, 317–328 (2004); K. Breland and M. Breland, "The misbehavior of organisms", American Psychologist 16, 681–684 (1961); J. E. R. Staddon and V. L. Simmelhag, "The 'superstition' experiment: a reexamination of its implications for the principles of adaptive behavior", Psychological Review 78, 3–43 (1971); G. Galbicka, "Shaping in the 21st century: moving percentile schedules into applied settings", Journal of Applied Behavior Analysis 27, 739–760 (1994); M. Prendergast, D. Podus, J. Finney, L. Greenwell and J. Roll, "Contingency management for treatment of substance use disorders: a meta-analysis", Addiction 101, 1546–1560 (2006); L. A. Benishek and others, "Prize-based contingency management for the treatment of substance abusers: a meta-analysis", Addiction 109, 1426–1436 (2014); E. T. Gershoff and A. Grogan-Kaylor, "Spanking and child outcomes: old controversies and new meta-analyses", Journal of Family Psychology 30, 453–469 (2016).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const GOAL = 360, SD0 = 25, SD1 = 45, AL = 0.3, TAUD = 4, MAXN = 1500, NB = 60, STEPS = [10, 20, 30, 45, 60, 90, 120, 180, 360];
+let S = null, seed = 1, sweep = [], swKey = "", turn = { from: 0, to: 0, t: 1 }, wait = 0, tEnd = 0, clock = 0;
+const P = new L.Plot("#c", { height: 170, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [0, 300], ylim: [-60, 460], pad: { l: 50, b: 32, r: 42, t: 10 } });
+const P3 = new L.Plot("#c3", { height: 165, xlim: [-0.5, 8.5], ylim: [0, 1.08], pad: { l: 50, b: 32, r: 12, t: 24 } });
+const ui = L.controls("#ctl", {
+  who: { type: "select", label: "trainer", options: { auto: "automatic rule", me: "I am the trainer" }, value: "auto" },
+  step: { label: "step size of the criterion", min: 10, max: 360, step: 10, value: 30, fmt: (v) => v + "°" },
+  r: { label: "good turns that are rewarded", min: 10, max: 100, step: 5, value: 100, fmt: (v) => v + " %" },
+  D: { label: "delay of the food", min: 0, max: 10, step: 0.5, value: 0, fmt: (v) => v + " s" },
+  btns: { type: "buttons", items: [{ label: "▶ Train", primary: true, id: "play" }, { label: "Food!", id: "food", onClick: () => feed() }, { label: "Another pigeon", onClick: () => { seed++; start(); if (ui.v.who === "auto") finish(); draw(); } }] },
+}, () => { if (loop.running) ui.els.play.click(); start(); if (ui.v.who === "auto") finish(); draw(); });
+const fresh = (sd, step) => ({ R: L.Random(sd), mu: 0, sd: SD0, w: 0.6, crit: Math.min(GOAL, step), last: [], n: 0, food: 0, log: null, done: 0, x: null, paid: false, best: 0 });
+function reward(s, x, D) { const g = Math.exp(-D / TAUD); s.w += 0.1 * g * (1 - s.w) - 0.05 * (1 - g) * s.w; s.mu += AL * g * (x - s.mu); s.sd += 0.3 * (SD0 - s.sd); s.food++; s.paid = true; }
+const noReward = (s) => { s.w *= 0.98; s.sd = Math.min(SD1, s.sd * 1.03); };
+function moment(s, o) { // one moment of the bird under the automatic trainer; returns true when it is over
+  s.n++; s.paid = false; s.x = s.R.u() < s.w ? s.mu + s.sd * s.R.n() : null; const c = s.crit;
+  if (s.x != null) { const good = s.x >= s.crit; if (good && s.R.u() < o.r) reward(s, s.x, o.D); else noReward(s); s.last.push(good ? 1 : 0); if (s.last.length > 5) s.last.shift();
+    if (s.last.length === 5 && L.sum(s.last) >= 4) { if (s.crit >= GOAL) s.done = 1; else { s.crit = Math.min(GOAL, s.crit + o.step); s.last = []; } } }
+  if (s.w < 0.05 && !s.done) s.done = -1; if (!s.done && s.n >= MAXN) s.done = -2; if (s.log) s.log.push({ x: s.x, c, w: s.w, paid: s.paid }); return s.done !== 0; }
+const opt = () => ({ step: ui.v.step, r: ui.v.r / 100, D: ui.v.D });
+function start() { S = fresh(900 + seed, ui.v.step); S.log = []; S.me = ui.v.who === "me"; turn = { from: 0, to: 0, t: 1 }; wait = 0; }
+function finish() { const o = opt(); while (!moment(S, o)); turn = { from: 0, to: lastX(), t: 1 }; }
+const lastX = () => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].x != null) return S.log[i].x; return 0; };
+// the reader as trainer: the bird makes one turn every 1.6 s, and food strengthens the last turn, weaker the later it comes
+function myMoment() { if (S.x != null && !S.paid) noReward(S); S.n++; S.paid = false; S.x = S.R.u() < Math.max(0.12, S.w) ? S.mu + S.sd * S.R.n() : null; S.log.push({ x: S.x, c: null, w: S.w, paid: false }); if (S.x != null) { turn = { from: 0, to: S.x, t: 0 }; S.best = Math.max(S.best, S.x); } }
+function feed() { if (!S.me) { ui.set("who", "me", false); start(); S.note = "Press ▶ to let the bird move, then reward turns you like."; draw(); return; } if (!S.log.length || S.paid) return; const e = S.log[S.log.length - 1], late = Math.max(0, clock - tEnd) + ui.v.D; if (S.x == null) { S.w = Math.max(0.05, S.w * 0.95); S.food++; S.paid = true; e.paid = true; S.note = "That rewarded something else, not a turn."; } else { reward(S, S.x, late); e.paid = true; S.note = "Food " + late.toFixed(1) + " s after a turn of " + Math.round(S.x) + "°."; } draw(); }
+function runSweep() { const k = ui.v.r + "|" + ui.v.D; if (k === swKey) return; swKey = k; sweep = STEPS.map((step, i) => { let ok = 0; const ns = []; for (let b = 0; b < NB; b++) { const s = fresh(5000 + 97 * i + b, step), o = { step, r: ui.v.r / 100, D: ui.v.D }; while (!moment(s, o)); if (s.done === 1) { ok++; ns.push(s.n); } } ns.sort((a, b) => a - b); return { step, ok, n: ns.length ? L.quantile(ns, 0.5) : NaN }; }); }
+function bird(cx, cy, s, a, wing) { const c = P.ctx; c.save(); c.translate(cx, cy); c.rotate(a); c.lineWidth = 1.6; c.strokeStyle = L.col("ink"); const el = (x, y, rx, ry, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); c.stroke(); };
+  c.fillStyle = L.col("neutral"); c.beginPath(); c.moveTo(-6 * s, 12 * s); c.lineTo(-9 * s, 30 * s); c.lineTo(9 * s, 30 * s); c.lineTo(6 * s, 12 * s); c.closePath(); c.fill(); c.stroke(); el(0, 0, 12 * s, 19 * s, L.col("neutral")); el(0, -19 * s, 7 * s, 8 * s, L.col("s7")); c.fillStyle = L.col("s4"); c.beginPath(); c.moveTo(-3 * s, -26 * s); c.lineTo(0, -34 * s); c.lineTo(3 * s, -26 * s); c.closePath(); c.fill(); c.restore(); }
+function stage() {
+  P.clear(); const W = P.W, H = P.H, c = P.ctx, cx = Math.min(W * 0.24, 120), cy = H / 2, a = L.lerp(turn.from, turn.to, L.clamp(turn.t, 0, 1)), rad = (d) => -d * Math.PI / 180, t = (s, y, o) => P.text(s, cx * 2 + 14, y, Object.assign({ px: true, size: 12.5, halo: false, color: L.col("ink") }, o));
+  P.rect(0, 0, 1, 1, { fill: L.col("neutral"), alpha: 0.18 }); c.strokeStyle = L.col("s1"); c.lineWidth = 4; c.beginPath(); const n = 80; for (let i = 0; i <= n; i++) { const q = a * i / n, r = 58 + 0.03 * Math.abs(q), th = rad(q) - Math.PI / 2; c.lineTo(cx + r * Math.cos(th), cy + r * Math.sin(th)); } c.stroke();
+  bird(cx, cy, 1.15, rad(a)); const e = S.log[S.log.length - 1];
+  t(!S.log.length ? "The pigeon is waiting." : e.x == null ? "Something else: pecking, looking around" : "Turn of " + Math.round(e.x) + "°", 28, { weight: 700, size: 14 });
+  t(e && e.paid ? "● food" : "○ no food", 52, { weight: 600, color: L.col(e && e.paid ? "s6" : "ink2") });
+  if (S.me) { t("Goal: a full circle, 360°. Best turn so far: " + Math.round(S.best) + "°", 82, {}); t(S.note || "Click \"Food!\" right after a turn you like.", 104, { color: L.col("ink2") }); t("Food given: " + S.food, 126, { color: L.col("ink2") }); }
+  else { t("Criterion now: " + S.crit + "° of 360°", 82, {}); t(S.done === 1 ? "The full circle is learned." : S.done === -1 ? "The behaviour has died out: extinction." : S.done === -2 ? "Not finished after 1,500 moments." : "Training …", 104, { weight: 600 }); t("Moments: " + S.n + ", food: " + S.food, 126, { color: L.col("ink2") }); }
+}
+function draw() {
+  stage(); runSweep(); const N = Math.max(60, S.log.length * 1.03), Y1 = 470, wy = (w) => -60 + (Y1 + 60) * w; P2.setLimits([0, N], [-60, Y1]);
+  P2.clear().axes({ xlabel: "moment", ylabel: "size of the turn (°)", yticks: [0, 90, 180, 270, 360, 450] }); P2.hline(GOAL, { color: L.col("s3"), width: 1.6, dash: [6, 4] });
+  if (!S.me) { const pts = []; S.log.forEach((e, i) => { if (!i || e.c !== S.log[i - 1].c) { if (i) pts.push([i, S.log[i - 1].c]); pts.push([i, e.c]); } }); if (pts.length) { pts.push([S.log.length, S.log[S.log.length - 1].c]); P2.polyline(pts, { color: L.col("s7"), width: 2.2 }); } }
+  const no = [], yes = []; S.log.forEach((e, i) => { if (e.x != null) (e.paid ? yes : no).push([i + 0.5, L.clamp(e.x, -58, Y1 - 4)]); }); P2.points(no, { r: 2, color: L.col("ink2"), ring: false, alpha: 0.45 }); P2.points(yes, { r: 2.8, color: L.col("s2"), ring: false, alpha: 0.9 });
+  if (S.log.length > 1) P2.line(S.log.map((e, i) => i + 0.5), S.log.map((e) => wy(e.w)), { color: L.col("s1"), width: 1.8 }); [0, 0.5, 1].forEach((w) => P2.text(Math.round(100 * w) + " %", P2.W - 38, P2.Y(wy(w)) + (w === 1 ? 6 : 0), { px: true, size: 10.5, baseline: "middle", halo: false, color: L.col("s1") }));
+  P3.clear().axes({ xlabel: "step size (°)", ylabel: "pigeons that succeed", xticks: L.range(9), xfmt: (v) => STEPS[v] ?? "", yticks: [0, 0.5, 1], yfmt: (v) => Math.round(100 * v) + " %", grid: true });
+  sweep.forEach((q, i) => { P3.bars([i], [q.ok / NB], 0.62, { color: L.col(q.step === ui.v.step ? "s2" : "s1") }); P3.text(isFinite(q.n) ? Math.round(q.n) + "" : "–", i, Math.max(q.ok / NB, 0.02), { size: 11, weight: 600, align: "center", dy: -9, color: L.col("ink") }); }); P3.text("number above the bar: typical (median) moments needed", P3.pl, 9, { px: true, size: 11, halo: false, color: L.col("ink2") });
+  L.readout("#ro", { "tendency to turn": L.pct(S.w, 0), "typical turn": Math.round(S.mu) + "°", "criterion": S.me ? "yours" : S.crit + "°", "food given": S.food, "moments": S.n, "result": S.me ? (S.mu >= 340 ? "full circle" : "in training") : S.done === 1 ? "learned" : S.done === -1 ? "extinct" : S.done === -2 ? "not finished" : "in training" });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "rewarded turn", color: L.col("s2"), kind: "dot" }, { label: "turn without food", color: L.col("ink2"), kind: "dot" }, { label: "criterion", color: L.col("s7"), kind: "line" }, { label: "tendency to turn (right scale)", color: L.col("s1"), kind: "line" }, { label: "goal: full circle", color: L.col("s3"), kind: "dash" }]);
+const loop = L.loop((dt) => { clock += dt;
+  if (S.me) { if (S.x != null && turn.t < 1) { turn.t += dt / 0.5; tEnd = clock; } wait -= dt; if (wait <= 0) { myMoment(); wait = 1.6; } draw(); return; }
+  if (S.done) { start(); } wait -= dt; let k = 0; while (wait <= 0 && k < 6 && !S.done) { moment(S, opt()); if (S.x != null) turn = { from: 0, to: S.x, t: 1 }; wait += 0.022; k++; } if (wait < -0.2) wait = 0; draw(); if (S.done) return false; });
+L.playButton(ui.els.play, loop, ["▶ Train", "⏸ Pause"]);
+function init() { seed = 1; start(); finish(); }
+
+// mechanism flow: steps of 30 degrees, spread 25 degrees
+(() => {
+  const SDV = 25, tail = (c, m) => 1 - L.normCdf((c - m) / SDV, 0, 1), pc = (v) => (v < 0.01 ? "under 1 %" : Math.round(100 * v) + " %");
+  const geo = (g) => { const x0 = 40, x1 = g.W - 40, y0 = g.H - 44; return { x0, x1, y0, X: (d) => x0 + (x1 - x0) * (d + 80) / 480, Y: (v) => y0 - (g.H - 120) * v }; };
+  const hill = (g, m, h, crit, a = 1) => { const { X, Y, x0, x1, y0 } = geo(g), f = (d) => h * Math.exp(-((d - m) ** 2) / (2 * SDV * SDV)), pts = [], q = []; for (let d = -80; d <= 400; d += 4) pts.push([X(d), Y(f(d))]); if (crit != null) { q.push([X(crit), y0]); for (let d = crit; d <= Math.min(400, Math.max(crit, m + 110)); d += 2) q.push([X(d), Y(f(d))]); q.push([q[q.length - 1][0], y0]); g.line(q, { fill: g.a("s2", 0.55 * a), color: g.a("axis", 0), close: true, lw: 0.1 }); }
+    g.line([[x0, y0], [x1, y0]], { color: "axis", lw: 1.3 }); [0, 90, 180, 270, 360].forEach((d) => g.text(X(d), y0 + 14, d + "°", { size: 11, color: "ink2" })); g.text(X(135), y0 + 32, "size of the turn", { size: 11, color: "ink2" }); g.line(pts, { color: g.a("s1", a), lw: 2.4 }); };
+  const line = (g, c, t, col = "s7", yt = 40) => { const { X, y0 } = geo(g); g.line([[X(c), y0], [X(c), yt]], { color: col, lw: 2.2 }); g.text(X(c) + 6, yt + 4, t, { size: 12, bold: true, color: col, align: "left" }); };
+  const goal = (g) => { const { X, y0 } = geo(g); g.line([[X(360), y0], [X(360), 30]], { color: "s3", lw: 1.8, dash: [6, 4] }); g.text(X(360), 20, "goal", { size: 12, bold: true, color: "s3" }); };
+  const R = L.Random(8), xs = L.range(16).map(() => L.clamp(SDV * R.n(), -60, 62)), xs2 = xs.slice().sort((a, b) => a - b); xs2[15] = 41; xs2[14] = 34;
+  const steps = [
+    { how: 0, title: "Behaviour varies", dur: 4, text: "At first the pigeon turns around 0 degrees, sometimes a bit more to one side, with a spread of 25 degrees. The full circle, 360 degrees, never happens.", draw(g, p) { const { X, y0 } = geo(g); goal(g); hill(g, 0, 0.8, null, g.seg(p, 0.5, 1)); xs2.forEach((x, i) => { const u = g.seg(p, ((i * 7) % 16) * 0.04, ((i * 7) % 16) * 0.04 + 0.2); g.dot(X(x), y0 - 8, 4.5, { tone: "s1", alpha: u }); }); } },
+    { how: 1, title: "Some turns pay", dur: 4.5, text: "The trainer sets the criterion at 30 degrees. " + pc(tail(30, 0)) + " of the turns are that big: for these, food comes at once. All others bring nothing.", draw(g, p) { const { X, y0 } = geo(g); goal(g); hill(g, 0, 0.8, 30); line(g, 30, "criterion 30°"); xs2.forEach((x, i) => { const good = x >= 30, u = g.seg(p, 0.3 + (good ? 0.15 * (i - 13) : 0), 0.6 + (good ? 0.15 * (i - 13) : 0)); g.dot(X(x), y0 - 8, good ? 5.5 : 4.5, { tone: good ? "s2" : "ink2", alpha: good ? 1 : 1 - 0.6 * u }); if (good) g.text(X(x) + (i === 14 ? 30 : 22), y0 - (i === 14 ? 20 : 40) - 10 * u, "food", { size: 11, bold: true, color: "s2", alpha: u }); }); } },
+    { how: 2, title: "The habit moves", dur: 4.5, text: "Rewarded turns are repeated. The typical turn moves from 0 to about 45 degrees, and the bird turns more often: the hill grows. Now " + pc(tail(30, 45)) + " of the turns pay.", draw(g, p) { const u = g.seg(p, 0.1, 0.85); goal(g); hill(g, 45 * u, 0.8 + 0.2 * u, 30); line(g, 30, "criterion 30°"); } },
+    { how: 3, title: "Raise the bar", dur: 4, text: "The criterion goes up by one step, to 60 degrees. The larger ones of the present turns, " + pc(tail(60, 45)) + ", still pay. That is enough to keep the bird trying.", draw(g, p) { const u = g.seg(p, 0.1, 0.8); goal(g); hill(g, 45, 1, 30 + 30 * u); line(g, 30 + 30 * u, "criterion " + Math.round(30 + 30 * u) + "°"); } },
+    { how: 4, title: "Step by step to the goal", dur: 6, text: "The same again and again: the hill follows the bar, the bar moves on. After twelve steps of 30 degrees the criterion has reached the full circle.", draw(g, p) { const u = p * 0.999 * 10.5, k = Math.floor(u), f = g.ease(Math.min(1, (u - k) * 1.2)), c = Math.min(360, 60 + 30 * k + (k < 10 ? 30 * g.ease(Math.max(0, (u - k) * 2 - 1)) : 0)), m = Math.min(360, 45 + 30 * (k + f)); goal(g); hill(g, m, 1, c); line(g, c, "criterion " + Math.round(c) + "°", "s7", 46); } },
+    { how: 5, title: "Too big a step", dur: 5, text: "Suppose the bar jumps from 30 to 150 degrees while the typical turn is 45. That is more than four spreads away: practically no turn pays, and the behaviour fades. Go back a step.", draw(g, p) { const u = g.seg(p, 0.05, 0.3), v = g.seg(p, 0.35, 1), c = 30 + 120 * u; goal(g); hill(g, 45, 1 - 0.82 * v, c); line(g, c, "criterion " + Math.round(c) + "°"); if (v > 0.2) g.text(geo(g).X(255), g.H * 0.45, "no food, less turning", { size: 12.5, bold: true, color: "s8", alpha: v }); } },
+  ];
+  L.flow({ title: "Watch a pigeon being shaped", steps, height: (w) => Math.max(250, Math.min(300, w * 0.46)) });
+})();
+init(); draw();
+</script>
+</body></html>

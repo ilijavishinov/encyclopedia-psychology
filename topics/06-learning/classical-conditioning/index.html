@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical conditioning</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="classical-conditioning">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>You hear the crackle of a crisp packet and your mouth waters, although a sound contains nothing to eat. A certain ringtone makes your stomach tighten, because it once was your alarm for work. A signal that comes shortly before something important takes on some of its power. This is <b>classical conditioning</b>: the body learns what announces what, and gets ready in advance. If the crackle keeps coming without crisps, the response fades. But it is not wiped out. After a rest it comes back by itself, weaker, as if the old lesson had only been covered by a newer one.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Before learning, food makes a dog salivate without any training. A tone does not; the dog only pricks up its ears.</li>
+    <li>Pair them: tone first, food a moment later, again and again.</li>
+    <li>Acquisition: the tone alone now brings saliva. Progress is large at first and then levels off.</li>
+    <li>Extinction: play the tone without food, and the response fades. A new, inhibiting lesson grows over the old one.</li>
+    <li>Spontaneous recovery: after a rest the new lesson has faded more than the old one, and part of the response is back.</li>
+    <li>Generalisation and discrimination: similar tones work too, less so the more they differ, unless the dog learns that only one of them means food.</li>
+  </ol>
+</div>
+<h2>A discovery in a digestion laboratory</h2>
+<p>Ivan Pavlov was a physiologist in Saint Petersburg who studied digestion; his Nobel Prize of 1904 was for that. His dogs had small surgical openings through which saliva or stomach juice could be collected and measured. The laboratory noticed that the juices often began to flow before any food arrived, at the mere sight of it. Instead of treating this as a nuisance, Pavlov made it his main subject for three decades. The first systematic experiments were done by his co-workers Sigizmund Vul'fson and Anton Snarskii. The famous bell was a rarity: according to the historian Daniel Todes, Pavlov mostly used a metronome, a harmonium, a buzzer or electric shock, because he needed signals he could control exactly.</p>
+<p>The names are a little stiff but useful. Food is the <b>unconditioned stimulus</b> and salivating to it the <b>unconditioned response</b>: no learning needed. The tone is the <b>conditioned stimulus</b>, and salivating to the tone is the <b>conditioned response</b>.</p>
+$$ \Delta V = \alpha\,(\lambda - V) $$
+<span class="fx"><b>In words:</b> each pairing closes a fixed share of the gap between what the tone already predicts and what the food is worth. At first the gap is wide and the steps are large; near the top hardly anything is left to learn. This is why the curve rises fast and then flattens. Stronger food raises the ceiling. This is the learning rule of Robert Rescorla and Allan Wagner (1972), written here for a single signal; with several signals, $V$ is the sum of what all of them predict, so a signal that adds no new information learns little.<span class="sym">$\Delta V$ — change of the learned strength in one trial; $V$ — strength of the signal so far; $\lambda$ — ceiling set by the food, 0 if no food comes; $\alpha$ — learning rate, 0.25 per pairing in the lab</span></span>
+$$ V(t) = E - I\,\bigl[\,r + (1 - r)\,e^{-t/\tau}\bigr] $$
+<span class="fx"><b>In words:</b> the lab's simple picture of spontaneous recovery. The old lesson $E$ stays. The inhibiting lesson $I$ partly fades during a rest, so the difference grows again. The equation is an illustration of the idea that extinction covers instead of deletes. It is not an established law.<span class="sym">$E$ — excitation from the pairings; $I$ — inhibition from extinction; $t$ — rest (hours); $\tau$ — fading time, 12 hours in the lab; $r$ — share of inhibition that stays, 0.4</span></span>
+<h2>What holds up, and how well</h2>
+<ul>
+  <li><b>The basic phenomena are very well replicated.</b> Acquisition, extinction, spontaneous recovery, generalisation and discrimination have been found for over a century, in animals from sea slugs to humans, with salivation, eye blinks, heart rate and fear. In a demonstration reported by Pavlov, a metronome had been repeated without food until the dog gave only 3 drops of saliva. After 23 minutes of rest it gave 6.</li>
+  <li><b>Extinction does not delete.</b> The response returns after a rest, in a new place (renewal) or after an unannounced encounter with the food or shock (reinstatement). Whether extinction soon after learning erases more is disputed; results conflict.</li>
+  <li><b>Pairing is not enough; the signal must carry information.</b> Robert Rescorla (1968) gave rats the same number of tones with shocks, but for some rats the shocks were just as likely without the tone. Those rats learned little fear of the tone. What counts is whether the tone makes the event more likely.</li>
+  <li><b>Liking can be conditioned, moderately.</b> When a neutral picture is shown together with pleasant or unpleasant ones, ratings shift by about $d = 0.52$ (a meta-analysis of 214 studies, Wilhelm Hofmann and colleagues, 2010). Effects are larger when people notice the pairings. For a procedure that is meant to work unnoticed, a meta-analysis in a large preregistered replication (Tal Moran and colleagues, 2021) found only $g = 0.20$, and 0.07, no longer reliable, after correction for publication bias.</li>
+  <li><b>It matters for anxiety, but as one part.</b> In a meta-analysis of 44 studies, people with anxiety disorders showed more fear of the <i>safe</i> signal during learning ($d = 0.30$) and more fear of the danger signal during extinction ($d = 0.35$) than others. These are small to moderate differences between groups; they do not say why a particular person is anxious.</li>
+</ul>
+<div class="callout"><b>Ethics of the classic studies</b>Pavlov's results rested on surgery on living dogs. Many died when operations failed. In 1920 John B. Watson and Rosalie Rayner taught a baby of 11 months, "Little Albert", to fear a white rat with seven bursts of loud noise. The fear spread to a rabbit, a dog and a fur coat. The child left the hospital before anyone tried to remove it. One child without a comparison proves little, and no ethics committee would allow the study today.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Conditioning is a blind reflex being glued to a new trigger."</b> Animals learn a relation between events, and the learned response is often a preparation, not a copy of the original one.</li>
+  <li><b>"Extinguished means forgotten."</b> See spontaneous recovery. This is one reason why old fears and cravings can return after a quiet period.</li>
+  <li><b>"Classical conditioning is the same as reward and punishment."</b> Here the food comes whatever the dog does. If the outcome depends on the behaviour, it is <a href="../../06-learning/shaping-reinforcement/index.html">operant conditioning</a>.</li>
+</ul></div>
+<p><b>About the model.</b> The dog is <b>simulated</b>; the response is in per cent of the strongest possible one, not in real drops. Pairings follow the first formula with a learning rate of 0.25, trials without food build inhibition at a rate of 0.2, and a rest works as in the second formula. A small random wobble is added to every trial (standard deviation 3 points). Generalisation comes from overlapping detectors for pitch: a tone half an octave away activates 60 % of what the training tone does. Real learning curves of single animals are more ragged, often with sudden jumps, and the numbers differ widely between species and responses.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults: 12 pairings bring the response to 97 %. Twelve trials without food push it down to 7 %. After 24 hours of rest it stands at 53 % again.</li>
+  <li>Set the rest to 0 hours: nothing recovers. At 48 hours it reaches 60 %, not much more than after 24: part of the new learning lasts.</li>
+  <li>Look at the middle plot during extinction: the green line, the old lesson, does not fall at all. Only the red one grows.</li>
+  <li>Halve the food strength: the curve levels off at half the height, and it takes as many pairings to get there.</li>
+  <li>Choose "two tones": the similar tone of 1,414 Hz, never followed by food, ends at 15 % after 12 pairings instead of 58 %. The strongest response is no longer at the trained 1,000 Hz but a little below it, at about 910 Hz, away from the "no food" tone. Such a peak shift is also seen in animals.</li>
+</ul></div>
+<div class="refs">References: I. P. Pavlov, "Conditioned Reflexes" (translated by G. V. Anrep, Oxford University Press, 1927); D. P. Todes, "Ivan Pavlov: A Russian Life in Science" (Oxford University Press, 2014); J. B. Watson and R. Rayner, "Conditioned emotional reactions", Journal of Experimental Psychology 3, 1–14 (1920); R. A. Rescorla, "Probability of shock in the presence and absence of CS in fear conditioning", Journal of Comparative and Physiological Psychology 66, 1–5 (1968); R. A. Rescorla and A. R. Wagner, "A theory of Pavlovian conditioning: variations in the effectiveness of reinforcement and nonreinforcement", in A. H. Black and W. F. Prokasy (eds.), Classical Conditioning II, 64–99 (Appleton-Century-Crofts, 1972); R. A. Rescorla, "Pavlovian conditioning: it's not what you think it is", American Psychologist 43, 151–160 (1988); M. E. Bouton, "Context and behavioral processes in extinction", Learning &amp; Memory 11, 485–494 (2004); H. M. Hanson, "Effects of discrimination training on stimulus generalization", Journal of Experimental Psychology 58, 321–334 (1959); W. Hofmann, J. De Houwer, M. Perugini, F. Baeyens and G. Crombez, "Evaluative conditioning in humans: a meta-analysis", Psychological Bulletin 136, 390–421 (2010); T. Moran and others, "Incidental attitude formation via the surveillance task: a preregistered replication of the Olson and Fazio (2001) study", Psychological Science 32, 120–131 (2021); P. Duits and others, "Updated meta-analysis of classical fear conditioning in the anxiety disorders", Depression and Anxiety 32, 239–253 (2015).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const AE = 0.25, AI = 0.2, TAU = 12, KEEP = 0.4, WID = 0.35, SIM = 0.5, NTEST = 6, MUS = L.range(33).map((i) => -4 + i * 0.25);
+const act = (s) => { const a = MUS.map((m) => Math.exp(-((s - m) ** 2) / (2 * WID * WID))), n = Math.sqrt(L.sum(a.map((v) => v * v))); return a.map((v) => v / n); };
+const A0 = act(0), A1 = act(SIM); let tr = [], shown = 0, acc = 0, seed = 1, marks = {};
+const P = new L.Plot("#c", { height: 200, xlim: [0, 30], ylim: [0, 1.12], pad: { l: 50, b: 32, r: 10, t: 10 } });
+const P2 = new L.Plot("#c2", { height: 140, xlim: [0, 30], ylim: [0, 1.12], pad: { l: 50, b: 32, r: 10, t: 10 } });
+const P3 = new L.Plot("#c3", { height: 180, xlim: [-1.6, 1.6], ylim: [0, 1.12], pad: { l: 50, b: 32, r: 10, t: 10 } });
+const ui = L.controls("#ctl", {
+  n: { label: "pairings of tone and food", min: 1, max: 30, step: 1, value: 12 },
+  lam: { label: "strength of the food", min: 0.2, max: 1, step: 0.05, value: 1, fmt: (v) => Math.round(100 * v) + " %" },
+  m: { label: "trials without food", min: 0, max: 30, step: 1, value: 12 },
+  rest: { label: "rest before the test", min: 0, max: 48, step: 1, value: 24, fmt: (v) => v + " h" },
+  kind: { type: "select", label: "training", options: { one: "one tone (1,000 Hz)", two: "two tones: 1,414 Hz without food" }, value: "one" },
+  btns: { type: "buttons", items: [{ label: "▶ Train the dog", primary: true, id: "play" }, { label: "Another dog", onClick: () => { seed++; build(); shown = tr.length; draw(); } }] },
+}, () => { build(); shown = tr.length; draw(); });
+const val = (E, I, a) => { let s = 0; for (let j = 0; j < a.length; j++) s += a[j] * (E[j] - I[j]); return s; };
+function build() {
+  const R = L.Random(30 + seed), E = MUS.map(() => 0), I = MUS.map(() => 0), two = ui.v.kind === "two"; tr = [];
+  const learn = (a, lam) => { const e = lam - val(E, I, a); if (e > 0) a.forEach((v, j) => { E[j] += AE * e * v; }); else a.forEach((v, j) => { I[j] -= AI * e * v; }); };
+  const rec = (ph) => { const v = Math.max(0, val(E, I, A0)), w = Math.max(0, val(E, I, A1)); tr.push({ ph, v, w, y: L.clamp(v + 0.03 * R.n(), 0, 1.1), yw: L.clamp(w + 0.03 * R.n(), 0, 1.1), e: E.reduce((s, x, j) => s + x * A0[j], 0), i: I.reduce((s, x, j) => s + x * A0[j], 0), E: E.slice(), I: I.slice() }); };
+  // each entry shows the response at the start of the trial, before what happens in it is learned
+  for (let k = 0; k < ui.v.n; k++) { rec(0); learn(A0, ui.v.lam); if (two) learn(A1, 0); }
+  for (let k = 0; k < ui.v.m; k++) { rec(1); learn(A0, 0); }
+  rec(1); const f = KEEP + (1 - KEEP) * Math.exp(-ui.v.rest / TAU); I.forEach((v, j) => { I[j] = v * f; });
+  for (let k = 0; k < NTEST; k++) { rec(2); if (k < NTEST - 1) learn(A0, 0); }
+  marks = { a: ui.v.n, b: ui.v.n + ui.v.m, peak: tr[ui.v.n].v, end: tr[ui.v.n + ui.v.m].v, back: tr[ui.v.n + ui.v.m + 1].v, simAcq: tr[ui.v.n].w };
+}
+function draw() {
+  const N = tr.length, n = Math.max(1, Math.min(shown, N)), X = (i) => i + (tr[i].ph === 2 ? 1 : 0), two = ui.v.kind === "two", a = marks.a - 0.5, b = marks.b + 0.5, pct = (v) => Math.round(100 * v) + " %";
+  [P, P2].forEach((q, k) => { const top = k ? Math.max(1.12, 1.06 * Math.max(...tr.map((t) => Math.max(t.e, t.i)))) : 1.12; q.setLimits([-0.7, N + 0.7], [0, top]); q.clear().axes({ xlabel: "trial", ylabel: k ? "strength" : "response to the tone", yfmt: pct, yticks: [0, 0.5, 1] });
+    q.rect(-0.7, 0, a, top, { fill: L.col("s3"), alpha: 0.09 }); q.rect(a, 0, b, top, { fill: L.col("s8"), alpha: 0.08 }); q.rect(b, 0, b + 1, top, { fill: L.col("neutral"), alpha: 0.5 }); q.rect(b + 1, 0, N + 0.7, top, { fill: L.col("s4"), alpha: 0.1 }); });
+  const lab = (t, x, room) => { if (P.sx(room) > 58) P.text(t, x, 1.06, { size: 11.5, weight: 600, align: "center", halo: false, color: L.col("ink") }); };
+  lab("with food", (a - 0.7) / 2, a + 0.7); lab("without food", (a + b) / 2, b - a); lab("test", b + 1 + (N + 0.7 - b - 1) / 2, 70); P.text("rest", b + 0.5, 0.5, { size: 11, align: "center", halo: false, color: L.col("ink") });
+  const seg = (q, f, o) => { [0, 1, 2].forEach((ph) => { const ids = L.range(n).filter((i) => (ph === 2 ? tr[i].ph === 2 : tr[i].ph < 2)); if (ph !== 1 && ids.length > 1) q.line(ids.map(X), ids.map((i) => f(tr[i])), o); }); };
+  seg(P, (t) => t.v, { color: L.col("s1"), width: 2.4 }); L.range(n).forEach((i) => P.dot(X(i), tr[i].y, { r: 3.6, color: L.col("s1") }));
+  if (two) { seg(P, (t) => t.w, { color: L.col("s2"), width: 2.2 }); L.range(n).forEach((i) => P.dot(X(i), tr[i].yw, { r: 3, color: L.col("s2") })); }
+  seg(P2, (t) => t.e, { color: L.col("s3"), width: 2.4 }); seg(P2, (t) => t.i, { color: L.col("s8"), width: 2.4 });
+  const cur = tr[n - 1], g = (s, q) => Math.max(0, val(q.E, q.I, act(s))), after = tr[marks.a];
+  P3.clear().axes({ xlabel: "pitch of the test tone (Hz)", ylabel: "response", yfmt: pct, yticks: [0, 0.5, 1], xticks: [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], xfmt: (v) => Math.round(1000 * 2 ** v).toLocaleString("en-US") });
+  P3.vline(0, { color: L.col("s1"), width: 1.2, dash: [4, 3] }); if (two) P3.vline(SIM, { color: L.col("s2"), width: 1.2, dash: [4, 3] });
+  if (n > marks.a) P3.fn((s) => g(s, after), { from: -1.6, to: 1.6, n: 90, color: L.col("ink2"), width: 2, dash: [6, 4] }); P3.fn((s) => g(s, cur), { from: -1.6, to: 1.6, n: 90, color: L.col("s7"), width: 2.6 });
+  L.readout("#ro", { "after the pairings": pct(marks.peak), "after extinction": pct(marks.end), "after the rest": pct(marks.back), "similar tone after the pairings": pct(marks.simAcq), "response now": pct(cur.v), "trial shown": n + " of " + N });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "response to the 1,000 Hz tone", color: L.col("s1"), kind: "line" }, { label: "response to the 1,414 Hz tone", color: L.col("s2"), kind: "line" }, { label: "excitation (old lesson)", color: L.col("s3"), kind: "line" }, { label: "inhibition (new lesson)", color: L.col("s8"), kind: "line" }, { label: "all tones, now", color: L.col("s7"), kind: "line" }, { label: "all tones, after the pairings", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (shown >= tr.length) { shown = 1; acc = 1; } acc += dt * tr.length / 7; shown = Math.min(tr.length, Math.floor(acc)); draw(); if (shown >= tr.length) return false; });
+L.playButton(ui.els.play, loop, ["▶ Train the dog", "⏸ Pause"]);
+function init() { seed = 1; build(); shown = tr.length; }
+
+// mechanism flow: the default run of the lab
+(() => {
+  const V = L.range(13).map((k) => 1 - 0.75 ** k), X = L.range(13).map((k) => V[12] * 0.8 ** k), back = V[12] - (V[12] - X[12]) * (KEEP + (1 - KEEP) * Math.exp(-2)), pc = (v) => Math.round(100 * v) + " %";
+  const dog = (g, x, y, s, o = {}) => { const c = g.ctx; c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 2; c.strokeStyle = g.c("ink"); c.fillStyle = g.a("s4", 0.45); const el = (a, b, rx, ry, r = 0) => { c.beginPath(); c.ellipse(a, b, rx, ry, r, 0, 7); c.fill(); c.stroke(); };
+    el(0, 0, 30, 26); el(-28, 12, 20, 12); c.fillStyle = g.a("s4", 0.75); el(20, o.ears ? -20 : -4, 9, 20, o.ears ? 0.5 : -0.25); c.fillStyle = g.c("ink"); c.beginPath(); c.arc(-46, 8, 5, 0, 7); c.fill(); c.beginPath(); c.arc(-9, -7, 3.2, 0, 7); c.fill(); c.restore(); };
+  const drops = (g, x, y, n, p) => { for (let i = 0; i < n; i++) { const u = (p * 2.2 + i / n) % 1, xx = x - 8 + (i % 3) * 8, yy = y + 34 * u; g.dot(xx, yy, 3.6, { tone: "s1", alpha: 0.95 - 0.6 * u }); } };
+  const tone = (g, x, y, on, p, t = "tone") => { g.box(x - 40, y - 18, 80, 36, { tone: "s7", text: t, alpha: on ? 1 : 0.25 }); if (on) for (let i = 0; i < 3; i++) g.ring(x, y, 30 + ((p * 2 + i / 3) % 1) * 28, { tone: "s7", lw: 1.4 }); };
+  const food = (g, x, y, a, t = "food") => g.box(x - 40, y - 18, 80, 36, { tone: "s3", text: t, alpha: a });
+  const meter = (g, v, t) => { const x = g.W * 0.2, w = g.W * 0.6, y = g.H - 34; g.box(x, y, w, 16, { stroke: "axis", fill: "surface", r: 3 }); g.box(x, y, Math.max(1, w * v), 16, { fill: "s1", stroke: "s1", alpha: 0.65, r: 3 }); g.text(x - 8, y + 8, t || "saliva to the tone", { size: 11.5, align: "right", max: x - 12 }); g.text(x + w + 8, y + 8, pc(v), { size: 12.5, bold: true, align: "left" }); };
+  const scene = (g, p, o) => { const yd = g.H * 0.4, xd = g.W * 0.68, xl = g.W * 0.2; if (o.tone != null) tone(g, xl, g.H * 0.22, o.tone, p, o.tt); if (o.food != null) food(g, xl, g.H * 0.6, o.food, o.ft); if (o.tone) g.arrow(xl + 62, g.H * 0.24, xd - 66, yd - 4, { color: g.a("s7", 0.25 + 0.75 * (o.link || 0)), lw: 1.2 + 5 * (o.link || 0) }); if (o.food > 0.5) g.arrow(xl + 46, g.H * 0.58, xd - 66, yd + 14, { color: "s3", lw: 3.5 }); dog(g, xd, yd, 1.15, o); if (o.n) drops(g, xd - 42, yd + 30, o.n, p); };
+  const steps = [
+    { how: 0, title: "Before learning", dur: 5, text: "Food makes the dog salivate; nobody taught it that. The tone alone only makes it prick up its ears.", draw(g, p) { const f = p < 0.5; scene(g, p, { tone: !f, food: f ? 1 : 0.2, n: f ? 6 : 0, ears: !f }); g.text(g.W * 0.68, g.H * 0.82, f ? "food: saliva flows" : "tone: ears up, no saliva", { size: 12.5, bold: true }); } },
+    { how: 1, title: "Pair them", dur: 5, text: "First the tone, a moment later the food. Then a pause, and the same again. The order matters: a tone that comes after the food announces nothing.", draw(g, p) { const k = Math.min(2, Math.floor(p * 3)), u = Math.min(1, p * 3 - k); scene(g, p, { tone: u < 0.95, food: u > 0.45 ? 1 : 0.2, n: u > 0.5 ? 6 : 0, link: V[k + 1] * 0.8 }); g.text(g.W * 0.68, g.H * 0.82, "pairing " + (k + 1) + ": " + (u > 0.45 ? "tone, then food" : "tone …"), { size: 12.5, bold: true }); } },
+    { how: 2, title: "Acquisition", dur: 5, text: "Each pairing closes a quarter of the gap: 25 % after one, 44 % after two, 97 % after twelve. Now the tone alone makes the mouth water.", draw(g, p) { const k = Math.min(12, Math.round(12 * g.seg(p, 0, 0.85))); scene(g, p, { tone: true, link: V[k], n: Math.round(6 * V[k]) }); g.text(g.W * 0.68, g.H * 0.8, "after " + k + " pairings", { size: 12.5, bold: true }); meter(g, V[k]); } },
+    { how: 3, title: "Extinction", dur: 5, text: "The tone comes, the food does not. After twelve such trials the response is down to 7 %. The old link is still there; a new \"no food\" lesson holds it down.", draw(g, p) { const k = Math.min(12, Math.round(12 * g.seg(p, 0, 0.85))); scene(g, p, { tone: true, food: 0.15, ft: "no food", link: V[12], n: Math.round(6 * X[k]) }); const xm = g.W * 0.44, u = k / 12; g.box(xm - 5, g.H * 0.31 - 24 * u, 10, 48 * u + 1, { fill: "s8", stroke: "s8", alpha: 0.8, r: 2 }); g.text(xm, g.H * 0.31 - 34, "\"no food\"", { size: 11.5, bold: true, color: "s8", alpha: u }); g.text(g.W * 0.68, g.H * 0.8, k + " trials without food", { size: 12.5, bold: true }); meter(g, X[k]); } },
+    { how: 4, title: "Spontaneous recovery", dur: 5, text: "A day of rest, without any tone or food. The newer lesson has lost more than the older one. At the next tone the response is back at 53 %.", draw(g, p) { const u = g.seg(p, 0.05, 0.6), on = p > 0.65, v = on ? back : X[12], xm = g.W * 0.44, h = 1 - 0.52 * u; scene(g, p, { tone: on, link: V[12], n: on ? 3 : 0 }); g.box(xm - 5, g.H * 0.31 - 24 * h, 10, 48 * h, { fill: "s8", stroke: "s8", alpha: 0.85 * h, r: 2 }); g.text(g.W * 0.68, g.H * 0.8, on ? "the tone returns" : "rest: " + Math.round(24 * u) + " hours", { size: 12.5, bold: true }); meter(g, v); } },
+    { how: 5, title: "Which tones work?", dur: 5.5, text: "After the pairings a tone half an octave higher brings 58 % too. If that tone is always presented without food, the dog learns the difference, and the response to it sinks to 15 %.", draw(g, p) { const u = g.seg(p, 0.45, 0.9), x0 = g.W * 0.16, w = g.W * 0.68, y0 = g.H - 46, h = g.H - 96; [["707 Hz", 0.581, 0.654], ["1,000 Hz", 0.968, 0.8647], ["1,414 Hz", 0.581, 0.146]].forEach(([t, a, b], i) => { const x = x0 + w * (i + 0.5) / 3, v = g.seg(p, 0.05, 0.35) * (a + (b - a) * u), t2 = i === 1 ? "s1" : i === 2 ? "s2" : "ink2"; g.box(x - 34, y0 - h * v, 68, h * v, { fill: t2, stroke: t2, alpha: 0.6, r: 3 }); g.text(x, y0 - h * v - 12, pc(v), { size: 12.5, bold: true }); g.text(x, y0 + 14, t, { size: 12, bold: i === 1 }); g.text(x, y0 + 31, i === 1 ? "always with food" : i === 2 ? (u > 0.05 ? "never with food" : "") : "", { size: 11, color: "ink2" }); }); g.line([[x0, y0], [x0 + w, y0]], { color: "axis", lw: 1.2 }); } },
+  ];
+  L.flow({ title: "Watch a tone become a signal for food", steps, height: (w) => Math.max(260, Math.min(310, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

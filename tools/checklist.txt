@@ -49,7 +49,7 @@ Evolution and behaviour | natural selection of behaviour, adaptations, kin selec
 ## Sensation and perception
 Thresholds and psychophysics | absolute thresholds, the psychometric function and Fechner's methods for measuring sensation
 Weber's law, Fechner's law and Stevens' power law | why the just-noticeable difference grows with intensity, and how perceived magnitude grows as a power of physical intensity | weber-fechner-stevens
-Signal detection theory | why detection depends on both sensitivity (d') and a decision criterion, and how hits, misses, false alarms and the ROC curve separate them
+Signal detection theory | why detection depends on both sensitivity (d') and a decision criterion, and how hits, misses, false alarms and the ROC curve separate them | signal-detection
 The eye, rods and cones | how the eye focuses, how rods and cones divide the work, and dark adaptation
 Colour vision | trichromatic cones, opponent channels, afterimages and colour-vision deficiencies
 Lateral inhibition and edges | how neighbouring receptors inhibit one another and exaggerate edges, producing Mach bands and the Hermann grid
@@ -67,7 +67,7 @@ Perception as inference | perception as the brain's best guess combining expecta
 ## Attention, consciousness and sleep
 Reaction time and mental chronometry | how timing responses measures mental steps, from Donders' subtraction method to Hick's law
 Selective attention | why we follow one conversation at a party, early- versus late-selection theories and attenuation
-The Stroop effect and automaticity | how practised processes like reading run automatically and interfere with the task at hand
+The Stroop effect and automaticity | how practised processes like reading run automatically and interfere with the task at hand | stroop-effect
 Visual search and feature integration | why some targets pop out and others need a slow search, and what that says about binding features
 Inattentional and change blindness | how we miss large changes and unexpected objects when attention is elsewhere
 Multitasking and the bottleneck | the psychological refractory period, task-switching costs and why phones and driving do not mix
@@ -81,11 +81,11 @@ Meditation, hypnosis and mind-wandering | what attention training and hypnosis c
 
 ## Learning
 Habituation and sensitisation | the simplest learning: responses fading to a repeated harmless stimulus and growing after a strong one
-Classical conditioning | Pavlov's acquisition, extinction, spontaneous recovery, generalisation and discrimination
+Classical conditioning | Pavlov's acquisition, extinction, spontaneous recovery, generalisation and discrimination | classical-conditioning
 The Rescorla–Wagner model | conditioning as learning from surprise, which explains blocking and overshadowing
 Fear, taste aversion and preparedness | conditioned emotions, Garcia's one-trial taste aversion, and the Little Albert study's ethical problems and thin evidence
 The law of effect | Thorndike's puzzle boxes: behaviour followed by satisfying results is repeated
-Operant conditioning and shaping | reinforcement and punishment, positive and negative, and shaping new behaviour by successive approximation
+Operant conditioning and shaping | reinforcement and punishment, positive and negative, and shaping new behaviour by successive approximation | shaping-reinforcement
 Schedules of reinforcement | fixed and variable ratio and interval schedules, their response patterns and resistance to extinction
 The matching law and choice | animals and people split their behaviour in proportion to the rewards each option gives
 Prediction error and dopamine | dopamine neurons signal the difference between expected and received reward, as temporal-difference learning predicts
@@ -98,7 +98,7 @@ Habits | how repeated actions in stable contexts become automatic, and why "21 d
 ## Memory
 Sensory memory | a brief high-capacity store, shown by Sperling's partial-report method
 Short-term memory and chunking | the limited span of immediate memory (about four chunks, not seven), and how chunking stretches it
-Working memory | Baddeley and Hitch's model with a phonological loop, a visuospatial sketchpad and a central executive
+Working memory | Baddeley and Hitch's model with a phonological loop, a visuospatial sketchpad and a central executive | working-memory
 The serial position effect | why the first and last items in a list are remembered best
 Levels of processing and encoding | deeper, meaning-based processing produces better memory than shallow processing
 The forgetting curve | Ebbinghaus's discovery that forgetting is fast at first and then slows, and how relearning saves time

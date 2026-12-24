@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working memory and the phonological loop</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="working-memory">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Someone tells you a phone number and you have no pen. You repeat it under your breath until you can type it in. If someone interrupts you with a question, the number is gone within seconds. This small, busy workspace is <b>working memory</b>: what you hold in mind while you use it, to dial, calculate, follow a sentence or plan a route. Alan Baddeley and Graham Hitch argued that it is not one box but a team. One member is like a juggler with an inner voice: each word is a ball that falls after about two seconds unless it is caught and thrown again, and saying the word is the throw. Long words take longer to throw, so fewer of them stay in the air. And if your mouth is busy saying "the, the, the", you cannot juggle words at all; then their length no longer matters.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A written word is first said silently by the inner voice; only then does it enter a store for speech sounds. A spoken word goes straight in.</li>
+    <li>That phonological store holds sound traces that fade within about two seconds.</li>
+    <li>Saying the words over and over to yourself, rehearsal, refreshes each trace before it fades. Store and rehearsal together are the phonological loop.</li>
+    <li>Long words take longer to say, so fewer of them are refreshed in time: lists of long words are remembered worse, the word-length effect.</li>
+    <li>Saying "the" over and over, articulatory suppression, keeps the inner voice busy. Written words no longer get into the loop, memory falls back on a small store that does not care how long a word is, and the word-length effect disappears.</li>
+    <li>A central executive directs the loop, a visuospatial sketchpad for images and places, and, since 2000, an episodic buffer that binds them with long-term memory.</li>
+  </ol>
+</div>
+<h2>From one short-term store to a team with parts</h2>
+<p>In the 1960s, memory was often drawn as a chain of boxes: a brief sensory memory, a single <b>short-term memory</b> holding about seven items, and long-term memory behind it (Richard Atkinson and Richard Shiffrin, 1968). The short-term box was the gateway to the long-term one. Two findings did not fit. In 1970 Tim Shallice and Elizabeth Warrington described a man known as K.F. who, after a brain injury, could repeat only about two spoken digits, yet learned new material for the long term normally. If short-term memory were the only gateway, he should not have been able to. At the University of Stirling, Baddeley and Hitch (1974) asked students to keep up to six digits in mind while they reasoned, understood prose or learned word lists. Three digits hardly mattered. Six slowed them down, but did not wreck the main task, as one full store would predict.</p>
+<p>So they proposed <b>working memory</b>: a <b>central executive</b> with limited attention, helped by subsidiary systems that each hold one kind of material. The <b>phonological loop</b> holds speech sounds, the <b>visuospatial sketchpad</b> shapes, colours and locations. Each can be loaded by a second task of its own kind: tapping a spatial pattern disturbs the sketchpad, saying "the" disturbs the loop. In 2000 Baddeley added an <b>episodic buffer</b>, a store that binds sounds, images and meaning into episodes and links them to long-term memory. The phonological loop is the best studied part. Its signature effects are easy to show: similar-sounding letters are confused even when they are seen (Reuben Conrad, 1964: B for V, not B for R), and lists of similar-sounding words such as man, cap, can, map are much harder to repeat in order than lists of words with similar meanings (Baddeley, 1966). The loop is thought to help children learn the sound shapes of new words. Today the model is used to understand reading, mental arithmetic, language learning and the effects of brain injury.</p>
+<h2>A memory measured in seconds</h2>
+<p>George Miller had argued in 1956 that the span of immediate memory is about seven items, "plus or minus two", whatever the items are. In 1975 Baddeley, Neil Thomson and Mary Buchanan showed that the span depends on how long the items take to say. Students heard or read lists of five words of one to five syllables and recalled them in order. People who read faster also recalled more. Across the word sets, the result fitted a straight line:</p>
+$$ S = 0.17 + 1.87\,\mathrm{s} \times R $$
+<span class="fx"><b>In words:</b> memory span grows in step with how many words per second you can say. The slope has the unit of seconds: people recall about as many words as they can read aloud in 1.8 seconds. That is the time a trace survives without being refreshed, if the decay account is right. It turns Miller's limit in items into a limit in time.<span class="sym">$S$ — memory span (words recalled in the right place, out of five-word lists); $R$ — reading rate (words per second)</span></span>
+<p>The lab turns this into a simple simulated participant. It holds as many words as fit into its loop, plus a little, with some chance from list to list:</p>
+$$ \bar{M} = \frac{D}{d} + 0.3 \quad\text{(silent)}, \qquad \bar{M} = 2.0 \quad\text{(saying "the")} $$
+<span class="fx"><b>In words:</b> while it can rehearse, the number of words it holds is the length of its loop divided by the time to say one word. Long words take twice as long, so half as many fit. While its inner voice is busy, the loop is out of action, and it holds 2 words of any length. In each list the number actually held varies around this average with a standard deviation of 1.1 words. Words it does not hold it guesses from the 8 words of the set.<span class="sym">$\bar{M}$ — average number of words held; $D$ — loop length (s), 1.8 s by default; $d$ — time to say one word (s): 0.4 s for short words, 0.8 s for long ones</span></span>
+<h2>What holds up, and how big the effects are</h2>
+<ul>
+  <li><b>The phonological similarity effect is among the most robust findings in memory research</b>, found from Conrad's letters in 1964 to the present. Reviews of short-term memory list it as a benchmark that every model has to explain (Klaus Oberauer and colleagues, 2018).</li>
+  <li><b>Lists of long words are recalled worse, and the effect is large</b> when the long words have more syllables. With five country names, students recalled 4.2 short ones (Chad, Greece, Cuba …) in the right place but only 2.8 long ones (Somaliland, Czechoslovakia, Venezuela …), and every one of the eight students showed it (Baddeley and colleagues, 1975).</li>
+  <li><b>Articulatory suppression removes it for written lists.</b> In the 1975 study students counted from one to eight aloud, about three digits per second, while five-word lists were shown; the advantage of short words disappeared, and recall fell for both. With spoken lists the effect survived, but it also vanishes when suppression continues during recall (Alan Baddeley, Vivien Lewis and Giuseppe Vallar, 1984). This pattern is the main evidence for an inner voice that both translates written words into sound and rehearses them.</li>
+  <li><b>Whether the cause is time is disputed.</b> When words have the same number of syllables and differ only in how long they take to say, the effect is fragile. The 1975 authors themselves found it once with spoken but not with written lists, "to our dismay". Fiona Lovatt and colleagues (2000) found no effect with other sets of two-syllable words. Annie Jalbert and colleagues (2011) argued that long words have fewer similar-looking neighbours in the language, and that this, not their length, explains much of the effect; Dominic Guitard and colleagues (2018) found a large effect even with neighbours controlled. Interference between items explains many of the same findings without decay. The loop as a description is solid; the two-second decay behind it is not settled.</li>
+  <li><b>Capacity is smaller than seven.</b> When rehearsal and chunking are prevented, adults hold about four meaningful units, with a range of about three to five (Nelson Cowan, 2001). Seven plus or minus two holds for material such as digits that can be rehearsed and grouped.</li>
+  <li><b>Training improves the trained tasks, not intelligence.</b> A meta-analysis of 87 studies (Monica Melby-Lervåg, Thomas Redick and Charles Hulme, 2016) found improvements on other working-memory tests right after training, $g = 0.31$ for verbal and $0.28$ for visuospatial tasks, but almost none on reasoning without words compared with an active control group, $g = 0.05$, and no reliable gains in reading or arithmetic.</li>
+</ul>
+<div class="callout"><b>Ethics and fair use</b>The classic experiments asked healthy volunteers to remember lists of words, which is harmless. Much of the theory, however, rests on people with brain injuries such as K.F., who are studied for years and identified only by initials; their consent and privacy deserve the same care as their data. The model has also been used to sell products: in 2016 the maker of the "brain training" app Lumosity paid USD 2 million to settle charges by the US Federal Trade Commission that it had claimed, without good evidence, that its games improve performance at school and work and protect against dementia.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Working memory is short-term memory with a new name."</b> Short-term memory means holding; working memory means holding while using, with parts that can be loaded separately.</li>
+  <li><b>"Everyone holds seven items."</b> The number depends on the material: how long the words are, how similar they sound, and whether they can be grouped into chunks.</li>
+  <li><b>"Memory games make you smarter."</b> They make you better at memory games and at similar tasks; see the training results above.</li>
+  <li><b>"A short span means a bad memory."</b> Span tasks measure a narrow skill, and a short test on a screen is affected by tiredness, the language of the words, and the device.</li>
+</ul></div>
+<p>For how a brain injury can leave one memory system intact while another fails, see <a href="../../03-brain-biology/brain-structures/index.html">a map of the brain</a>. The executive that keeps a goal against a habit is also at work in <a href="../../05-attention-consciousness/stroop-effect/index.html">the Stroop effect</a>. Why an average effect of a task is not a measure of one person is explained in <a href="../../02-statistics-measurement/effect-size-power/index.html">effect size and power</a>.</p>
+<p><b>About the lab.</b> <b>Your block</b> uses the two pools of eight words of the 1975 study: short (sum, hate, harm, wit, bond, yield, worst, twice) and long (association, opportunity …). Five lists are shown, one word every 1.5 seconds, and you click the words in the order shown; each list uses each word at most once. If you tick "say the", say "the" aloud about three times per second from the moment the list is announced until its last word disappears, as the volunteers did; the page cannot check this. The result is the share of words you put in the right place, in this short block on your device. It is not a memory test and says nothing about your health or intelligence. The <b>simulated participant</b> follows the second formula; the times to say a word (0.4 and 0.8 seconds) are assumptions of the toy. It builds in Baddeley's interpretation, so it cannot test it: under suppression its memory does not depend on word length by construction. Each simulated point is the average of 8 lists, so the points scatter around the expected curves. "Span" in the readouts is the list length at which half of the simulated lists are recalled perfectly.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (short words, five per list, silent, loop 1.8 seconds): the simulated participant puts 89 % of the words in the right place. Switch to long words: 58 %. The word-length effect is 31 points, and the span drops from 5.3 to 3.1 words.</li>
+  <li>Tick "say the": short and long words now both give 49 %, a word-length effect of 0. Suppression costs short words 40 points but long ones only 9.</li>
+  <li>Untick it and shorten the loop to 1.0 second: short words fall to 62 % and long ones to 41 %; the span of short words drops to 3.3. A faster speaker, or a slower fading trace, would give the opposite.</li>
+  <li>Press "Start my block" with short words, then switch to long words and do another block. Then repeat both with "say the" ticked, and see where your four rings land among the curves.</li>
+</ul></div>
+<div class="refs">References: A. D. Baddeley and G. Hitch, "Working memory", in G. H. Bower (ed.), The Psychology of Learning and Motivation 8, 47–89 (Academic Press, 1974); A. D. Baddeley, N. Thomson and M. Buchanan, "Word length and the structure of short-term memory", Journal of Verbal Learning and Verbal Behavior 14, 575–589 (1975); A. D. Baddeley, V. Lewis and G. Vallar, "Exploring the articulatory loop", Quarterly Journal of Experimental Psychology 36A, 233–252 (1984); A. D. Baddeley, "The episodic buffer: a new component of working memory?", Trends in Cognitive Sciences 4, 417–423 (2000); A. D. Baddeley, "Working memory: theories, models, and controversies", Annual Review of Psychology 63, 1–29 (2012); R. C. Atkinson and R. M. Shiffrin, "Human memory: a proposed system and its control processes", in K. W. Spence and J. T. Spence (eds.), The Psychology of Learning and Motivation 2, 89–195 (Academic Press, 1968); T. Shallice and E. K. Warrington, "Independent functioning of verbal memory stores: a neuropsychological study", Quarterly Journal of Experimental Psychology 22, 261–273 (1970); R. Conrad, "Acoustic confusions in immediate memory", British Journal of Psychology 55, 75–84 (1964); A. D. Baddeley, "Short-term memory for word sequences as a function of acoustic, semantic and formal similarity", Quarterly Journal of Experimental Psychology 18, 362–365 (1966); A. Baddeley, S. Gathercole and C. Papagno, "The phonological loop as a language learning device", Psychological Review 105, 158–173 (1998); G. A. Miller, "The magical number seven, plus or minus two", Psychological Review 63, 81–97 (1956); N. Cowan, "The magical number 4 in short-term memory: a reconsideration of mental storage capacity", Behavioral and Brain Sciences 24, 87–114 (2001); P. Lovatt, S. E. Avons and J. Masterson, "The word-length effect and disyllabic words", Quarterly Journal of Experimental Psychology 53A, 1–22 (2000); A. Jalbert, I. Neath, T. J. Bireta and A. M. Surprenant, "When does length cause the word length effect?", Journal of Experimental Psychology: Learning, Memory, and Cognition 37, 338–353 (2011); D. Guitard, J. Saint-Aubin, G. Tehan and A. Tolan, "Does neighborhood size really cause the word length effect?", Memory &amp; Cognition 46, 244–260 (2018); K. Oberauer and others, "Benchmarks for models of short-term and working memory", Psychological Bulletin 144, 885–958 (2018); M. Melby-Lervåg, T. S. Redick and C. Hulme, "Working memory training does not improve performance on measures of intelligence or other measures of far transfer: evidence from a meta-analytic review", Perspectives on Psychological Science 11, 512–534 (2016); US Federal Trade Commission, "Lumosity to pay 2 million dollars to settle FTC deceptive advertising charges for its brain training program", press release (5 January 2016).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c" style="cursor:pointer"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const POOL = { short: ["sum", "hate", "harm", "wit", "bond", "yield", "worst", "twice"], long: ["association", "opportunity", "representative", "organization", "considerable", "immediately", "university", "individual"] };
+const DUR = { short: 0.4, long: 0.8 }, EXTRA = 0.3, SDM = 1.1, KS = 2.0, SLIP = 0.03, NP = 8, NLISTS = 8, LENS = [2, 3, 4, 5, 6, 7, 8], SHOW = 1200, GAP = 300, NBLOCK = 5;
+const CONDS = [["short", false], ["long", false], ["short", true], ["long", true]], ck = (w, s) => w + (s ? "+the" : ""), TONE = { short: "s1", long: "s2" };
+let simPts = {}, simShown = 0, seed = 1, run = null, mine = {}, lastBlock = null, note = "", timer = 0, hits = [];
+const P = new L.Plot("#c", { height: 210, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 240, xlim: [1.6, 8.4], ylim: [0, 1.04], pad: { l: 50, b: 32, r: 12, t: 10 } });
+const P3 = new L.Plot("#c3", { height: 150, xlim: [0, 7], ylim: [0, 3], pad: { l: 92, b: 32, r: 12, t: 8 } });
+const ui = L.controls("#ctl", {
+  w: { type: "select", label: "words", options: { short: "short words (sum, wit, harm …)", long: "long words (university, opportunity …)" }, value: "short" },
+  sup: { type: "check", label: "say \"the\" over and over (articulatory suppression)", value: false },
+  n: { label: "words per list", min: 3, max: 8, step: 1, value: 5 },
+  D: { label: "loop length of the simulated participant", min: 1, max: 3, step: 0.1, value: 1.8, fmt: (v) => v.toFixed(1) + " s" },
+  btns: { type: "buttons", items: [{ label: "▶ Simulated participant", primary: true, id: "play" }, { label: "Start my block", id: "mine", onClick: () => startRun() }, { label: "Stop", onClick: () => { stopRun("Block stopped."); draw(); } }] },
+}, (k) => { if (run && k !== "D") stopRun("Block stopped because the settings changed."); if (k === "D") { simulate(); simShown = CONDS.length * LENS.length; } draw(); });
+// the simulated participant
+const held = (w, s) => (s ? KS : ui.v.D / DUR[w] + EXTRA);
+function expected(n, Mb) { let pc = 0, perfect = 0; for (let k = 0; k <= n; k++) { const lo = k === 0 ? -1e9 : k - 0.5, hi = k === n ? 1e9 : k + 0.5, p = L.normCdf(hi, Mb, SDM) - L.normCdf(lo, Mb, SDM), g = k < NP ? 1 / (NP - k) : 0; pc += p * (k * (1 - SLIP) + (n - k) * g) / n; perfect += p * (1 - SLIP) ** k * g ** (n - k); } return { pc, perfect }; }
+function span(Mb) { let prev = 1; for (let n = 1; n <= NP; n++) { const q = expected(n, Mb).perfect; if (q < 0.5) return n - 1 + (prev - 0.5) / (prev - q); prev = q; } return NP; }
+function simulate() { const R = L.Random(80 + seed); simPts = {}; CONDS.forEach(([w, s]) => { const Mb = held(w, s); simPts[ck(w, s)] = LENS.map((n) => { let c = 0; for (let l = 0; l < NLISTS; l++) { const k = L.clamp(Math.round(Mb + SDM * R.n()), 0, n); for (let i = 0; i < n; i++) c += i < k ? (R.u() > SLIP ? 1 : 0) : (R.u() < 1 / (NP - k) ? 1 : 0); } return c / (n * NLISTS); }); }); }
+// the reader's own block
+function stopRun(t) { clearTimeout(timer); run = null; note = t || ""; }
+function startRun() { if (loop.running) ui.els.play.click(); clearTimeout(timer); run = { w: ui.v.w, s: ui.v.sup, n: ui.v.n, k: 0, res: [], resp: [], phase: "ready" }; note = ""; nextList(); }
+function nextList() { const R = L.Random(Math.floor(Math.random() * 1e9)); run.list = R.shuffle(L.range(NP)).slice(0, run.n); run.resp = []; run.i = -1; run.word = null; run.phase = "ready"; draw(); timer = setTimeout(showNext, 2000); }
+function showNext() { if (!run) return; run.i++; if (run.i >= run.n) { run.phase = "recall"; run.word = null; draw(); return; } run.phase = "show"; run.word = run.list[run.i]; draw(); timer = setTimeout(() => { if (!run) return; run.word = null; draw(); timer = setTimeout(showNext, GAP); }, SHOW); }
+function pick(j) { if (!run || run.phase !== "recall") return; run.resp.push(j); if (run.resp.length >= run.n) score(); else draw(); }
+function undo() { if (run && run.phase === "recall" && run.resp.length) { run.resp.pop(); draw(); } }
+function score() { const c = run.resp.filter((j, i) => j === run.list[i]).length; run.res.push(c); run.last = c; run.phase = "fb"; draw(); timer = setTimeout(() => { if (!run) return; run.k++; if (run.k >= NBLOCK) finishRun(); else nextList(); }, 1600); }
+function finishRun() { const key = ck(run.w, run.s) + "|" + run.n, m = mine[key] || (mine[key] = { w: run.w, s: run.s, n: run.n, ok: 0, words: 0, perfect: 0, lists: 0 }), ok = L.sum(run.res);
+  m.ok += ok; m.words += run.n * run.res.length; m.lists += run.res.length; m.perfect += run.res.filter((c) => c === run.n).length;
+  lastBlock = { ok, words: run.n * run.res.length, perfect: run.res.filter((c) => c === run.n).length, lists: run.res.length };
+  stopRun("Block done: " + ok + " of " + lastBlock.words + " words in the right place."); draw(); }
+document.addEventListener("keydown", (e) => { if (!run || run.phase !== "recall" || e.ctrlKey || e.metaKey || e.altKey) return; const i = "12345678".indexOf(e.key);
+  if (i >= 0) { pick(i); e.preventDefault(); } else if (e.key === "0" || e.key === "?") { pick(-1); e.preventDefault(); } else if (e.key === "Backspace") { undo(); e.preventDefault(); } });
+P.interact({ down: (x, y) => { if (!run || run.phase !== "recall") return false; const px = P.X(x), py = P.Y(y), h = hits.find((b) => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h); if (h) h.go(); return false; } });
+function stage() {
+  P.clear(); const c = P.ctx, W = P.W, H = P.H, T = (s, y, o) => P.text(s, W / 2, y, Object.assign({ px: true, size: 12.5, align: "center", halo: false, color: L.col("ink") }, o)); hits = [];
+  P.rect(0, 0, 1, 1, { fill: L.col("neutral"), alpha: 0.18 });
+  const pool = POOL[run ? run.w : ui.v.w], cols = 5, bw = (W - 32 - (cols - 1) * 8) / cols, fs = Math.min(13, bw / 7.4);
+  const button = (i, r, k, label, go, on) => { const x = 16 + k * (bw + 8), y = H - 84 + r * 40; c.fillStyle = on ? L.rgba(L.col("s3"), 0.25) : L.col("surface"); c.fillRect(x, y, bw, 32); c.strokeStyle = L.col("axis"); c.lineWidth = 1.2; c.strokeRect(x, y, bw, 32);
+    P.text(label, x + bw / 2, y + 16, { px: true, size: fs, weight: 600, align: "center", baseline: "middle", halo: false, color: L.col("ink") }); if (go) hits.push({ x, y, w: bw, h: 32, go }); };
+  const grid = (active) => { pool.forEach((wd, i) => button(i, i < 4 ? 0 : 1, i % 4, (i + 1) + " " + wd, active ? () => pick(i) : null, run && run.resp.includes(i))); button(8, 0, 4, "0  ? skip", active ? () => pick(-1) : null); button(9, 1, 4, "⌫ undo", active ? () => undo() : null); };
+  if (!run) { T(note || "Your block: 5 lists of " + ui.v.n + (ui.v.w === "short" ? " short" : " long") + " words, one every 1.5 s" + (ui.v.sup ? ", saying \"the\"" : ""), 22, { weight: 600 }); T("Press \"Start my block\". Afterwards click the words in the order shown (or press 1–8).", 46, { color: L.col("ink2"), size: 12 }); grid(false); return; }
+  const head = "List " + (run.k + 1) + " of " + NBLOCK;
+  if (run.phase === "ready") { T(head + ": get ready", 30, { weight: 700, size: 14 }); T(run.s ? "Start saying \"the, the, the\" aloud now, about 3 times a second." : "Watch the words; you may repeat them silently.", 60, { color: L.col(run.s ? "s8" : "ink2") }); T("+", H * 0.47, { size: 30, color: L.col("ink2") }); }
+  else if (run.phase === "show") { T(head + (run.s ? "   keep saying \"the\"" : ""), 22, { weight: 600, color: L.col(run.s ? "s8" : "ink") }); if (run.word != null) T(pool[run.word], H * 0.42, { size: Math.min(40, W / (pool[run.word].length * 0.62)), weight: 800 }); }
+  else if (run.phase === "recall") { T(head + ": click the words in the order shown (" + run.resp.length + " of " + run.n + ")", 22, { weight: 700 }); T(run.resp.map((j) => (j < 0 ? "?" : pool[j])).join("  ·  ") || "…", 52, { color: L.col("ink2"), size: 12.5 }); grid(true); }
+  else { T(head + ": " + run.last + " of " + run.n + " in the right place", 26, { weight: 700, size: 14 }); T("The list was: " + run.list.map((j) => pool[j]).join(", "), 56, { color: L.col("ink2"), size: 12 }); }
+}
+function draw() {
+  stage(); const w = ui.v.w, s = ui.v.sup, n = ui.v.n, pct = (v) => Math.round(100 * v) + " %";
+  P2.clear().axes({ xlabel: "words per list", ylabel: "words in the right place", yfmt: pct, yticks: [0, 0.25, 0.5, 0.75, 1], xticks: LENS });
+  P2.vline(n, { color: L.col("ink2"), width: 1, dash: [3, 4] });
+  CONDS.forEach(([cw, cs]) => { const Mb = held(cw, cs), on = cw === w && cs === s; P2.line(LENS, LENS.map((m) => expected(m, Mb).pc), { color: L.col(TONE[cw]), width: on ? 3.2 : 1.6, dash: cs ? [6, 4] : null, alpha: on ? 1 : 0.7 }); });
+  let k = 0; CONDS.forEach(([cw, cs]) => { simPts[ck(cw, cs)].forEach((v, i) => { if (k++ < simShown) { if (cs) P2.marker(LENS[i], v, { r: 4, color: L.col(TONE[cw]) }); else P2.dot(LENS[i], v, { r: 3.6, color: L.col(TONE[cw]) }); } }); });
+  Object.values(mine).forEach((m) => { const v = m.ok / m.words; P2.points([[m.n, v]], { r: 7, color: L.rgba(L.col(TONE[m.w]), 0.35), stroke: L.col("ink"), ringWidth: 2 }); P2.text(m.s ? "me + the" : "me", m.n, v, { dx: 10, dy: -10, size: 11.5, weight: 600, align: "left", color: L.col("ink") }); });
+  // what fits into the loop
+  const D = ui.v.D, top = Math.max(3.6, n * DUR.long + 0.3); P3.setLimits([0, top], [0, 3]); P3.clear().axes({ xlabel: "time to say the list once (s)", yticks: [], grid: false });
+  P3.rect(0, 0.15, D, 2.85, { fill: L.col("s3"), alpha: 0.12 }); P3.vline(D, { color: L.col("s3"), width: 2, dash: [5, 4] }); P3.text("trace fades at " + D.toFixed(1) + " s", D, 2.82, { dx: 4, size: 11, weight: 600, align: "left", baseline: "top", color: L.col("ink") });
+  [["short", 2.0], ["long", 1.0]].forEach(([cw, y]) => { const d = DUR[cw], on = cw === w, pool = POOL[cw]; P3.text(cw + " words", 0, y, { px: false, dx: -8, size: 12, weight: on ? 700 : 400, align: "right", baseline: "middle", color: L.col("ink") });
+    for (let i = 0; i < n; i++) { const x0 = i * d, x1 = x0 + d, fits = x1 <= D + 1e-9, a = s ? 0.12 : fits ? 0.75 : 0.22; P3.rect(x0 + 0.01, y - 0.32, x1 - 0.01, y + 0.32, { fill: L.col(TONE[cw]), alpha: on ? a : a * 0.6, stroke: L.col(TONE[cw]), width: 1 }); if (P3.sx(d) > 34) P3.text(pool[i], (x0 + x1) / 2, y, { size: 10.5, align: "center", baseline: "middle", halo: false, color: L.col("ink"), alpha: s ? 0.4 : 1 }); } });
+  if (s) P3.text("inner voice busy saying \"the\": no words enter the loop", top / 2, 0.42, { size: 12, weight: 700, align: "center", baseline: "middle", color: L.col("s8") });
+  const es = expected(n, held("short", s)).pc, el = expected(n, held("long", s)).pc;
+  L.readout("#ro", { ["simulated, short words, " + n + " per list"]: pct(es), ["simulated, long words, " + n + " per list"]: pct(el), "word-length effect": Math.round(100 * es) - Math.round(100 * el) + " points", "simulated span, short / long": span(held("short", s)).toFixed(1) + " / " + span(held("long", s)).toFixed(1) + " words", "held in mind (model)": held(w, s).toFixed(1) + " words", "my last block": lastBlock ? lastBlock.ok + " of " + lastBlock.words + " words, " + lastBlock.perfect + " of " + lastBlock.lists + " lists perfect" : "none yet" });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "short words", color: L.col("s1"), kind: "line" }, { label: "long words", color: L.col("s2"), kind: "line" }, { label: "saying \"the\"", color: L.col("ink2"), kind: "dash" }, { label: "simulated lists (8 per point; ring = saying \"the\")", color: L.col("ink2"), kind: "dot" }, { label: "my blocks", color: L.col("ink"), kind: "dot" }]);
+let acc = 0;
+const loop = L.loop((dt) => { const N = CONDS.length * LENS.length; if (simShown >= N) { seed++; simulate(); simShown = 0; acc = 0; } acc += dt * N / 4; simShown = Math.min(N, Math.floor(acc)); draw(); if (simShown >= N) return false; });
+L.playButton(ui.els.play, loop, ["▶ Simulated participant", "⏸ Pause"]);
+function init() { seed = 1; simulate(); simShown = CONDS.length * LENS.length; }
+// mechanism flow: the lab's numbers (short words 0.4 s, long words 0.8 s, traces last 1.8 s)
+(() => {
+  const LIFE = 1.8, SH = ["sum", "wit", "harm", "bond"], LG = POOL.long.slice(0, 5);
+  const box = (g, x, y, w, h, t, sub, tone, a = 1, o = {}) => g.box(x, y, w, h, Object.assign({ tone, text: t, sub, alpha: a, size: 12.5 }, o));
+  const bars = (g, x, y, w, words, lv, o = {}) => { const bh = 15, gap = 7; words.forEach((wd, i) => { const yy = y + i * (bh + gap), v = L.clamp(lv[i], 0, 1); g.text(x - 8, yy + bh / 2, wd, { size: 11.5, align: "right", bold: true, color: v > 0 ? "ink" : "ink2", max: 96 }); g.box(x, yy, w, bh, { stroke: "axis", fill: "surface", r: 3, lw: 1 }); if (v > 0) g.box(x, yy, Math.max(2, w * v), bh, { fill: o.tone || "s1", stroke: o.tone || "s1", alpha: 0.65, r: 3, lw: 1 }); else g.text(x + 8, yy + bh / 2, "lost", { size: 11, align: "left", bold: true, color: "s8" }); }); return words.length * (bh + gap); };
+  // rehearsal: the voice says the words in turn; a word's trace is full when it is said and fades over LIFE seconds
+  // the voice says one word at a time and refreshes its trace; it skips words that would fade before it finished them
+  const runLoop = (k, d, T) => { const dt = 0.02, age = L.range(k).map(() => 0), lost = age.map(() => false), snaps = []; let cur = 0, prog = 0;
+    const next = (from) => { for (let j = 1; j <= k; j++) { const c = (from + j) % k; if (!lost[c] && age[c] + d <= LIFE + 1e-6) return c; } return -1; };
+    for (let t = 0; t <= T + 1e-9; t += dt) { snaps.push({ lv: age.map((a, i) => (lost[i] ? 0 : 1 - a / LIFE)), cur });
+      age.forEach((a, i) => { age[i] = a + dt; if (age[i] > LIFE + 1e-6) lost[i] = true; }); if (cur < 0) continue; prog += dt;
+      if (prog >= d - 1e-6) { if (!lost[cur]) age[cur] = 0; prog = 0; cur = next(cur); } }
+    return snaps; };
+  const SNS = runLoop(4, DUR.short, 4.8), SNL = runLoop(5, DUR.long, 5.6);
+  const loopPic = (g, p, words, d, tone, sn, T) => { const cx = g.W * 0.27, cy = g.H * 0.5, R = Math.min(g.W * 0.17, g.H * 0.34), k = words.length, t = p * T, s = sn[Math.min(sn.length - 1, Math.round(t / 0.02))], cur = s.cur;
+    g.ring(cx, cy, R, { tone: "s7", lw: 2 }); g.text(cx, cy - 8, "inner voice", { size: 12, bold: true, color: "s7" }); g.text(cx, cy + 10, cur >= 0 ? "says " + words[cur] : "", { size: 12, color: "ink", max: 2 * R - 16 });
+    words.forEach((wd, i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / k, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a); g.dot(x, y, i === cur ? 8 : 5, { tone: i === cur ? "s7" : s.lv[i] > 0 ? "ink2" : "s8", alpha: s.lv[i] > 0 || i === cur ? 1 : 0.5 }); });
+    const x0 = g.W * 0.62, w = g.W * 0.3; g.text(x0 + w / 2, 22, "sound traces in the store", { size: 12, bold: true }); bars(g, x0, 40, w, words, s.lv, { tone });
+    g.text(x0 + w / 2, g.H - 22, "time " + t.toFixed(1) + " s; saying all " + k + " takes " + (k * d).toFixed(1) + " s", { size: 11.5, color: "ink2", max: g.W - x0 + 40 }); };
+  const steps = [
+    { how: 0, title: "Seeing becomes saying", dur: 4.5, text: "The word HARM appears on the screen. The inner voice says it silently, and only this spoken form enters the phonological store. A word that is heard would go straight in.", draw(g, p) { const y = g.H * 0.45, u = g.seg(p, 0.1, 0.5), v = g.seg(p, 0.5, 0.9), x1 = g.W * 0.08, x2 = g.W * 0.38, x3 = g.W * 0.7, bw = Math.min(150, g.W * 0.24);
+      box(g, x1, y - 28, Math.min(110, g.W * 0.18), 56, "harm", "seen", "ink2"); box(g, x2, y - 30, bw, 60, "inner voice", "says it silently", "s7", 0.35 + 0.65 * u); box(g, x3, y - 30, bw, 60, "phonological store", "holds the sound", "s1", 0.35 + 0.65 * v);
+      g.arrow(x1 + Math.min(110, g.W * 0.18) + 4, y, x2 - 4, y, { p: u, color: "ink2", lw: 2.2 }); g.arrow(x2 + bw + 4, y, x3 - 4, y, { p: v, color: "s7", lw: 2.2 }); if (u > 0 && u < 1) g.dot(g.lerp(x1 + 110, x2, u), y, 5, { tone: "ink2" }); if (v > 0 && v < 1) g.dot(g.lerp(x2 + bw, x3, v), y, 5, { tone: "s7" });
+      g.text(x3 + bw / 2, y + 52, "\"harm\" as sound", { size: 12, color: "s1", bold: true, alpha: v }); } },
+    { how: 1, title: "Traces fade", dur: 4.5, text: "Four short words are in the store, but nobody repeats them. Each trace fades and is gone after about 1.8 seconds, the time found by Baddeley and colleagues in 1975.", draw(g, p) { const t = p * 2.6, x0 = g.W * 0.3, w = g.W * 0.5; g.text(g.W / 2, 24, "no rehearsal: " + t.toFixed(1) + " s after the list", { size: 13, bold: true }); bars(g, x0, 54, w, SH, SH.map((_, i) => 1 - (t + 0.4 * (3 - i)) / LIFE)); g.text(g.W / 2, g.H - 26, "a trace lasts about 1.8 s unless it is refreshed", { size: 11.5, color: "ink2" }); } },
+    { how: 2, title: "Rehearsal refreshes", dur: 6, text: "Now the inner voice says the four words in turn, 0.4 s each. One round takes 1.6 s, so every trace is refreshed before its 1.8 s are up, and the whole list survives.", draw(g, p) { loopPic(g, p, SH, DUR.short, "s1", SNS, 4.8); } },
+    { how: 3, title: "Long words do not fit", dur: 6, text: "Five long words take 0.8 s each, 4.0 s per round. Only two fit into 1.8 s; the others fade before the voice can come back to them, and it keeps the two it can save. The simulated participant recalls 58 % of such lists, against 89 % for five short words.", draw(g, p) { loopPic(g, p, LG, DUR.long, "s2", SNL, 5.6); } },
+    { how: 4, title: "Saying \"the\" blocks the loop", dur: 5, text: "Now the mouth keeps saying \"the, the, the\". The inner voice is busy, so seen words cannot be turned into sound and nothing is rehearsed. A small store outside the loop keeps about 2 words, short or long: both lists now give 49 %.", draw(g, p) { const y = g.H * 0.36, bw = Math.min(150, g.W * 0.24), x1 = g.W * 0.06, x2 = g.W * 0.38, x3 = g.W * 0.7, u = g.seg(p, 0.15, 0.6), v = g.seg(p, 0.55, 1);
+      box(g, x1, y - 28, Math.min(130, g.W * 0.2), 56, "university", "seen", "ink2"); box(g, x2, y - 30, bw, 60, "inner voice", "busy: the, the, the", "s8"); box(g, x3, y - 30, bw, 60, "phonological store", "nothing new arrives", "s1", 0.4);
+      g.arrow(x1 + Math.min(130, g.W * 0.2) + 4, y, x2 - 6, y, { p: u, color: "ink2", lw: 2 }); if (u >= 1) { g.line([[x2 - 26, y - 12], [x2 - 6, y + 12]], { color: "s8", lw: 3 }); g.line([[x2 - 26, y + 12], [x2 - 6, y - 12]], { color: "s8", lw: 3 }); }
+      const yb = g.H * 0.74, xb = g.W * 0.38; box(g, xb, yb - 26, bw, 52, "small store", "about 2 words, any length", "s3", 0.3 + 0.7 * v); g.arrow(x1 + 60, y + 30, xb - 6, yb, { p: v, bend: 0.25, color: "s3", lw: 2.2 });
+      for (let i = 0; i < 3; i++) g.text(x2 + bw / 2 - 30 + 30 * i, y - 42 - 6 * Math.sin(p * 18 + i * 2), "the", { size: 12, bold: true, color: "s8" }); } },
+    { how: 5, title: "The whole team", dur: 5, text: "The central executive directs attention and calls on helpers: the phonological loop for speech sounds, the visuospatial sketchpad for images and places, and the episodic buffer (2000), which binds them into episodes linked to long-term memory.", draw(g, p) { const cx = g.W / 2, bw = Math.min(170, g.W * 0.28), h = 52, y1 = 22, y2 = g.H * 0.48, y3 = g.H - 62, xs = [cx - bw * 1.12, cx, cx + bw * 1.12], u = (i) => g.seg(p, 0.15 + 0.22 * i, 0.4 + 0.22 * i);
+      box(g, cx - bw / 2, y1, bw, h, "central executive", "attention, control", "s7");
+      [["visuospatial sketchpad", "shapes, places", "s3"], ["episodic buffer", "binds episodes", "s4"], ["phonological loop", "speech sounds", "s1"]].forEach(([t, sb, tone], i) => { const x = xs[i] - bw / 2 + 4; box(g, x, y2 - h / 2, bw - 8, h, t, sb, tone, 0.3 + 0.7 * u(i)); g.arrow(cx, y1 + h + 2, xs[i], y2 - h / 2 - 4, { p: u(i), color: tone, lw: 2 }); });
+      box(g, cx - bw * 1.2, y3, bw * 2.4, 40, "long-term memory", "words, facts, skills", "ink2", 0.5 + 0.5 * g.seg(p, 0.75, 1)); xs.forEach((x) => g.line([[x, y2 + h / 2 + 2], [x, y3 - 2]], { color: "axis", lw: 1.2, dash: [4, 4] })); } },
+  ];
+  L.flow({ title: "Watch the phonological loop at work", steps, height: (w) => Math.max(270, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

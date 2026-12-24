@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Stroop effect and automaticity</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="stroop-effect">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Move the rubbish bin from the left of the sink to the right, and for days you will throw things on the floor at the left. You know where the bin is. But the practised movement starts by itself and is under way before the new plan can stop it. Reading is such a habit. After thousands of hours of practice you cannot look at a word in your language and <i>not</i> read it. So if the word RED is printed in blue and you are asked for the colour of the ink, two answers come up at once. The one you did not ask for is the faster one. You will nearly always say "blue" in the end, but it takes longer. That extra time is the <b>Stroop effect</b>.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>You see a coloured word. Two pathways start at the same moment: one names the ink, the other reads the word.</li>
+    <li>The reading pathway has had far more practice, so it is stronger and faster.</li>
+    <li>Your goal, "name the ink", turns up the ink pathway and turns down reading. But it cannot switch reading off: a part leaks through.</li>
+    <li>If the word agrees with the ink, the leak helps a little. If it disagrees, it works against the right answer, which takes longer to win.</li>
+    <li>Turn the task around, "read the word", and the ink hardly disturbs you: its pathway is too weak.</li>
+    <li>Practice can change this. What counts is which pathway is stronger, and that can be trained.</li>
+  </ol>
+</div>
+<h2>Five colours and a stopwatch</h2>
+<p>That naming colours is slower than reading their names was known since the 1880s. John Ridley Stroop, working on his doctorate in Tennessee, put the two in conflict. In the experiment that made him famous, 100 students named the colours of solid squares and then the ink colours of colour words that did not match: the word "red" in blue, and so on. The squares took 63.3 seconds on average, the conflicting words 110.3 seconds, 74 % longer. In the opposite task 70 students <i>read</i> such words aloud. The wrong ink slowed them by only 2.3 seconds, or 5.6 %, a difference that Stroop did not consider reliable. He published this in 1935, and it became one of the most cited experiments in psychology.</p>
+$$ \text{interference} = \overline{RT}_{\text{incongruent}} - \overline{RT}_{\text{congruent}} $$
+<span class="fx"><b>In words:</b> the average reaction time when word and ink disagree, minus the average when they agree. Taking a difference removes everything that both kinds of trial share, such as seeing the word and pressing the key. Researchers often add a neutral condition, like XXXX in colour, to see how much is harm from the conflict and how much is help from the match: the harm is usually larger.<span class="sym">$\overline{RT}$ — mean reaction time (milliseconds); congruent — word and ink agree; incongruent — they disagree</span></span>
+$$ \overline{RT} = T_0 + \frac{\theta}{v}, \qquad v = v_{\text{ink}} \pm \ell\, v_{\text{word}} $$
+<span class="fx"><b>In words:</b> the simple model behind the simulated participant. Evidence for the right answer grows at a speed $v$ until it reaches a threshold. The ink provides the main speed. A leak from the word is added if it agrees and subtracted if it does not. Because time is a distance divided by a speed, losing speed costs more time than gaining the same speed saves. That is why the harm is larger than the help.<span class="sym">$T_0$ — time to see and to press (350 ms in the lab); $\theta$ — amount of evidence needed; $v_{\text{ink}}, v_{\text{word}}$ — strength of the two pathways (per second); $\ell$ — share of the unwanted pathway that leaks through</span></span>
+<h2>What holds up, and how big the effect is</h2>
+<ul>
+  <li><b>The effect is among the most reliable in psychology.</b> In the project Many Labs 3 (Charles Ebersole and colleagues, 2016) more than 3,000 people did a computer version. They were slower with incongruent words, with an effect size of $d = 0.88$ (95 % interval 0.84 to 0.92), a large effect. It appears in nearly everyone who can read.</li>
+  <li><b>"Automatic" is a matter of degree.</b> Colin MacLeod and Kevin Dunbar (1988) taught people to call four unfamiliar shapes "green", "pink" and so on. On the first day the ink disturbed the naming of shapes. After about five days the disturbance went both ways. After 20 days it had reversed: now the shapes disturbed the naming of colours. Interference follows relative practice, it is not an on-off property of reading.</li>
+  <li><b>The situation matters.</b> The interference is larger when most words agree with their ink (typically 67 to 80 % of trials) than when most disagree. People seem to rely on the word when it usually helps and guard against it when it does not. How much of this is deliberate control and how much is learned from single items is still studied.</li>
+  <li><b>Practice helps, but does not abolish it.</b> After eight days of practice Stroop's volunteers named conflicting inks about a third faster, yet some interference stayed.</li>
+  <li><b>It is a poor ruler for one person.</b> A robust average is not the same as a dependable individual score. Craig Hedge and colleagues (2018) tested people twice, three weeks apart, and found a reliability of roughly 0.6 for the Stroop effect. Because nearly everyone shows a similar effect, small differences between people drown in noise. The authors call this the reliability paradox.</li>
+</ul>
+<div class="callout"><b>Ethics and fair use</b>The classic study was harmless. Trouble starts with later uses: Stroop tasks are offered online as "brain age" or attention tests. Clinical versions exist, but they need norms for age and language, a controlled setting and a trained professional, and even then they are one piece among many. Results also differ with reading skill, second languages and colour vision, so comparing people without regard to these is unfair.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"The effect shows that people cannot concentrate."</b> It shows that they read well. Children who cannot read yet do not have it.</li>
+  <li><b>"Automatic means impossible to influence."</b> Practice, expectations and the mix of trials all change the size.</li>
+  <li><b>"People say the wrong word."</b> Usually not. Most answers are right; the conflict shows up as time.</li>
+</ul></div>
+<p>Holding on to a goal against a habit is linked to the frontal lobes, see <a href="../../03-brain-biology/brain-structures/index.html">a map of the brain</a>. What an effect size means is explained in <a href="../../02-statistics-measurement/effect-size-power/index.html">effect size and power</a>.</p>
+<p><b>About the lab.</b> In <b>your run</b> you press R, G, B or Y (or click the boxes) as fast as you can without mistakes. Only right answers between 0.2 and 3 seconds count for the averages. The colours red and green can be hard to tell apart with some forms of colour vision; blue and yellow trials are then the more telling ones. The <b>simulated participant</b> follows the formula above, with random noise added, an ink pathway of 3.3 and a word pathway of 6.7 per second. The leak is 12.5 % when half of the trials are congruent. We let it grow with the share of congruent trials; this is an assumption made to imitate the finding above, not an explanation of it. The simulation makes no errors, unlike people. The interval is a 95 % confidence interval for the difference of two averages. Your result describes one short run on your device. It is not a test of attention, intelligence or health.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press "Start my run" and do 48 trials naming the ink. The orange interval in the lowest plot will probably lie to the right of zero.</li>
+  <li>Switch the task to "read the word". For the simulated participant the expected interference drops from 160 to 19 milliseconds: the weak pathway hardly disturbs the strong one.</li>
+  <li>Back to "name the ink", set the share of congruent trials to 80 %: the expected interference grows to 218 milliseconds. At 20 % it is 108.</li>
+  <li>Set the reading practice to 50 %, so that both pathways are equally strong: naming the ink and reading the word now suffer the same interference, 76 milliseconds. MacLeod and Dunbar saw such a balance halfway through training.</li>
+  <li>With 24 trials press "▶ Simulated participant" several times: the interval is wide and jumps about. With 200 trials it becomes narrow.</li>
+</ul></div>
+<div class="refs">References: J. R. Stroop, "Studies of interference in serial verbal reactions", Journal of Experimental Psychology 18, 643–662 (1935); J. M. Cattell, "The time it takes to see and name objects", Mind 11, 63–65 (1886); C. M. MacLeod, "Half a century of research on the Stroop effect: an integrative review", Psychological Bulletin 109, 163–203 (1991); C. M. MacLeod and K. Dunbar, "Training and Stroop-like interference: evidence for a continuum of automaticity", Journal of Experimental Psychology: Learning, Memory, and Cognition 14, 126–135 (1988); J. D. Cohen, K. Dunbar and J. L. McClelland, "On the control of automatic processes: a parallel distributed processing account of the Stroop effect", Psychological Review 97, 332–361 (1990); J. M. Bugg and M. J. C. Crump, "In support of a distinction between voluntary and stimulus-driven control: a review of the literature on proportion congruent effects", Frontiers in Psychology 3, 367 (2012); C. R. Ebersole and others, "Many Labs 3: evaluating participant pool quality across the academic semester via replication", Journal of Experimental Social Psychology 67, 68–82 (2016); C. Hedge, G. Powell and P. Sumner, "The reliability paradox: why robust cognitive tasks do not produce reliable individual differences", Behavior Research Methods 50, 1166–1186 (2018).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c" style="cursor:pointer"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const NAMES = ["RED", "GREEN", "BLUE", "YELLOW"], TONE = ["s8", "s6", "s1", "s4"], KEYS = "rgby", T0 = 350, VINK = 1 / 0.3, VWORD = 1 / 0.15, LEAK = 0.125, NOISE = 0.75;
+let sim = [], shown = 0, seed = 1, run = null, mine = null, note = "", timer = 0;
+const P = new L.Plot("#c", { height: 210, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 200, xlim: [200, 1600], ylim: [0, 1], pad: { l: 14, r: 12, b: 32, t: 10 } });
+const P3 = new L.Plot("#c3", { height: 125, xlim: [-100, 500], ylim: [0, 2], pad: { l: 104, r: 12, b: 32, t: 6 } });
+const ui = L.controls("#ctl", {
+  mode: { type: "select", label: "task", options: { ink: "name the ink", word: "read the word" }, value: "ink" },
+  pc: { label: "share of congruent trials", min: 20, max: 80, step: 5, value: 50, fmt: (v) => v + " %" },
+  n: { label: "number of trials", min: 24, max: 200, step: 4, value: 48 },
+  w: { label: "simulated reading practice", min: 10, max: 150, step: 5, value: 100, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Simulated participant", primary: true, id: "play" }, { label: "Start my run", id: "mine", onClick: () => startRun() }, { label: "Stop", onClick: () => { stopRun("Run stopped."); draw(); } }] },
+}, (k) => { if (run && k !== "w") stopRun("Run stopped because the settings changed."); if (k === "mode") mine = null; simulate(); shown = sim.length; draw(); });
+const leak = () => LEAK * (0.5 + ui.v.pc / 100);
+function speeds() { const a = VINK, b = VWORD * ui.v.w / 100, ink = ui.v.mode === "ink", main = ink ? a : b, other = ink ? b : a, l = leak(); return { con: main + l * other, neu: main, inc: Math.max(0.15 * main, main - l * other) }; }
+const meanRT = (v) => T0 + 1000 / v;
+function wald(R, v) { const mu = 1 / v, lam = 1 / NOISE ** 2, y = R.n() ** 2, x = mu + mu * mu * y / (2 * lam) - mu / (2 * lam) * Math.sqrt(4 * mu * lam * y + (mu * y) ** 2); return R.u() <= mu / (mu + x) ? x : mu * mu / x; }
+function plan(n, pc, R) { const k = Math.round(n * pc / 100), a = L.range(n).map((i) => i < k); return R.shuffle(a) || a; }
+function simulate() { const R = L.Random(52 + seed), s = speeds(); sim = plan(ui.v.n, ui.v.pc, R).map((con) => ({ con, rt: T0 + 30 * R.n() + 1000 * wald(R, con ? s.con : s.inc), ok: true })); }
+function stats(tr) { const g = (c) => tr.filter((t) => t.con === c && t.ok && t.rt >= 200 && t.rt <= 3000).map((t) => t.rt), a = g(true), b = g(false); if (a.length < 3 || b.length < 3) return null; const va = L.variance(a, 1) / a.length, vb = L.variance(b, 1) / b.length, se = Math.sqrt(va + vb), df = (va + vb) ** 2 / (va ** 2 / (a.length - 1) + vb ** 2 / (b.length - 1)), d = L.mean(b) - L.mean(a), h = L.tInv(0.975, df) * se; return { con: L.mean(a), inc: L.mean(b), d, lo: d - h, hi: d + h, a, b, err: tr.filter((t) => !t.ok).length, n: tr.length }; }
+// the reader's own run
+function stopRun(t) { clearTimeout(timer); run = null; note = t || ""; }
+function startRun() { if (loop.running) ui.els.play.click(); clearTimeout(timer); const R = L.Random(Math.floor(Math.random() * 1e9)); run = { seq: plan(ui.v.n, ui.v.pc, R), tr: [], cur: null, last: "" }; note = ""; mine = null; draw(); timer = setTimeout(show, 1200); }
+function show() { if (!run) return; const con = run.seq[run.tr.length], ink = Math.floor(Math.random() * 4), word = con ? ink : (ink + 1 + Math.floor(Math.random() * 3)) % 4; run.cur = { con, ink, word, t: 0 }; draw(); requestAnimationFrame(() => { if (run && run.cur) run.cur.t = performance.now(); }); }
+function press(i) { if (!run || !run.cur || !run.cur.t) return; const c = run.cur, rt = performance.now() - c.t, ok = i === (ui.v.mode === "ink" ? c.ink : c.word); run.tr.push({ con: c.con, rt, ok }); run.cur = null; run.last = ok ? "" : "wrong key";
+  if (run.tr.length >= run.seq.length) { mine = run.tr; const s = stats(mine); stopRun(s ? "Run finished: " + Math.round(s.d) + " ms interference, " + s.err + " wrong of " + s.n + "." : "Too few right answers for an average. Try again."); } else timer = setTimeout(show, 500); draw(); }
+document.addEventListener("keydown", (e) => { if (!run || e.ctrlKey || e.metaKey || e.altKey) return; const i = KEYS.indexOf(e.key.toLowerCase()); if (i >= 0 && e.key.length === 1) { press(i); e.preventDefault(); } });
+function stage() {
+  P.clear(); const c = P.ctx, W = P.W, H = P.H, T = (s, y, o) => P.text(s, W / 2, y, Object.assign({ px: true, size: 12.5, align: "center", halo: false, color: L.col("ink") }, o));
+  P.rect(0, 0, 1, 1, { fill: L.col("neutral"), alpha: 0.18 }); const big = (w, ink) => T(NAMES[w], H * 0.42, { size: Math.min(52, W / 9), weight: 800, color: L.col(TONE[ink]) });
+  if (run) { T((ui.v.mode === "ink" ? "Colour of the INK?" : "What does the WORD say?") + "   " + Math.min(run.tr.length + 1, run.seq.length) + " of " + run.seq.length, 20, { weight: 600 }); if (run.cur) big(run.cur.word, run.cur.ink); else T(run.last || "+", H * 0.42, { size: run.last ? 15 : 28, color: L.col("ink2") }); }
+  else { T(note || (ui.v.mode === "ink" ? "Example: the right answer is BLUE, the colour of the ink" : "Example: the right answer is RED, the written word"), 20, { weight: 600 }); big(0, 2); }
+  const bw = (W - 60) / 4; NAMES.forEach((n, i) => { const x = 18 + i * (bw + 8), y = H - 50; c.fillStyle = L.col("surface"); c.fillRect(x, y, bw, 34); c.strokeStyle = L.col("axis"); c.lineWidth = 1.2; c.strokeRect(x, y, bw, 34); P.text(n[0] + " · " + n.toLowerCase(), x + bw / 2, y + 17, { px: true, size: 13, weight: 600, align: "center", baseline: "middle", halo: false, color: L.col("ink") }); });
+}
+P.interact({ down: (x, y, e) => { if (!run) return false; const px = P.X(x), py = P.Y(y); if (py > P.H - 60) { const bw = (P.W - 60) / 4, i = Math.floor((px - 14) / (bw + 8)); if (i >= 0 && i < 4) press(i); } return false; } });
+function kde(xs, t) { const h = 55; let s = 0; xs.forEach((x) => { s += Math.exp(-((t - x) ** 2) / (2 * h * h)); }); return s / (xs.length * h * 2.5066); }
+function draw() {
+  stage(); const me = mine && stats(mine), si = stats(sim.slice(0, shown)), sp = speeds(), truth = meanRT(sp.inc) - meanRT(sp.con);
+  const cv = []; const add = (s, w, dash) => { if (s) [["a", "s1"], ["b", "s8"]].forEach(([k, col]) => { const xs = L.linspace(200, 1600, 120), ys = xs.map((t) => kde(s[k], t)); cv.push({ xs, ys, col, w, dash, m: k === "a" ? s.con : s.inc }); }); };
+  if (me) { add(me, 2.6); } else add(si, 2.6); const top = Math.max(1e-4, ...cv.flatMap((q) => q.ys)) * 1.22; P2.setLimits([200, 1600], [0, top]);
+  P2.clear().axes({ xlabel: "reaction time (ms)", yticks: [], grid: false }); cv.forEach((q) => { P2.area(q.xs, q.ys, { color: L.col(q.col), alpha: 0.14 }); P2.line(q.xs, q.ys, { color: L.col(q.col), width: q.w }); P2.line([q.m, q.m], [0, top * 0.86], { color: L.col(q.col), width: 1.4, dash: [4, 3] }); });
+  P2.text(me ? "my run" : "simulated participant", P2.W - 16, 20, { px: true, size: 12, weight: 600, align: "right", color: L.col("ink") }); if (!cv.length) P2.text("waiting for enough trials", P2.W / 2, 90, { px: true, size: 12.5, align: "center", color: L.col("ink2") });
+  const hi = Math.max(300, truth * 1.3, si ? si.hi + 40 : 0, me ? me.hi + 40 : 0), lo = Math.min(-60, si ? si.lo - 30 : 0, me ? me.lo - 30 : 0); P3.setLimits([lo, hi], [0, 2]);
+  P3.clear().axes({ xlabel: "incongruent minus congruent (ms)", yticks: [], grid: true }); P3.vline(0, { color: L.col("ink"), width: 1.4 }); P3.vline(truth, { color: L.col("s3"), width: 2, dash: [5, 4] });
+  [["simulated", si, "s7", 1.45], ["my run", me, "s2", 0.6]].forEach(([t, s, col, y]) => { P3.text(t, 96, P3.Y(y), { px: true, size: 12, align: "right", baseline: "middle", color: L.col("ink") }); if (s) { P3.line([s.lo, s.hi], [y, y], { color: L.col(col), width: 5, alpha: 0.75 }); P3.dot(s.d, y, { r: 6, color: L.col(col) }); } });
+  const ms = (v) => Math.round(v) + " ms"; L.readout("#ro", { "expected in the model": ms(truth), "simulated interference": si ? ms(si.d) : "–", "my interference": me ? ms(me.d) + " (" + Math.round(me.lo) + " to " + Math.round(me.hi) + ")" : "no run yet", "my averages": me ? ms(me.con) + " / " + ms(me.inc) : "–", "my wrong answers": me ? me.err + " of " + me.n : "–", "leak of the other pathway": L.pct(leak(), 1) });
+}
+[P, P2, P3].forEach((q) => { q.ondraw = draw; });
+L.legend("#leg", [{ label: "congruent", color: L.col("s1"), kind: "line" }, { label: "incongruent", color: L.col("s8"), kind: "line" }, { label: "average", color: L.col("ink2"), kind: "dash" }, { label: "simulated, 95 % interval", color: L.col("s7"), kind: "dot" }, { label: "my run, 95 % interval", color: L.col("s2"), kind: "dot" }, { label: "expected in the model", color: L.col("s3"), kind: "dash" }]);
+let acc = 0;
+const loop = L.loop((dt) => { if (shown >= sim.length) { if (run) stopRun("Run stopped."); mine = null; seed++; simulate(); shown = 0; acc = 0; } acc += dt * sim.length / 5; shown = Math.min(sim.length, Math.floor(acc)); draw(); if (shown >= sim.length) return false; });
+L.playButton(ui.els.play, loop, ["▶ Simulated participant", "⏸ Pause"]);
+function init() { seed = 1; simulate(); shown = sim.length; }
+
+// mechanism flow: the model's own numbers
+(() => {
+  const vi = VINK, vw = VWORD, l = LEAK, tc = 1000 / (vi + l * vw), tn = 1000 / vi, tx = 1000 / (vi - l * vw);
+  const wordAt = (g, x, y, w, ink, s, a = 1) => g.text(x, y, w, { size: s, bold: true, color: ink, alpha: a });
+  const net = (g, p, o) => { const x0 = 74, x1 = g.W * 0.44, x2 = g.W - 88, yi = g.H * 0.3, yw = g.H * 0.72; g.box(x0 - 52, g.H * 0.51 - 26, 104, 52, { stroke: "axis", r: 6 }); wordAt(g, x0, g.H * 0.51, o.w || "RED", o.ink || "s1", 24);
+    const u = g.seg(p, 0.05, 0.4), v = g.seg(p, 0.45, 0.9), box = (y, t, sub, tone, on) => g.box(x1 - 62, y - 22, 124, 44, { tone, text: t, sub, alpha: on ? 1 : 0.45 });
+    g.arrow(x0 + 54, g.H * 0.46, x1 - 66, yi, { p: u, color: "s1", lw: o.li || 2.5 }); g.arrow(x0 + 54, g.H * 0.56, x1 - 66, yw, { p: Math.min(1, u * (o.fast ? 1.6 : 1)), color: "s8", lw: o.lw0 || 2.5 });
+    box(yi, "ink pathway", o.si || "says BLUE", "s1", true); box(yw, "reading pathway", o.sw || "says RED", "s8", !o.dimW);
+    if (o.out) { g.box(x2 - 60, g.H * 0.51 - 24, 120, 48, { tone: o.outTone || "s1", text: o.out, sub: o.outSub, alpha: 0.3 + 0.7 * v }); g.arrow(x1 + 66, yi, x2 - 64, g.H * 0.47, { p: v, color: "s1", lw: o.oi || 2.5 }); g.arrow(x1 + 66, yw, x2 - 64, g.H * 0.55, { p: v, color: "s8", lw: o.ow || 2.5 }); }
+    if (o.goal) { g.chip(x1, 16, o.goal, { tone: "s3", align: "center" }); } };
+  const race = (g, p, rows) => { const x = 128, w = g.W - x - 84, max = 520, u = p; rows.forEach(([t, ink, name, ms, tone], i) => { const y = g.H * (0.2 + 0.26 * i); wordAt(g, 64, y + 12, t, ink, 17); g.box(x, y, w, 24, { stroke: "axis", fill: "surface", r: 3 }); const now = Math.min(ms, max * u * 1.05); g.box(x, y, w * now / max, 24, { fill: tone, stroke: tone, alpha: 0.6, r: 3 }); g.text(x + 8, y + 12, name, { size: 11.5, bold: true, align: "left", color: "ink" }); if (now >= ms) g.text(x + w * ms / max + 8, y + 12, Math.round(350 + ms) + " ms", { size: 12, bold: true, align: "left" }); }); };
+  const steps = [
+    { how: 0, title: "Two pathways start", dur: 4, text: "The word RED, printed in blue. The eyes deliver both facts at once, and two pathways start working: one names the ink, one reads the word.", draw(g, p) { net(g, p, {}); } },
+    { how: 1, title: "Reading is stronger", dur: 4, text: "In the model the reading pathway collects evidence twice as fast: 6.7 per second against 3.3 for the ink. If you let it, RED would win.", draw(g, p) { net(g, p, { fast: true, lw0: 6, li: 2.5, si: "strength 3.3", sw: "strength 6.7", out: "RED", outTone: "s8", outSub: "wins by habit", ow: 6, oi: 2.5 }); } },
+    { how: 2, title: "The goal turns it down", dur: 4.5, text: "The goal \"name the ink\" keeps the ink pathway open and nearly closes the other. But 12.5 % of the reading signal still leaks through: $0.125 \\times 6.7 = 0.83$.", draw(g, p) { net(g, p, { goal: "goal: name the ink", dimW: true, si: "open: 3.3", sw: "leak: 0.83", oi: 5, ow: 1.6, out: "answer", outTone: "s1" }); } },
+    { how: 3, title: "Helped or hindered", dur: 5.5, text: "If the word agrees, its leak is added: 590 ms. Without a word: 650 ms. If it disagrees, it is subtracted: 750 ms. The harm (100 ms) is larger than the help (60 ms).", draw(g, p) { race(g, p, [["BLUE", "s1", "congruent", tc, "s1"], ["XXXX", "s1", "neutral", tn, "ink2"], ["RED", "s1", "incongruent", tx, "s8"]]); } },
+    { how: 4, title: "Turn the task around", dur: 4.5, text: "Now read the word. Its pathway is strong, and the leak of the weak ink pathway, $0.125 \\times 3.3 = 0.42$, hardly matters: 491 ms if they agree, 510 ms if not.", draw(g, p) { race(g, p, [["RED", "s8", "word and ink agree", 1000 / (vw + l * vi), "s1"], ["RED", "s1", "word and ink disagree", 1000 / (vw - l * vi), "s8"]]); } },
+    { how: 5, title: "Practice changes the balance", dur: 5, text: "People learned to call shapes by colour names. As the new pathway grew with training, the interference went first one way, then both ways, and after 20 days the opposite way. The bars show the idea, not measurements.", draw(g, p) { const x = 150, w = g.W - x - 40; [["day 1", 0.35, 1], ["day 5", 1, 1], ["day 20", 1.6, 1]].forEach(([t, s, c], i) => { const y = g.H * (0.14 + 0.29 * i), u = g.seg(p, i * 0.3, i * 0.3 + 0.35); g.text(24, y + 20, t, { size: 13, bold: true, align: "left", alpha: 0.3 + 0.7 * u }); g.text(x - 8, y + 9, "shape", { size: 11.5, align: "right" }); g.text(x - 8, y + 30, "ink", { size: 11.5, align: "right" }); g.box(x, y, w * 0.55 * s * u, 17, { fill: "s7", stroke: "s7", alpha: 0.6, r: 3 }); g.box(x, y + 21, w * 0.55 * c * u, 17, { fill: "s1", stroke: "s1", alpha: 0.6, r: 3 }); g.text(x, y + 51, ["the ink disturbs naming the shape", "each disturbs the other", "the shape disturbs naming the ink"][i], { size: 11.5, color: "ink2", align: "left", alpha: u, max: w }); }); } },
+  ];
+  L.flow({ title: "Watch two answers compete", steps, height: (w) => Math.max(240, Math.min(290, w * 0.44)) });
+})();
+init(); draw();
+</script>
+</body></html>

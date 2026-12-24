@@ -69,6 +69,21 @@ window.TOPICS = [
   { slug: "weber-fechner-stevens", cat: "sens", year: 1834, title: "Weber's law, Fechner's law and Stevens' power law",
     who: "Ernst Heinrich Weber (1834), Gustav Fechner (1860), S. S. Stevens (1957)", paper: "Elemente der Psychophysik (1860)",
     blurb: "We notice proportions, not amounts: the smallest visible difference grows with the size of what we compare, and sensation grows as a curve, not a straight line." },
+  { slug: "signal-detection", cat: "sens", year: 1954, title: "Signal detection theory",
+    who: "W. Wesley Peterson, Theodore Birdsall and William Fox; Wilson Tanner and John Swets (1954)", paper: "A decision-making theory of visual detection (1954)",
+    blurb: "Every yes-or-no judgement under uncertainty mixes two things, how well you can tell and how willing you are to say yes; signal detection theory pulls them apart." },
+  { slug: "stroop-effect", cat: "cons", year: 1935, title: "The Stroop effect and automaticity",
+    who: "John Ridley Stroop (1935)", paper: "Studies of interference in serial verbal reactions (1935)",
+    blurb: "Naming the ink of the word RED printed in blue is slow, because reading runs by itself; the delay measures how a practised skill gets in the way." },
+  { slug: "classical-conditioning", cat: "learn", year: 1897, title: "Classical conditioning",
+    who: "Ivan Pavlov and co-workers (from 1897)", paper: "Conditioned Reflexes (English translation 1927)",
+    blurb: "A signal that reliably announces food comes to make the mouth water; the learned response can be unlearned, but the old learning is still there." },
+  { slug: "shaping-reinforcement", cat: "learn", year: 1938, title: "Operant conditioning and shaping",
+    who: "B. F. Skinner (1938; shaping by hand 1943)", paper: "The Behavior of Organisms (1938)",
+    blurb: "Behaviour changes with its consequences; by rewarding small steps in the right direction you can teach an animal something it would never have done by itself." },
+  { slug: "working-memory", cat: "mem", year: 1974, title: "Working memory and the phonological loop",
+    who: "Alan Baddeley and Graham Hitch (1974); Baddeley, Thomson and Buchanan (1975)", paper: "Working memory (The Psychology of Learning and Motivation, vol. 8, 1974)",
+    blurb: "A small workspace with parts: an inner voice keeps words alive by repeating them, which is why long words are harder to hold and why saying \"the, the, the\" wipes out the difference." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.
