@@ -4,13 +4,13 @@
 ## Foundations: what psychology is and how it finds out
 What psychology is and why common sense is not enough | psychology is the science of mind and behaviour, explained at biological, mental, social and cultural levels, and it needs data because vivid anecdotes and hindsight mislead | what-is-psychology
 From philosophy to the first laboratory | how questions from Aristotle, Descartes and Locke became measurable when Wundt opened his Leipzig lab, and what structuralism and functionalism tried to do | history-first-lab
-Schools and perspectives | behaviourism, psychoanalysis, Gestalt, humanistic, cognitive, biological and sociocultural views and the biopsychosocial synthesis, as different questions about the same behaviour
-Theories, hypotheses and operational definitions | how a vague idea becomes a falsifiable prediction, and how the choice of measure (self-report, heart rate, behaviour) changes what a study can find
-Observation and case studies | naturalistic and laboratory observation, observer effects, coding schemes and why two observers must agree
-Surveys and sampling | populations and samples, random versus convenience sampling, nonresponse and question wording, and the WEIRD-sample problem
+Schools and perspectives | behaviourism, psychoanalysis, Gestalt, humanistic, cognitive, biological and sociocultural views and the biopsychosocial synthesis, as different questions about the same behaviour | schools-perspectives
+Theories, hypotheses and operational definitions | how a vague idea becomes a falsifiable prediction, and how the choice of measure (self-report, heart rate, behaviour) changes what a study can find | operational-definitions
+Observation and case studies | naturalistic and laboratory observation, observer effects, coding schemes and why two observers must agree | observation-methods
+Surveys and sampling | populations and samples, random versus convenience sampling, nonresponse and question wording, and the WEIRD-sample problem | surveys-sampling
 Correlation is not causation | correlational designs, third variables, reverse causation and what "controlling for" does | correlation-causation
 The experiment | independent and dependent variables, control groups, random assignment and confounds: the one design that licenses causal claims | experiments
-Expectations in research: placebo, demand and blinding | how participants' and researchers' expectations change results, and what single- and double-blind designs fix (with the Hawthorne effect's shaky original evidence)
+Expectations in research: placebo, demand and blinding | how participants' and researchers' expectations change results, and what single- and double-blind designs fix (with the Hawthorne effect's shaky original evidence) | blinding-placebo-demand
 Within-subject designs and counterbalancing | testing the same people in every condition, order effects from practice and fatigue, and how counterbalancing cancels them
 Research ethics | informed consent, deception and debriefing, ethics review after Tuskegee and the Belmont Report, the cases of Little Albert and Milgram, animal research and participant privacy
 

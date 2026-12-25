@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observation and case studies</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="observation-methods">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Two people watch the same playground for half an hour and note every time a particular child acts aggressively. Afterwards one has counted 12 incidents and the other 21. Did the child hit 12 times or 21? Neither observer is lying: they drew the line between rough play and aggression in different places, or one of them grew more lenient as the session wore on. Observation is how psychology studies behaviour that people cannot report about themselves, such as young children, animals, or habits nobody notices, but an observation is only as good as its definition. So observers work from a written <b>coding scheme</b>, they code the same sessions independently, and they report how well they agree. Raw agreement can flatter them: if the behaviour is rare, two observers who both say "no" almost all the time agree almost all the time without seeing anything. <b>Cohen's kappa</b> corrects for that.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Write a coding scheme: a definition of the behaviour in observable terms, with examples of what counts and what does not.</li>
+    <li>Split the session into short intervals (here 10 s), and let two trained observers code each interval independently: behaviour seen, yes or no.</li>
+    <li>Compare their codes interval by interval: raw agreement is the share of intervals with the same code.</li>
+    <li>Work out how often they would agree by chance alone, given how often each of them says yes.</li>
+    <li>Cohen's kappa is the agreement beyond chance, as a share of the largest possible agreement beyond chance.</li>
+    <li>Keep checking during the study: observers drift, so agreement is re-measured throughout and observers are retrained against standard recordings.</li>
+  </ol>
+</div>
+<h2>Watching behaviour where it happens</h2>
+<p><b>Naturalistic observation</b> records behaviour in its usual setting without interfering. Roger Barker and Herbert Wright's <i>One Boy's Day</i> (1951) is a minute-by-minute record of a full day in the life of a seven-year-old in a small Kansas town, written down by observers who took turns. In July 1960 Jane Goodall began watching chimpanzees at Gombe in Tanzania; within months she had seen them strip twigs and use them to fish termites out of mounds, overturning the belief that only humans made tools. Long, patient observation can find behaviour nobody thought to look for.</p>
+<p><b>Laboratory observation</b> sets up a standard situation and codes what happens in it. Mary Ainsworth's <a href="../../11-lifespan-development/attachment/index.html">Strange Situation</a> brings a one-year-old, a parent and a stranger into a playroom through a fixed series of separations and reunions, and trained coders classify the reunion behaviour from video. Standard situations make results comparable between children and laboratories; the price is that a playroom is not a home.</p>
+<p>A <b>case study</b> describes one person, or a few, in depth. The patient known as <a href="../../03-brain-biology/brain-structures/index.html">H.M.</a>, whose memory for new facts and events was lost after brain surgery in 1953 (William Scoville and Brenda Milner, 1957), showed that remembering can be separated from other abilities and shaped decades of memory research. Case studies are strong at raising hypotheses and at refuting claims that something is impossible: one clear counterexample is enough. They are weak at showing how common something is or what causes it, and their stories can grow in the retelling. Accounts of <a href="../../03-brain-biology/brain-structures/index.html">Phineas Gage</a>, the railway foreman who survived an iron rod through his frontal lobe in 1848, became more dramatic over the decades; the historian Malcolm Macmillan (2000) found that much of the later description of his "ruined" personality had no basis in the original reports, and that Gage later worked for years as a stagecoach driver in Chile.</p>
+<h2>Coding schemes and agreement</h2>
+<p>A coding scheme turns a stream of behaviour into data. Its categories should be observable ("hits, pushes, kicks or grabs at another child", not "is hostile"), mutually exclusive and, between them, cover everything that can happen. Observers can record each <i>event</i>, or they can use <b>interval recording</b>: divide the session into short intervals and note for each one whether the behaviour occurred. Before the real study, observers train on recordings that experts have coded, until they agree with those master codes.</p>
+<p>The obvious measure of <b>inter-observer agreement</b>, the share of intervals coded the same, is misleading when the behaviour is rare or very common. The psychologist Jacob Cohen proposed in 1960 to subtract the agreement expected by chance:</p>
+$$ \kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = p_A\, p_B + (1 - p_A)(1 - p_B) $$
+<span class="fx"><b>In words:</b> kappa compares the agreement the observers achieved with the agreement two people would reach by guessing at their own rates. If observer A says yes in 20 % of intervals and B in 25 %, they would agree on "yes" by luck in 5 % and on "no" in 60 % of intervals, so 65 % agreement is the chance level; only agreement above that counts. Kappa is 1 for perfect agreement, 0 for chance level and negative for worse than chance.<span class="sym">$\kappa$ — Cohen's kappa (no unit); $p_o$ — observed share of intervals coded the same; $p_e$ — agreement expected by chance; $p_A, p_B$ — share of intervals each observer codes "yes"</span></span>
+<p>Kappa has its own catch. With the same observers and the same skill, kappa falls when the behaviour becomes rare, because chance agreement rises towards 1. Alvan Feinstein and Domenic Cicchetti (1990) called this the paradox of "high agreement but low kappa" and recommended reporting the agreement on "yes" and on "no" separately as well. Verbal labels such as "moderate" for 0.41 to 0.60 and "substantial" for 0.61 to 0.80 come from J. Richard Landis and Gary Koch (1977), who themselves called them arbitrary. The same kappa is used for agreement between clinicians on <a href="../../15-mental-health/what-is-disorder/index.html">diagnoses</a>.</p>
+<h2>Observer effects</h2>
+<ul>
+  <li><b>Reactivity.</b> People and animals behave differently when they know they are watched. Observers therefore spend time in the setting until they are ignored, use one-way mirrors or cameras, or compare periods with and without an observer. The famous "Hawthorne effect" is often cited here, but its original evidence is much weaker than its reputation (see <a href="../../01-foundations-methods/blinding-placebo-demand/index.html">placebo, demand and blinding</a>).</li>
+  <li><b>Observers react to being checked, too.</b> John Reid (1970) found that trained observers agreed well with a criterion while they knew their reliability was being assessed, and that agreement dropped by about 25 percentage points on average on the first day they believed nobody was checking.</li>
+  <li><b>Expectations.</b> In a study by Ronald Kent, K. Daniel O'Leary and colleagues (1974), observers who were told that a treatment should reduce children's disruptive behaviour rated the children as improved in their overall impressions, but their codes of specific, clearly defined behaviours did not change. Precise definitions protect against bias; global impressions do not.</li>
+  <li><b>Drift.</b> Over weeks, pairs of observers can develop private interpretations of the code and still agree with each other while drifting away from the original definition (Lewis Taplin and John Reid, 1973). Regular recalibration against master-coded recordings catches this.</li>
+</ul>
+<div class="callout"><b>Ethics of observation</b>Watching people in public places is usually acceptable; recording them, watching them in private settings or deceiving them is not, without consent and ethics review. A notorious example is Laud Humphreys' <i>Tearoom Trade</i> (1970): he covertly observed men in public toilets, noted their car number plates to find their addresses, and later interviewed them at home in disguise, putting them at risk of exposure. Studies of children need consent from parents and, as far as possible, the children's own agreement. David Rosenhan's 1973 report of fake patients in psychiatric hospitals, an observation study built on deception, is now itself in doubt (see <a href="../../15-mental-health/what-is-disorder/index.html">what counts as a disorder</a>).</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"90 % agreement means the coding is reliable."</b> For a behaviour that occurs in 3 % of intervals, two observers who never say yes agree 97 % of the time. Look at kappa, and at agreement on the "yes" intervals.</li>
+  <li><b>"High agreement means the coding is right."</b> Two observers can share the same mistake, for example after drifting together. Agreement shows reliability, not validity.</li>
+  <li><b>"A case study proves the rule."</b> One case can show that something is possible, or refute "never"; it cannot show how often something happens or why.</li>
+  <li><b>"A kappa above 0.6 is good everywhere."</b> The benchmarks are conventions, and kappa depends on how common the behaviour is. Compare kappas only at similar prevalence.</li>
+</ul></div>
+<p><b>About the model.</b> The session and the two observers are simulated. The session has 180 intervals of 10 s (30 minutes); each interval contains the behaviour with the probability set by "how common". Each observer sees evidence equal to $d$ if the behaviour happened and 0 if not, plus their own independent normal noise with a spread of 1, and codes "yes" when the evidence exceeds $d/2$. The clarity of the definition sets $d$ from 0.5 (vague) to 4 (very clear). With drift, observer B's threshold falls steadily during the session, by the drift value (in units of the noise) at the end, so B codes more and more borderline intervals as aggression. Real observers also make correlated errors on genuinely ambiguous moments, which would raise agreement without making either of them more accurate.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (clarity 0.60, no drift, behaviour in 15 % of intervals): raw agreement 82 %, chance agreement 64 %, kappa 0.51.</li>
+  <li>Make the behaviour rare (3 %): raw agreement stays at 82 %, but kappa falls to 0.22. Make it common (40 %): still 82 % raw agreement, but kappa 0.63. The observers did not change, and raw agreement did not notice anything; only kappa reflects that agreement on a rare behaviour is mostly agreement on "no".</li>
+  <li>Back at 15 %, set the clarity to 1: both observers rarely miss or invent an event, raw agreement reaches 95 % and kappa 0.83. At clarity 0.2 kappa falls to 0.16, barely above chance.</li>
+  <li>Set drift to 1.5: observer B ends up coding "yes" in far more intervals than A (37 % against 25 %), and agreement falls from 87 % in the first quarter of the session to 56 % in the last. Press ▶ to watch the extra orange marks pile up towards the end.</li>
+</ul></div>
+<div class="refs">References: R. G. Barker and H. F. Wright, "One Boy's Day: A Specimen Record of Behavior" (Harper, 1951); W. B. Scoville and B. Milner, "Loss of recent memory after bilateral hippocampal lesions", Journal of Neurology, Neurosurgery and Psychiatry 20, 11–21 (1957); J. Cohen, "A coefficient of agreement for nominal scales", Educational and Psychological Measurement 20, 37–46 (1960); J. Goodall, "In the Shadow of Man" (Houghton Mifflin, 1971); J. B. Reid, "Reliability assessment of observation data: a possible methodological problem", Child Development 41, 1143–1150 (1970); L. Humphreys, "Tearoom Trade" (Aldine, 1970); P. S. Taplin and J. B. Reid, "Effects of instructional set and experimenter influence on observer reliability", Child Development 44, 547–554 (1973); R. N. Kent, K. D. O'Leary, C. Diament and A. Dietz, "Expectation biases in observational evaluation of therapeutic change", Journal of Consulting and Clinical Psychology 42, 774–780 (1974); J. R. Landis and G. G. Koch, "The measurement of observer agreement for categorical data", Biometrics 33, 159–174 (1977); M. D. S. Ainsworth and others, "Patterns of Attachment" (Erlbaum, 1978); A. R. Feinstein and D. V. Cicchetti, "High agreement but low kappa: I. The problems of two paradoxes", Journal of Clinical Epidemiology 43, 543–549 (1990); M. Macmillan, "An Odd Kind of Fame: Stories of Phineas Gage" (MIT Press, 2000); R. Bakeman and V. Quera, "Sequential Analysis and Observational Methods for the Behavioral Sciences" (Cambridge University Press, 2011).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const T = 180;
+let seed = 11, U = [], EA = [], EB = [], tShown = T;
+const P = new L.Plot("#c", { height: 190, xlim: [0, T], ylim: [0, 3.3], pad: { l: 90, b: 30, r: 10, t: 6 } });
+const P2 = new L.Plot("#c2", { height: 210, xlim: [0, 0.5], ylim: [0, 1], pad: { l: 50, b: 34, r: 10, t: 8 } });
+const f2 = (v) => v.toFixed(2);
+const ui = L.controls("#ctl", {
+  clar: { label: "clarity of the coding definition", min: 0, max: 1, step: 0.05, value: 0.6, fmt: f2 },
+  drift: { label: "observer B's drift by the end (noise SD)", min: 0, max: 2, step: 0.1, value: 0, fmt: (v) => v.toFixed(1) },
+  prev: { label: "how common the behaviour is", min: 0.01, max: 0.5, step: 0.01, value: 0.15, fmt: (v) => Math.round(100 * v) + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Watch the session", primary: true, id: "play" }, { label: "New session", onClick: () => { seed++; init(); tShown = T; draw(); } }] },
+}, () => { tShown = T; draw(); });
+const dOf = (clar) => 0.5 + 3.5 * clar;
+function init() { const R = L.Random(seed); U = L.range(T).map(() => R.u()); EA = L.range(T).map(() => R.n()); EB = L.range(T).map(() => R.n()); }
+function code(clar, drift, prev) {
+  const d = dOf(clar), tr = [], A = [], B = [];
+  for (let t = 0; t < T; t++) { const y = U[t] < prev ? 1 : 0; tr.push(y); A.push(d * y + EA[t] > d / 2 ? 1 : 0); B.push(d * y + EB[t] > d / 2 - drift * t / T ? 1 : 0); }
+  return { tr, A, B };
+}
+function agree(A, B, t0, t1) {
+  let same = 0, ya = 0, yb = 0; const n = Math.max(1, t1 - t0);
+  for (let t = t0; t < t1; t++) { same += A[t] === B[t] ? 1 : 0; ya += A[t]; yb += B[t]; }
+  const po = same / n, pa = ya / n, pb = yb / n, pe = pa * pb + (1 - pa) * (1 - pb);
+  return { po, pe, pa, pb, k: pe < 1 ? (po - pe) / (1 - pe) : NaN, n };
+}
+// expected agreement and kappa for a long session (analytic, errors independent given the truth)
+function expected(clar, drift, prev) {
+  const d = dOf(clar), aT = L.normCdf(d / 2, 0, 1), aF = 1 - aT; let po = 0, pb = 0;
+  for (let t = 0; t < T; t++) { const dl = drift * t / T, bT = L.normCdf(d / 2 + dl, 0, 1), bF = 1 - L.normCdf(d / 2 - dl, 0, 1);
+    po += prev * (aT * bT + (1 - aT) * (1 - bT)) + (1 - prev) * (aF * bF + (1 - aF) * (1 - bF)); pb += prev * bT + (1 - prev) * bF; }
+  po /= T; pb /= T; const pa = prev * aT + (1 - prev) * aF, pe = pa * pb + (1 - pa) * (1 - pb);
+  return { po, k: (po - pe) / (1 - pe) };
+}
+function draw() {
+  const { clar, drift, prev } = ui.v, C = code(clar, drift, prev), n = Math.max(1, tShown);
+  P.clear().axes({ xlabel: "time in the session (10-second intervals)", yticks: [], grid: false, xticks: [0, 30, 60, 90, 120, 150, 180] });
+  const rows = [["true events", C.tr, "ink2", 2.3], ["observer A", C.A, "s1", 1.3], ["observer B", C.B, "s2", 0.3]];
+  rows.forEach(([lab, arr, c, y0]) => {
+    P.rect(0, y0, T, y0 + 0.8, { fill: L.col("neutral"), alpha: 0.5 });
+    for (let t = 0; t < n; t++) if (arr[t]) P.rect(t, y0, t + 1, y0 + 0.8, { fill: L.col(c), alpha: 0.95 });
+    P.text(lab, 0, y0 + 0.4, { size: 11.5, align: "right", baseline: "middle", dx: -6, color: L.col("ink") });
+  });
+  for (let t = 0; t < n; t++) if (C.A[t] !== C.B[t]) P.rect(t, 0.02, t + 1, 0.22, { fill: L.col("s8"), alpha: 0.9 });
+  P.text("disagree", 0, 0.12, { size: 10.5, align: "right", baseline: "middle", dx: -6, color: L.col("s8") });
+  if (n < T) P.vline(n, { color: L.col("ink"), width: 1.5 });
+  // kappa and raw agreement against prevalence for these observers
+  const ps = L.linspace(0.01, 0.5, 50), ex = ps.map((p) => expected(clar, drift, p)), S = agree(C.A, C.B, 0, n);
+  P2.clear().axes({ xlabel: "how common the behaviour is (share of intervals)", ylabel: "agreement", xfmt: (v) => Math.round(100 * v) + " %", grid: true });
+  P2.line(ps, ex.map((e) => e.po), { color: L.col("s1"), width: 2.2 });
+  P2.line(ps, ex.map((e) => Math.max(0, e.k)), { color: L.col("s7"), width: 2.2 });
+  P2.vline(prev, { color: L.col("ink2"), dash: [3, 3] });
+  P2.dot(prev, S.po, { r: 5, color: L.col("s1") }); if (isFinite(S.k)) P2.dot(prev, Math.max(0, S.k), { r: 5, color: L.col("s7") });
+  const q = Math.round(T / 4), first = agree(C.A, C.B, 0, Math.min(n, q)), last = n > T - q ? agree(C.A, C.B, T - q, n) : null;
+  const truthRate = L.sum(C.tr.slice(0, n)) / n;
+  L.readout("#ro", {
+    "raw agreement": L.pct(S.po, 0), "agreement by chance": L.pct(S.pe, 0), "Cohen's kappa": isFinite(S.k) ? f2(S.k) : "–",
+    "A codes yes": L.pct(S.pa, 0), "B codes yes": L.pct(S.pb, 0), "really happened": L.pct(truthRate, 0),
+    "agreement: first / last quarter": L.pct(first.po, 0) + " / " + (last ? L.pct(last.po, 0) : "–"),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "behaviour really happened", color: L.col("ink2"), kind: "box" }, { label: "coded by A", color: L.col("s1"), kind: "box" }, { label: "coded by B", color: L.col("s2"), kind: "box" }, { label: "A and B disagree", color: L.col("s8"), kind: "box" }]);
+L.legend("#leg2", [{ label: "raw agreement (long run)", color: L.col("s1"), kind: "line" }, { label: "Cohen's kappa (long run)", color: L.col("s7"), kind: "line" }, { label: "this session", color: L.col("ink2"), kind: "dot" }]);
+const loop = L.loop((dt) => { if (tShown >= T) tShown = 0; tShown = Math.min(T, tShown + Math.max(1, Math.round(30 * dt))); draw(); if (tShown >= T) return false; });
+L.playButton(ui.els.play, loop, ["▶ Watch the session", "⏸ Pause"]);
+
+// mechanism flow: 20 intervals of the lab's session, coded, compared and corrected for chance; then drift
+(() => {
+  init();
+  const C = code(0.6, 0, 0.15);
+  // pick the 20-interval window with the most events
+  let best = 0, bw = 0; for (let s = 0; s + 20 <= T; s++) { const k = L.sum(C.tr.slice(s, s + 20)) + L.sum(C.A.slice(s, s + 20)); if (k > best) { best = k; bw = s; } }
+  const tr = C.tr.slice(bw, bw + 20), A = C.A.slice(bw, bw + 20), B = C.B.slice(bw, bw + 20), S = agree(A, B, 0, 20);
+  const nSame = Math.round(S.po * 20), nA = L.sum(A), nB = L.sum(B);
+  const Cd = code(0.6, 1.5, 0.15), q = T / 4, dF = agree(Cd.A, Cd.B, 0, q), dL = agree(Cd.A, Cd.B, T - q, T);
+  const grid = (g, rowsShown, upto, hl) => { const x0 = g.W * 0.2, w = (g.W * 0.76) / 20, rows = [["observer A", A, "s1"], ["observer B", B, "s2"]];
+    rows.forEach(([lab, arr, tone], r) => { if (r >= rowsShown) return; const y = g.H * 0.3 + r * 46; g.text(x0 - 8, y + 16, lab, { size: 12, align: "right", bold: true });
+      for (let i = 0; i < 20; i++) { const on = i < upto; g.box(x0 + i * w + 1, y, w - 2, 32, { tone: on && arr[i] ? tone : null, fill: on && arr[i] ? null : "grid", alpha: on ? 0.95 : 0.3 }); if (on) g.text(x0 + i * w + w / 2, y + 16, arr[i] ? "Y" : "N", { size: 10.5, bold: true }); } });
+    if (hl) for (let i = 0; i < 20; i++) { const xm = x0 + i * w + w / 2, y = g.H * 0.3 + 98; g.text(xm, y, A[i] === B[i] ? "✓" : "✗", { size: 13, bold: true, color: A[i] === B[i] ? "good" : "bad" }); }
+    return { x0, w }; };
+  const steps = [
+    { how: 0, title: "A coding scheme", dur: 4, text: "Before anyone watches, the behaviour is defined in observable terms: what counts as an aggressive act, and what does not.",
+      draw(g, p) { g.box(g.W * 0.08, g.H * 0.14, g.W * 0.84, 46, { tone: "s3", alpha: 0.9, text: "AGGRESSIVE ACT: hits, pushes, kicks or grabs at another child", size: 12.5 });
+        ["counts: shoving a child off the swing", "counts: snatching a toy away", "does not count: play-fighting with laughter", "does not count: an accidental bump"].forEach((t, i) => g.text(g.W * 0.12, g.H * (0.42 + 0.11 * i), t, { size: 12.5, align: "left", alpha: g.seg(p, 0.15 + 0.18 * i, 0.35 + 0.18 * i), color: i < 2 ? "ink" : "ink2" })); } },
+    { how: 1, title: "Two observers, 20 intervals", dur: 5, text: "Twenty 10-second intervals from the simulated session. A and B code each interval independently: Y if they saw an aggressive act, N if not. A codes Y in " + nA + ", B in " + nB + ".",
+      draw(g, p) { grid(g, 2, Math.floor(1 + 19 * g.seg(p, 0, 0.9)), false); } },
+    { how: 2, title: "Raw agreement", dur: 4, text: "They gave the same code in " + nSame + " of the 20 intervals: raw agreement " + Math.round(100 * S.po) + " %.",
+      draw(g, p) { grid(g, 2, 20, p > 0.2); g.chip(g.W / 2, g.H * 0.85, "same code in " + nSame + " / 20 = " + Math.round(100 * S.po) + " %", { tone: "s1", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 3, title: "Agreement by chance", dur: 5, text: "Guessing at their own rates (" + nA + "/20 and " + nB + "/20 yes), they would agree on yes " + Math.round(100 * S.pa * S.pb) + " % and on no " + Math.round(100 * (1 - S.pa) * (1 - S.pb)) + " % of the time: $p_e = " + f2(S.pe) + "$.",
+      draw(g, p) { grid(g, 2, 20, true); const u = g.seg(p, 0.2, 0.6);
+        g.chip(g.W * 0.3, g.H * 0.85, "both yes by luck: " + f2(S.pa) + " × " + f2(S.pb), { tone: "s4", alpha: u }); g.chip(g.W * 0.72, g.H * 0.85, "both no by luck: " + f2(1 - S.pa) + " × " + f2(1 - S.pb), { tone: "ink2", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "Cohen's kappa", dur: 5, text: "$\\kappa = (" + f2(S.po) + " - " + f2(S.pe) + ") / (1 - " + f2(S.pe) + ") = " + f2(S.k) + "$: they achieved this share of the agreement that was possible beyond chance.",
+      draw(g, p) { const x0 = g.W * 0.1, w = g.W * 0.8, y = g.H * 0.4, u = g.seg(p, 0.1, 0.7);
+        g.box(x0, y, w, 40, { fill: "grid", alpha: 0.6 }); g.box(x0, y, w * S.pe, 40, { tone: "ink2", alpha: 0.6, text: "chance " + Math.round(100 * S.pe) + " %", size: 12 });
+        g.box(x0 + w * S.pe, y, w * (S.po - S.pe) * u, 40, { tone: "s7", alpha: 0.95 }); g.text(x0 + w * (S.pe + (1 - S.pe) / 2), y + 62, "possible beyond chance: " + Math.round(100 * (1 - S.pe)) + " points", { size: 12, color: "ink2" });
+        g.chip(g.W / 2, g.H * 0.2, "kappa = " + f2(S.k), { tone: "s7", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 5, title: "Drift over the session", dur: 5, text: "If B gradually counts rough play as aggression (drift 1.5), agreement over the whole 30-minute session falls from " + Math.round(100 * dF.po) + " % in the first quarter to " + Math.round(100 * dL.po) + " % in the last. Re-checking and retraining catch this.",
+      draw(g, p) { const x0 = g.W * 0.1, w = (g.W * 0.8) / T, u = g.seg(p, 0, 0.8), upto = Math.floor(T * u);
+        [["A", Cd.A, "s1", 0.3], ["B", Cd.B, "s2", 0.45]].forEach(([lab, arr, tone, fy]) => { g.text(x0 - 8, g.H * fy + 12, lab, { size: 12, align: "right", bold: true }); g.box(x0, g.H * fy, g.W * 0.8, 24, { fill: "grid", alpha: 0.4 });
+          for (let t = 0; t < upto; t++) if (arr[t]) g.box(x0 + t * w, g.H * fy, Math.max(1.5, w), 24, { tone, alpha: 0.95 }); });
+        g.chip(g.W * 0.25, g.H * 0.75, "first quarter: " + Math.round(100 * dF.po) + " %", { tone: "s3", alpha: g.seg(p, 0.3, 0.5) }); g.chip(g.W * 0.75, g.H * 0.75, "last quarter: " + Math.round(100 * dL.po) + " %", { tone: "s8", alpha: g.seg(p, 0.8, 1) }); } },
+  ];
+  L.flow({ title: "Watch two observers code a session", steps, height: (w) => Math.max(300, Math.min(360, w * 0.54)) });
+})();
+init(); tShown = T; draw();
+</script>
+</body></html>

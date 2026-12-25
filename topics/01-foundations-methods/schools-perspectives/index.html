@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schools and perspectives</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="schools-perspectives">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A six-year-old is bitten by a big dog in the park, and from then on she screams whenever a dog comes near. Ask three psychologists why, and you get three answers that sound like rivals. A learning psychologist says the sight of a dog was paired with pain, so the sight alone now triggers alarm. A cognitive psychologist says she has formed a belief, "dogs bite", and fear follows the belief. A biological psychologist notes that some children are born with a more reactive alarm system, and the bite landed on one of them. The old <b>schools</b> of psychology were built around answers like these. Today they are better read as <b>perspectives</b>: different questions about the same behaviour, each with its own methods. The useful test is not which one sounds right, but where they predict <i>different</i> things, because there an observation can decide.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Start from one concrete behaviour: a child bitten by a dog now fears dogs.</li>
+    <li>The learning (behaviourist) model: the dog was paired with pain; with every frightening pairing the association grows, and it spreads to things that look similar.</li>
+    <li>The cognitive model: she now believes "dogs bite"; fear follows that belief and applies to anything she counts as a dangerous dog.</li>
+    <li>The biological model: a reactive temperament, partly inherited, amplifies the alarm to any sudden, intense event, bite or no bite.</li>
+    <li>Test the models in a new situation, such as a small calm puppy: they disagree, and the disagreement is what an observation can settle.</li>
+    <li>The biopsychosocial synthesis: real fear needs several of these at once, and each perspective suggests a different way to help.</li>
+  </ol>
+</div>
+<h2>A century of schools</h2>
+<p>When psychology became a laboratory science (see <a href="../../01-foundations-methods/history-first-lab/index.html">the first laboratory</a>), its founders argued about what it should study: Wilhelm Wundt's and Edward Titchener's search for the elements of conscious experience (<b>structuralism</b>) or William James's question of what the mind is for (<b>functionalism</b>). In the next fifty years the field split into schools, each with a founder, a method and a manifesto.</p>
+<ul>
+  <li><b>Psychoanalysis</b> (Sigmund Freud, <i>The Interpretation of Dreams</i>, 1900): behaviour is driven by wishes and conflicts we are not aware of, and early childhood shapes adult life. Method: the clinical case, interpreted by the analyst.</li>
+  <li><b>Gestalt psychology</b> (Max Wertheimer's 1912 study of apparent motion, with Wolfgang Köhler and Kurt Koffka): we perceive organised wholes, not sums of sensations. Method: demonstrations and perception experiments.</li>
+  <li><b>Behaviourism</b> (John B. Watson's 1913 manifesto, then B. F. Skinner): psychology should study only observable behaviour and how the environment shapes it, through <a href="../../06-learning/classical-conditioning/index.html">conditioning</a> and <a href="../../06-learning/shaping-reinforcement/index.html">reinforcement</a>. Method: controlled experiments, often with animals.</li>
+  <li><b>Humanistic psychology</b> (Carl Rogers, Abraham Maslow; the "third force" of the 1950s and 1960s): people strive to grow, and the person's own experience and choices matter. Method: therapy and self-report.</li>
+  <li><b>Cognitive psychology</b> (George Miller's 1956 paper on the limits of memory span, Noam Chomsky's 1959 review of Skinner, Ulric Neisser's textbook <i>Cognitive Psychology</i>, 1967): the mind is an information-processing system whose memories, beliefs and rules can be inferred from behaviour. This was the <b>cognitive revolution</b>.</li>
+  <li><b>Biological psychology</b> (from Donald Hebb's <i>The Organization of Behavior</i>, 1949, to brain imaging and genetics): behaviour is implemented by nerve cells, hormones and genes. <b>Evolutionary psychology</b> asks why these mechanisms were selected.</li>
+  <li><b>Sociocultural psychology</b> (Lev Vygotsky in the 1920s and 1930s; cross-cultural research since the 1960s): thinking and feeling are shaped by other people, language and culture.</li>
+</ul>
+<p>Few psychologists today belong to one school. Most work at one or two <b>levels of analysis</b> and borrow methods from all of them, and the psychiatrist George Engel's <b>biopsychosocial model</b> (1977) made the combination explicit (see <a href="../../01-foundations-methods/what-is-psychology/index.html">what psychology is</a>). What survives of each school is usually its question and its method, rather than its grand theory.</p>
+<h2>Three working models of one fear</h2>
+<p>To compare perspectives, turn each into a small model that makes a prediction. The lab does this for the bitten child with three deliberately simple models; all the numbers are illustrations, not measurements of a real child. The learning model is the <a href="../../06-learning/classical-conditioning/index.html">Rescorla–Wagner rule</a> with a <b>generalisation gradient</b>:</p>
+$$ F_L = 100\,\big(1 - (1 - \alpha)^{n}\big)\, e^{-(1 - s)^2 / (2 w^2)} $$
+<span class="fx"><b>In words:</b> each frightening encounter closes a fixed share $\alpha$ of the gap between the current association and its maximum, so fear grows fast at first and then levels off. In a new situation the learned fear is scaled down by how much it looks like the original dog: a bell-shaped gradient that is 1 for the same dog and falls off as the situation looks less like it.<span class="sym">$F_L$ — fear predicted by the learning model (0–100); $n$ — number of frightening dog encounters (pairings); $\alpha$ — learning rate per pairing, here 0.35; $s$ — similarity of the new situation to the dog that bit her (0–1); $w$ — width of the gradient, here 0.35</span></span>
+$$ F_C = 100\, b\, D\, A, \qquad F_B = 100\, r\, I $$
+<span class="fx"><b>In words:</b> in the cognitive model fear is her belief that dogs bite, applied to anything she classifies as a dog and judges able to reach her: a puppy counts fully, a photo hardly at all, a cat not at all, however similar it looks. In the biological model fear is her temperamental reactivity times how sudden and intense the event is: it predicts alarm at a thunderclap as much as at a barking dog, and does not depend on the bite.<span class="sym">$F_C, F_B$ — fear predicted by the cognitive and the biological model (0–100); $b$ — strength of her belief that dogs bite (0–1); $D$ — 1 if she counts it as a dog, else 0; $A$ — whether it could reach her (photo 0.1, otherwise 1 or 0); $r$ — temperamental reactivity (0–1); $I$ — how sudden and intense the event is (0–1)</span></span>
+<p>The combined model in the lab is one simple way to join them: temperament sets how strongly learning and belief are expressed, $F = (0.6 + 0.8\,r)\,(F_L + F_C)/2 + 0.25\,F_B$, capped at 100. Any real synthesis would have to be fitted to data; the point is that the parts interact rather than add up separately.</p>
+<p>The same case has been argued over before. In 1909 Freud described "Little Hans", a five-year-old boy afraid of horses, and explained the fear as displaced fear of his father in an Oedipal conflict. Joseph Wolpe and Stanley Rachman (1960) reread the case report and pointed out that the fear had begun after Hans saw a horse fall down in the street: to them it was conditioning. Neither reading was ever put to a test, because a single retrospective case cannot decide between them. Only a prediction about a new situation can.</p>
+<h2>Evidence check</h2>
+<ul>
+  <li><b>Conditioning alone does not explain who develops a fear.</b> Stanley Rachman (1977) listed three routes into fear: direct conditioning, watching others be afraid, and being told that something is dangerous. In a small study of people with and without dog fear, Peter DiNardo and colleagues (1988) found painful or frightening encounters with dogs common in both groups; what differed was how strongly the fearful people expected harm the next time. That is evidence for combining the learning and the cognitive model, not choosing one.</li>
+  <li><b>Temperament matters, and its effect is large.</b> Jerome Kagan's group found that about 15 to 20 % of toddlers are consistently shy and wary of the unfamiliar (<b>behavioural inhibition</b>). A meta-analysis of seven follow-up studies (Jacqueline Clauss and Jennifer Blackford, 2012) found that 43 % of inhibited children later met criteria for social anxiety disorder, against about 12 % of other children: an odds ratio of 7.6.</li>
+  <li><b>Not every school's theory survived.</b> Freud's specific developmental claims, such as the Oedipus complex, have little empirical support, although the broader idea that much mental processing is unconscious is now mainstream in a cognitive form (John Kihlstrom, 1987). Maslow's "hierarchy of needs" is famous, but reviews found little support for the strict order of needs (Mahmoud Wahba and Lawrence Bridwell, 1976); in data from 123 countries the needs mattered for well-being largely independently of that order (Louis Tay and Ed Diener, 2011).</li>
+  <li><b>What lasted.</b> Conditioning effects and Gestalt grouping principles replicate very reliably (Johan Wagemans and colleagues reviewed a century of Gestalt work in 2012); exposure therapy, the behaviourists' treatment for fears, beats no treatment by a large margin and placebo treatments by a medium one in specific phobias (Kate Wolitzky-Taylor and colleagues, 2008); and the humanistic emphasis on the therapeutic relationship is borne out by a correlation of about $r = 0.28$ between the quality of the alliance and the outcome of therapy (see <a href="../../15-mental-health/therapy-evidence/index.html">does therapy work?</a>).</li>
+</ul>
+<div class="callout"><b>Ethics of the founding studies</b>Watson and Rosalie Rayner's "Little Albert" study (1920) deliberately frightened an 11-month-old baby with loud noises to condition fear of a white rat, without meaningful consent and without removing the fear afterwards; later attempts by other researchers to condition fear of ordinary objects in infants did not reliably succeed (Ben Harris, 1979, reviews how the story grew in textbooks). Freud's case reports were written by the therapist, without independent records. Today such work needs informed consent, ethics review and a plan to undo any harm, and a fear in a child is studied with observation and with treatment trials, not by creating it.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Psychology is a set of rival schools, and you have to pick one."</b> The schools were historical camps; most current research combines several perspectives on one question.</li>
+  <li><b>"Behaviourism denied that people think."</b> Watson wanted thinking left out of scientific explanations because it could not be observed; Skinner treated thoughts as behaviour too. What the cognitive revolution added was testable models of the inner steps.</li>
+  <li><b>"Biological means fixed."</b> A reactive temperament raises risk; it does not make fear inevitable, and behaviourally inhibited children often become less shy as they grow up.</li>
+  <li><b>"If every perspective explains the case, they are all equally good."</b> Explaining a case after the fact is easy. A model earns credit by predicting something that a rival model gets wrong.</li>
+</ul></div>
+<p><b>About the model.</b> The child is simulated, and so are the three models: each is a caricature that keeps only the core idea of a perspective. The learning model uses a learning rate of 0.35 per frightening encounter and a generalisation width of 0.35; the six test situations have illustrative similarity values (the same dog 1.0, a barking big dog 0.8, a photo of a big dog 0.6, a calm puppy 0.45, a cat 0.3, a thunderclap 0) and intensity values (0.9, 1.0, 0.05, 0.3, 0.3, 1.0). The cognitive model counts the three dogs and the photo as dogs, but the photo as only 10 % able to reach her. Real fears also come from watching and listening to others (the social route), and they change with time and with how parents react, which the lab leaves out.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (3 encounters, belief 0.60, reactivity 0.40), testing the calm puppy: the learning model predicts fear 21, the cognitive model 60, the temperament model 12. They disagree by 48 points, the largest disagreement of any situation, so watching her meet a puppy would tell the models apart.</li>
+  <li>Switch the test to the dog photo: now the learning model predicts more fear than the cognitive model (38 against 6), because the photo looks like the dog but cannot bite.</li>
+  <li>Press ▶ to replay the encounters one by one: only the blue learning bars grow, levelling off near the top after about 8 encounters (the same dog reaches 97). Belief and temperament do not depend on the number of bites in these models.</li>
+  <li>Set the encounters and the belief to 0 and the reactivity to 1: the child has never been bitten, but the temperament model predicts fear 100 at a thunderclap and a barking dog, 30 at a puppy. A fear does not need a conditioning event in this model.</li>
+</ul></div>
+<div class="refs">References: S. Freud, "Die Traumdeutung" (Deuticke, 1900) and "Analyse der Phobie eines fünfjährigen Knaben" (1909); M. Wertheimer, "Experimentelle Studien über das Sehen von Bewegung", Zeitschrift für Psychologie 61, 161–265 (1912); J. B. Watson, "Psychology as the behaviorist views it", Psychological Review 20, 158–177 (1913); J. B. Watson and R. Rayner, "Conditioned emotional reactions", Journal of Experimental Psychology 3, 1–14 (1920); A. H. Maslow, "A theory of human motivation", Psychological Review 50, 370–396 (1943); D. O. Hebb, "The Organization of Behavior" (Wiley, 1949); G. A. Miller, "The magical number seven, plus or minus two", Psychological Review 63, 81–97 (1956); N. Chomsky, "A review of B. F. Skinner's Verbal Behavior", Language 35, 26–58 (1959); J. Wolpe and S. Rachman, "Psychoanalytic 'evidence': a critique based on Freud's case of Little Hans", Journal of Nervous and Mental Disease 131, 135–148 (1960); U. Neisser, "Cognitive Psychology" (Appleton-Century-Crofts, 1967); M. A. Wahba and L. G. Bridwell, "Maslow reconsidered: a review of research on the need hierarchy theory", Organizational Behavior and Human Performance 15, 212–240 (1976); G. L. Engel, "The need for a new medical model", Science 196, 129–136 (1977); S. Rachman, "The conditioning theory of fear acquisition: a critical examination", Behaviour Research and Therapy 15, 375–387 (1977); B. Harris, "Whatever happened to Little Albert?", American Psychologist 34, 151–160 (1979); J. F. Kihlstrom, "The cognitive unconscious", Science 237, 1445–1452 (1987); J. Kagan, J. S. Reznick and N. Snidman, "Biological bases of childhood shyness", Science 240, 167–171 (1988); P. A. DiNardo and others, "Etiology and maintenance of dog fears", Behaviour Research and Therapy 26, 241–244 (1988); K. B. Wolitzky-Taylor, J. D. Horowitz, M. B. Powers and M. J. Telch, "Psychological approaches in the treatment of specific phobias: a meta-analysis", Clinical Psychology Review 28, 1021–1037 (2008); L. Tay and E. Diener, "Needs and subjective well-being around the world", Journal of Personality and Social Psychology 101, 354–365 (2011); J. A. Clauss and J. U. Blackford, "Behavioral inhibition and risk for developing social anxiety disorder: a meta-analytic study", Journal of the American Academy of Child and Adolescent Psychiatry 51, 1066–1075 (2012); J. Wagemans and others, "A century of Gestalt psychology in visual perception", Psychological Bulletin 138, 1172–1217 (2012); C. Flückiger and others, "The alliance in adult psychotherapy", Psychotherapy 55, 316–340 (2018).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// six test situations: similarity to the biting dog s, counted as a dog D, could reach her A, intensity I (illustrative values)
+const SIT = [
+  { k: "same", name: "the dog that bit her", short: "same dog", s: 1.0, D: 1, A: 1, I: 0.9 },
+  { k: "bark", name: "another big dog, barking", short: "barking dog", s: 0.8, D: 1, A: 1, I: 1.0 },
+  { k: "pic", name: "a photo of a big dog", short: "dog photo", s: 0.6, D: 1, A: 0.1, I: 0.05 },
+  { k: "pup", name: "a small calm puppy", short: "calm puppy", s: 0.45, D: 1, A: 1, I: 0.3 },
+  { k: "cat", name: "the neighbour's cat", short: "cat", s: 0.3, D: 0, A: 1, I: 0.3 },
+  { k: "bang", name: "a sudden thunderclap", short: "thunderclap", s: 0.0, D: 0, A: 0, I: 1.0 },
+];
+const ALPHA = 0.35, WID = 0.35, NMAX = 10;
+const MODELS = [{ key: "FL", label: "learning (behaviourist)", c: "s1" }, { key: "FC", label: "cognitive (belief)", c: "s2" }, { key: "FB", label: "biological (temperament)", c: "s3" }];
+const P = new L.Plot("#c", { height: 270, xlim: [-0.55, 5.55], ylim: [0, 108], pad: { l: 50, b: 40, r: 10, t: 8 } });
+const P2 = new L.Plot("#c2", { height: 190, xlim: [0, NMAX], ylim: [0, 108], pad: { l: 50, b: 34, r: 10, t: 8 } });
+const sitOpts = {}; SIT.forEach((st) => (sitOpts[st.k] = st.name));
+const f2 = (v) => v.toFixed(2);
+const ui = L.controls("#ctl", {
+  n: { label: "frightening dog encounters n", min: 0, max: NMAX, step: 1, value: 3 },
+  b: { label: "her belief that dogs bite b", min: 0, max: 1, step: 0.05, value: 0.6, fmt: f2 },
+  r: { label: "temperamental reactivity r", min: 0, max: 1, step: 0.05, value: 0.4, fmt: f2 },
+  sit: { type: "select", label: "new situation to test", options: sitOpts, value: "pup" },
+  syn: { type: "check", label: "show the combined (biopsychosocial) model", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Replay the encounters", primary: true, id: "play" }] },
+}, () => draw());
+const assoc = (n) => 1 - Math.pow(1 - ALPHA, n);
+const gen = (s) => Math.exp(-((1 - s) ** 2) / (2 * WID * WID));
+function models(st, n, b, r) {
+  const FL = 100 * assoc(n) * gen(st.s), FC = 100 * b * st.D * st.A, FB = 100 * r * st.I;
+  const FS = Math.min(100, (0.6 + 0.8 * r) * (FL + FC) / 2 + 0.25 * FB);
+  return { FL, FC, FB, FS };
+}
+function spread(m) { const v = [m.FL, m.FC, m.FB]; return Math.max(...v) - Math.min(...v); }
+function draw() {
+  const n = ui.v.n, b = ui.v.b, r = ui.v.r, sel = SIT.findIndex((st) => st.k === ui.v.sit), syn = ui.v.syn;
+  const M = SIT.map((st) => models(st, n, b, r));
+  P.clear().axes({ ylabel: "predicted fear (0–100)", xticks: [], yticks: [0, 20, 40, 60, 80, 100], grid: true });
+  P.rect(sel - 0.48, 0, sel + 0.48, 106, { fill: L.col("ink2"), alpha: 0.1 });
+  M.forEach((m, i) => {
+    MODELS.forEach((md, j) => P.bars([i + (j - 1) * 0.27], [Math.max(0.6, m[md.key])], 0.24, { color: L.col(md.c) }));
+    if (syn) { P.line([i - 0.42, i + 0.42], [m.FS, m.FS], { color: L.col("ink"), width: 2.5, dash: [5, 3] }); }
+    P.text(SIT[i].short, i, 0, { size: 11, align: "center", baseline: "top", dy: 6, color: L.col(i === sel ? "ink" : "ink2"), weight: i === sel ? "bold" : null });
+  });
+  P.text("← looks less like the dog that bit her", 5.5, 0, { size: 10.5, align: "right", baseline: "top", dy: 22, color: L.col("ink2") });
+  // fear against the number of encounters, for the selected situation
+  P2.clear().axes({ xlabel: "frightening dog encounters n", ylabel: "fear: " + SIT[sel].short, yticks: [0, 50, 100], grid: true });
+  const xs = L.range(NMAX + 1), st = SIT[sel];
+  MODELS.forEach((md) => P2.line(xs, xs.map((k) => models(st, k, b, r)[md.key]), { color: L.col(md.c), width: 2.2 }));
+  if (syn) P2.line(xs, xs.map((k) => models(st, k, b, r).FS), { color: L.col("ink"), width: 2, dash: [5, 3] });
+  P2.vline(n, { color: L.col("ink2"), dash: [3, 3] });
+  MODELS.forEach((md) => P2.dot(n, models(st, n, b, r)[md.key], { r: 4.5, color: L.col(md.c) }));
+  const m = M[sel], sp = M.map(spread), worst = L.argmax(sp);
+  L.readout("#ro", {
+    ["learning model: " + st.short]: L.fmt(m.FL, 0),
+    "cognitive model": L.fmt(m.FC, 0),
+    "biological model": L.fmt(m.FB, 0),
+    "combined model": L.fmt(m.FS, 0),
+    "the three disagree by": L.fmt(spread(m), 0) + " points",
+    "largest disagreement": SIT[worst].short + " (" + L.fmt(sp[worst], 0) + ")",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+const legItems = () => MODELS.map((md) => ({ label: md.label, color: L.col(md.c), kind: "box" })).concat([{ label: "combined", color: L.col("ink"), kind: "dash" }]);
+L.legend("#leg", legItems());
+L.legend("#leg2", MODELS.map((md) => ({ label: md.label, color: L.col(md.c), kind: "line" })).concat([{ label: "combined", color: L.col("ink"), kind: "dash" }]));
+let tAnim = 0;
+const loop = L.loop((dt) => { tAnim += dt; const k = Math.min(NMAX, Math.floor(tAnim / 0.5)); ui.set("n", k, false); draw(); if (k >= NMAX) { tAnim = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Replay the encounters", "⏸ Pause"]);
+function init() { tAnim = 0; }
+
+// mechanism flow: the bitten child through the three models, then a test and the synthesis
+(() => {
+  const n0 = 3, b0 = 0.6, r0 = 0.4;
+  const pup = SIT[3], mp = models(pup, n0, b0, r0);
+  const Vs = [1, 2, 3].map((k) => assoc(k));
+  const child = (g, x, y, glow) => { g.dot(x, y - 16, 11, { tone: "s4" }); g.line([[x, y - 5], [x, y + 18]], { color: "ink", lw: 3 }); g.line([[x - 12, y + 4], [x + 12, y + 4]], { color: "ink", lw: 2.5 }); g.line([[x, y + 18], [x - 8, y + 34]], { color: "ink", lw: 2.5 }); g.line([[x, y + 18], [x + 8, y + 34]], { color: "ink", lw: 2.5 }); g.text(x, y + 48, "Mia, 6 (simulated)", { size: 11, color: "ink2" }); if (glow) g.ring(x, y + 4, 34, { tone: "s8", lw: 2 }); };
+  const bar = (g, x, y, w, h, v, tone, label, al = 1) => { g.box(x, y, w, h, { fill: "grid", alpha: 0.5 }); g.box(x, y + h * (1 - v / 100), w, h * v / 100, { tone, alpha: al }); g.text(x + w / 2, y + h + 14, label, { size: 11, color: "ink2" }); g.text(x + w / 2, y + h * (1 - v / 100) - 10, Math.round(v), { size: 12, bold: true, alpha: al }); };
+  const lens = (g, k, hl) => { const names = ["learning", "cognitive", "biological"], tones = ["s1", "s2", "s3"], w = Math.min(150, g.W * 0.26);
+    names.forEach((nm, i) => g.box(g.W * (0.2 + 0.3 * i) - w / 2, 10, w, 30, { tone: tones[i], alpha: i === k || hl ? 0.95 : 0.25, text: nm + " lens", size: 12 })); };
+  const steps = [
+    { how: 0, title: "One bite", dur: 3.5,
+      text: "A big dog bites six-year-old Mia (a simulated child) in the park. Afterwards she screams whenever a dog comes near. Same behaviour; three perspectives will explain it differently.",
+      draw(g, p) { const cx = g.W * 0.62, cy = g.H * 0.45; child(g, cx, cy, p > 0.5);
+        const dx = g.lerp(g.W * 0.12, g.W * 0.36, g.seg(p, 0, 0.45)); g.box(dx - 45, cy - 20, 90, 44, { tone: "s8", text: "big dog", size: 12 });
+        g.chip(g.W * 0.5, cy - 50, "bite + pain", { tone: "s8", alpha: g.seg(p, 0.45, 0.65) }); g.chip(cx, cy + 80, "now: fear at every dog", { tone: "s4", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 1, title: "Learning lens: pairings", dur: 5,
+      text: "Each frightening encounter pairs the sight of a dog with pain. With learning rate 0.35 the association grows to " + Vs.map((v) => v.toFixed(2)).join(", then ") + " of its maximum after 1, 2 and 3 encounters, and spreads to things that look like the dog.",
+      draw(g, p) { lens(g, 0); const y0 = g.H * 0.3, h = g.H * 0.45, w = Math.min(60, g.W * 0.1);
+        Vs.forEach((v, i) => { const u = g.seg(p, 0.1 + 0.25 * i, 0.3 + 0.25 * i); bar(g, g.W * (0.18 + 0.16 * i), y0, w, h, 100 * v * u, "s1", "after " + (i + 1)); });
+        g.wrap(g.W * 0.68, y0 + 10, "dog seen → pain: the dog alone now predicts pain", g.W * 0.28, { size: 12 }); } },
+    { how: 2, title: "Cognitive lens: a belief", dur: 4.5,
+      text: "Mia now believes \"dogs bite\", 60 % sure. Fear follows the belief and applies to anything she counts as a dog that could reach her: a puppy fully, a photo hardly (6), the cat not at all.",
+      draw(g, p) { lens(g, 1); g.box(g.W * 0.08, g.H * 0.3, g.W * 0.36, 54, { tone: "s2", alpha: 0.85, text: "\"dogs bite\"", sub: "belief b = 0.60", size: 13 });
+        const items = [["calm puppy", 60], ["dog photo", 6], ["cat", 0]]; items.forEach(([nm, v], i) => { const u = g.seg(p, 0.2 + 0.25 * i, 0.4 + 0.25 * i), y = g.H * (0.3 + 0.16 * i) + 10;
+          g.arrow(g.W * 0.45, g.H * 0.3 + 27, g.W * 0.56, y + 10, { p: u, color: "s2", lw: 2 }); g.text(g.W * 0.58, y + 10, nm + ": fear " + v, { size: 12.5, align: "left", alpha: u, bold: true }); }); } },
+    { how: 3, title: "Biological lens: temperament", dur: 4.5,
+      text: "With reactivity 0.40 her alarm system amplifies any sudden, intense event: a barking dog or a thunderclap gives fear 40, a calm puppy 12. This lens does not need the bite at all.",
+      draw(g, p) { lens(g, 2); const y0 = g.H * 0.3, h = g.H * 0.45, w = Math.min(60, g.W * 0.1);
+        [["barking", 40], ["thunder", 40], ["puppy", 12]].forEach(([nm, v], i) => bar(g, g.W * (0.2 + 0.2 * i), y0, w, h, v * g.seg(p, 0.1 + 0.2 * i, 0.4 + 0.2 * i), "s3", nm));
+        g.chip(g.W * 0.86, y0 + 20, "r = 0.40", { tone: "s3", alpha: g.seg(p, 0, 0.3) }); } },
+    { how: 4, title: "A test that can decide", dur: 5,
+      text: "New situation: a small calm puppy. Predicted fear: learning " + Math.round(mp.FL) + ", cognitive " + Math.round(mp.FC) + ", biological " + Math.round(mp.FB) + ". A 48-point disagreement: watching Mia meet a puppy would show which model is closer.",
+      draw(g, p) { lens(g, -1, true); const y0 = g.H * 0.3, h = g.H * 0.45, w = Math.min(60, g.W * 0.1);
+        [["learning", mp.FL, "s1"], ["cognitive", mp.FC, "s2"], ["biological", mp.FB, "s3"]].forEach(([nm, v, t], i) => bar(g, g.W * (0.2 + 0.3 * i) - w / 2, y0, w, h, v * g.seg(p, 0.1, 0.5), t, nm));
+        g.chip(g.W / 2, g.H * 0.92, "test: calm puppy", { tone: "s4", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 5, title: "Biopsychosocial synthesis", dur: 5,
+      text: "In the combined model, temperament sets how strongly learning and belief show: fear of the puppy " + Math.round(mp.FS) + ". Each lens also suggests a way to help: gradual exposure, testing the belief, calm routines, and parents who model calm.",
+      draw(g, p) { const cx = g.W * 0.5, y = g.H * 0.42; g.box(cx - 80, y - 28, 160, 56, { tone: "s7", alpha: 0.9, text: "fear of puppy " + Math.round(mp.FS), sub: "combined model", size: 13 });
+        const tips = [["exposure", "s1", 0.15, 0.2], ["test the belief", "s2", 0.85, 0.2], ["calm routines", "s3", 0.15, 0.8], ["parents model calm", "s5", 0.85, 0.8]];
+        tips.forEach(([t, tone, fx, fy], i) => { const u = g.seg(p, 0.15 + 0.18 * i, 0.35 + 0.18 * i); g.arrow(cx + (fx < 0.5 ? -80 : 80), y, g.W * fx + (fx < 0.5 ? 50 : -50), g.H * fy, { p: u, color: tone, lw: 2 }); g.chip(g.W * fx, g.H * fy, t, { tone, alpha: u }); }); } },
+  ];
+  L.flow({ title: "Watch one fear run through three models", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expectations in research: placebo, demand and blinding</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="blinding-placebo-demand">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Give people a pill for back pain, and many feel better a few weeks later. Some of that would have happened anyway: pain comes and goes, and people tend to join a trial on a bad day. Some comes from expectation: believing you have been treated changes how much pain you feel and report. Some comes from politeness: participants want to tell a kind researcher that the treatment helped. And the researcher who rates the patients may see what they hope to see. None of this is the drug. A trial can only find out what the drug itself does if all these extras are the same in both groups, and the simplest way to make them the same is to keep everyone ignorant: an identical-looking dummy pill, a <b>placebo</b>, for the comparison group, and nobody (patients, staff, raters) knowing who got which. That is a <b>double-blind</b> design.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Run a trial: one group gets the active pill, one an identical-looking placebo, and a third gets nothing yet (a waiting list), which shows the natural course.</li>
+    <li>Everyone improves somewhat on their own: symptoms fluctuate, and people who enrol on a bad day are likely to be better later (regression to the mean).</li>
+    <li>Expectations add more: anyone who thinks they may be treated improves more (the placebo response), and participants who know they got the real drug report extra improvement to please (demand).</li>
+    <li>Assessors who know the groups may rate the treated patients as better than they are (experimenter expectancy).</li>
+    <li>Blinding: if neither the patients nor the assessors know who is in which group, all these extras are the same in both groups.</li>
+    <li>The difference between the drug and the placebo group then estimates the drug's own effect; without blinding, the extras are counted as part of it.</li>
+  </ol>
+</div>
+<h2>A horse, a placebo and a pile of torn paper</h2>
+<p>In 1904 Berlin was fascinated by Clever Hans, a horse who seemed to answer arithmetic questions by tapping his hoof. The psychologist Oskar Pfungst showed in 1907 that Hans was reading tiny, unintended movements of the questioner's head and body, which relaxed when the right number of taps was reached. When the questioner did not know the answer, or Hans could not see him, the horse failed. It is still the cleanest demonstration of why the person who runs a test should not know the expected result.</p>
+<p>In medicine the anaesthetist Henry Beecher's paper "The powerful placebo" (1955) claimed that about 35 % of patients improve on placebo alone. A reanalysis by Gunver Kienle and Helmut Kiene (1997) found that most of that improvement in Beecher's sources came from the natural course of the illness, regression to the mean and other factors, not from the placebo: a trial without a no-treatment group cannot tell them apart. When Asbjørn Hróbjartsson and Peter Gøtzsche (Cochrane review, 2010) pooled 202 trials that had both a placebo and a no-treatment group, the placebo did little for objective outcomes, but had a modest effect on patient-reported outcomes such as pain: a standardised mean difference of 0.28 (95 % interval 0.19 to 0.36), with large differences between trials. The <b>nocebo</b> effect is the reverse: in a trial in which patients who had stopped taking statins took statin, placebo and no tablet in different months, the side effects they reported on placebo were 90 % as strong as on the statin (Frances Wood and colleagues, 2020).</p>
+<p>Participants also try to be good participants. The psychiatrist Martin Orne (1962) asked volunteers to add up rows of random numbers on page after page, then tear each finished sheet into pieces and start the next; many kept going for hours, because they assumed the task must have a scientific purpose. He called the cues that tell participants what a study is about its <b>demand characteristics</b>. Robert Rosenthal and Kermit Fode (1963) told students that their rats were bred to be "maze-bright" or "maze-dull" (in fact they were assigned at random); the "bright" rats learned the maze faster. Expectations of the experimenter had leaked into the data.</p>
+$$ \hat\Delta = \delta + (1 - B_P)\,(e + d) + (1 - B_A)\,a + \varepsilon $$
+<span class="fx"><b>In words:</b> the difference a trial finds between the drug and the placebo group is the drug's own effect, plus the patients' expectation and their wish to please if the patients are not blinded, plus the raters' bias if the raters are not blinded, plus chance. Natural improvement and regression to the mean do not appear: they are the same in both groups and cancel. Blinding sets the middle terms to zero; it does not remove expectation, it makes it equal.<span class="sym">$\hat\Delta$ — estimated effect: drug minus placebo group (points of improvement on a 0–10 pain scale); $\delta$ — the drug's own effect (points); $B_P, B_A$ — 1 if patients, respectively assessors, are blinded, else 0; $e$ — extra improvement from believing one is treated (points); $d$ — extra improvement reported to please, the demand effect (points); $a$ — assessors' expectation bias (points); $\varepsilon$ — chance (points)</span></span>
+<h2>The Hawthorne effect: a famous name on weak evidence</h2>
+<p>The "Hawthorne effect", the idea that people work harder simply because they are being studied, is named after experiments at the Western Electric Company's Hawthorne Works near Chicago. In the illumination studies of 1924 to 1927, productivity was said to rise whether the lights were turned up or down. In the relay assembly test room (1927 to 1932) five women assembling telephone relays were observed for years while rest breaks, hours and pay were changed, and their output rose. Fritz Roethlisberger and William Dickson's account <i>Management and the Worker</i> (1939) made the studies famous, and the name became current in the 1950s.</p>
+<p>The original evidence is much weaker than the legend. The illumination data were long thought lost and were never properly published; when Steven Levitt and John List (2011) found and analysed them, the striking patterns described in textbooks were not there, although they did find some subtle signs of an effect. Reanalyses of the relay room (Richard Franke and James Kaul, 1978; Stephen Jones, 1992) found that output changes were largely explained by other things, such as the replacement of two of the five workers, the economic depression and a pay scheme that rewarded the small group's output, and found little evidence of an effect of being observed. A systematic review by Jim McCambridge, John Witton and Diana Elbourne (2014) found 19 studies that tested for "research participation effects" directly: most found some effect, but its size, and the conditions under which it appears, could not be established. Being studied can change behaviour; the Hawthorne studies are not good evidence of how much.</p>
+<h2>Evidence check</h2>
+<ul>
+  <li><b>Does blinding change trial results?</b> In a meta-epidemiological study of 146 meta-analyses, Lesley Wood and colleagues (2008) found that trials without proper blinding exaggerated treatment effects on subjective outcomes (a ratio of odds ratios of 0.75, about 25 % exaggeration) but not on objective ones such as death. In trials that had both blinded and unblinded outcome assessors, the unblinded ones exaggerated odds ratios by 36 % on average (Hróbjartsson and colleagues, 2012) and effects on rating scales by 0.23 standard deviations (2013). The largest such study, MetaBLIND (Helene Moustgaard and colleagues, 2020), found no clear average difference between blinded and unblinded trials. The bias is real in many trials but its average size is debated.</li>
+  <li><b>Teacher expectations.</b> In Robert Rosenthal and Lenore Jacobson's "Pygmalion" study (1968), pupils whom teachers had been told would "bloom" gained more in IQ tests. The finding was disputed from the start; Stephen Raudenbush's meta-analysis (1984) of 18 such experiments found an average effect of about $d = 0.11$, appearing mainly when teachers had known the pupils for less than two weeks.</li>
+  <li><b>Behavioural priming.</b> When Stéphane Doyen and colleagues (2012) repeated the classic study in which reading words about old age made people walk more slowly, with infrared timing, the effect appeared only when the experimenters had been led to expect it (see <a href="../../02-statistics-measurement/replication-crisis/index.html">the replication crisis</a>).</li>
+  <li><b>Open-label placebos.</b> In a small trial with 80 patients with irritable bowel syndrome, pills openly described as placebos still reduced symptoms more than no treatment (Ted Kaptchuk and colleagues, 2010). Such trials cannot blind the patients, so expectation and reporting effects are hard to separate; the idea is promising but debated.</li>
+</ul>
+<div class="callout"><b>Ethics of placebos and deception</b>Giving a placebo is ethical in a trial when participants have agreed to the chance of receiving one, and when no proven treatment is withheld for a serious condition (Declaration of Helsinki). Orne's and Rosenthal's studies used mild deception about the purpose of a task or about the animals, which is acceptable today only when the question cannot be studied otherwise, the deception causes no harm and participants are fully debriefed. The Hawthorne workers were not asked for consent to be studied; such a study today would need it.</div>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"The improvement in the placebo group is the placebo effect."</b> Most of it is natural recovery and regression to the mean; only a comparison with a no-treatment group shows the placebo effect, and it is usually modest.</li>
+  <li><b>"Blinding removes expectations."</b> Both groups still have them; blinding makes them equal, so they cancel in the comparison.</li>
+  <li><b>"The Hawthorne effect is a proven law."</b> The original studies do not show it convincingly; research participation can change behaviour, but by how much is unclear.</li>
+  <li><b>"Objective measures need no blinding."</b> The bias is smaller for outcomes such as death, but the people who give treatments and decide on extra care can still be influenced; blinding of everyone involved is the default.</li>
+</ul></div>
+<p><b>About the model.</b> The trial and its participants are simulated. Each arm has the chosen number of patients, whose improvement in pain over the trial on a 0–10 scale is the sum of a natural improvement of 1.0 point (fluctuation and regression to the mean), the extras below, and individual noise with a spread of 2 points. With blinded patients, the placebo and drug groups both get the placebo response $e$; with unblinded patients, the placebo group knows its pill is inert and gets nothing, while the drug group gets $e$ plus the demand effect $d$. Unblinded assessors add $a$ = 0.46 points to the drug group, which is 0.23 of the 2-point spread, the average exaggeration reported by Hróbjartsson and colleagues (2013). The default placebo response of 0.6 points is 0.3 standard deviations, close to the Cochrane estimate for pain; the demand effect is an assumption. In real trials blinding can also fail, for example when a drug's side effects let patients guess their group.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (true drug effect 0.8 points, placebo response 0.6, demand 0.4, 60 patients per arm, everyone blinded): this trial estimates the drug's effect at 0.74 points (95 % interval 0.03 to 1.46). The placebo group improves 0.28 points more than the waiting list; the true placebo response is 0.6, but with 60 patients per arm chance blurs a difference this small.</li>
+  <li>Unblind the patients: the placebo group loses its placebo response and the estimate jumps to 1.74 points, more than twice the true 0.8. Unblind the assessors as well: 2.20 points, nearly three times the truth.</li>
+  <li>Set the true drug effect to 0 with everyone unblinded: the inert drug still "works", by 1.40 points, and the interval (0.69 to 2.12) excludes zero. Blind both sides again: the estimate drops to −0.06, interval −0.77 to 0.66.</li>
+  <li>With everyone blinded, raise the placebo response to 2: the placebo group now improves 1.68 points more than the waiting list, but the estimated drug effect stays at 0.74. Blinding does not remove expectation; it makes it the same in both groups.</li>
+</ul></div>
+<div class="refs">References: O. Pfungst, "Das Pferd des Herrn von Osten (Der kluge Hans)" (Barth, 1907; English "Clever Hans", Holt, 1911); F. J. Roethlisberger and W. J. Dickson, "Management and the Worker" (Harvard University Press, 1939); H. K. Beecher, "The powerful placebo", Journal of the American Medical Association 159, 1602–1606 (1955); M. T. Orne, "On the social psychology of the psychological experiment: with particular reference to demand characteristics and their implications", American Psychologist 17, 776–783 (1962); R. Rosenthal and K. L. Fode, "The effect of experimenter bias on the performance of the albino rat", Behavioral Science 8, 183–189 (1963); R. Rosenthal and L. Jacobson, "Pygmalion in the Classroom" (Holt, Rinehart and Winston, 1968); R. H. Franke and J. D. Kaul, "The Hawthorne experiments: first statistical interpretation", American Sociological Review 43, 623–643 (1978); S. W. Raudenbush, "Magnitude of teacher expectancy effects on pupil IQ as a function of the credibility of expectancy induction", Journal of Educational Psychology 76, 85–97 (1984); S. R. G. Jones, "Was there a Hawthorne effect?", American Journal of Sociology 98, 451–468 (1992); G. S. Kienle and H. Kiene, "The powerful placebo effect: fact or fiction?", Journal of Clinical Epidemiology 50, 1311–1318 (1997); L. Wood and others, "Empirical evidence of bias in treatment effect estimates in controlled trials with different interventions and outcomes: meta-epidemiological study", BMJ 336, 601–605 (2008); A. Hróbjartsson and P. C. Gøtzsche, "Placebo interventions for all clinical conditions", Cochrane Database of Systematic Reviews 2010, CD003974; T. J. Kaptchuk and others, "Placebos without deception: a randomized controlled trial in irritable bowel syndrome", PLoS ONE 5, e15591 (2010); S. D. Levitt and J. A. List, "Was there really a Hawthorne effect at the Hawthorne plant? An analysis of the original illumination experiments", American Economic Journal: Applied Economics 3, 224–238 (2011); A. Hróbjartsson and others, "Observer bias in randomised clinical trials with binary outcomes", BMJ 344, e1119 (2012), and "… with measurement scale outcomes", CMAJ 185, E201–E211 (2013); S. Doyen, O. Klein, C.-L. Pichon and A. Cleeremans, "Behavioral priming: it's all in the mind, but whose mind?", PLoS ONE 7, e29081 (2012); J. McCambridge, J. Witton and D. R. Elbourne, "Systematic review of the Hawthorne effect: new concepts are needed to study research participation effects", Journal of Clinical Epidemiology 67, 267–277 (2014); H. Moustgaard and others, "Impact of blinding on estimated treatment effects in randomised clinical trials: meta-epidemiological study", BMJ 368, l6802 (2020); F. A. Wood and others, "N-of-1 trial of a statin, placebo, or no treatment to assess side effects", New England Journal of Medicine 383, 2182–2184 (2020).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const NMAX = 200, NAT = 1.0, SIG = 2.0, ABIAS = 0.46;
+const ARMS = [{ key: "wait", label: "waiting list", c: "ink2" }, { key: "plac", label: "placebo pill", c: "s1" }, { key: "drug", label: "active drug", c: "s3" }];
+let seed = 4, E = [], shown = NMAX;
+const P = new L.Plot("#c", { height: 230, xlim: [-5, 8], ylim: [0, 3], pad: { l: 92, b: 34, r: 10, t: 6 } });
+const P2 = new L.Plot("#c2", { height: 200, xlim: [-0.6, 1.6], ylim: [-0.5, 4.5], pad: { l: 50, b: 30, r: 10, t: 8 } });
+const f2 = (v) => v.toFixed(2);
+const ui = L.controls("#ctl", {
+  delta: { label: "true effect of the drug δ (points)", min: 0, max: 2, step: 0.1, value: 0.8, fmt: (v) => v.toFixed(1) },
+  e: { label: "placebo response e (points)", min: 0, max: 2, step: 0.1, value: 0.6, fmt: (v) => v.toFixed(1) },
+  d: { label: "demand effect d (points)", min: 0, max: 1.5, step: 0.1, value: 0.4, fmt: (v) => v.toFixed(1) },
+  n: { label: "patients per arm", min: 20, max: NMAX, step: 10, value: 60 },
+  bp: { type: "check", label: "patients blinded", value: true },
+  ba: { type: "check", label: "assessors blinded", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Run the trial", primary: true, id: "play" }, { label: "New patients", onClick: () => { seed++; init(); shown = NMAX; draw(); } }] },
+}, () => { shown = NMAX; draw(); });
+function init() { const R = L.Random(seed); E = ARMS.map(() => L.range(NMAX).map(() => R.n())); }
+// the extras each arm receives, in points of improvement
+function extras(v) {
+  return {
+    wait: { nat: NAT, exp: 0, dem: 0, ass: 0, drug: 0 },
+    plac: { nat: NAT, exp: v.bp ? v.e : 0, dem: 0, ass: 0, drug: 0 },
+    drug: { nat: NAT, exp: v.e, dem: v.bp ? 0 : v.d, ass: v.ba ? 0 : ABIAS, drug: v.delta },
+  };
+}
+function trial(v, nUse) {
+  const X = extras(v), out = {};
+  ARMS.forEach((a, j) => { const x = X[a.key], base = x.nat + x.exp + x.dem + x.ass + x.drug; out[a.key] = E[j].slice(0, nUse).map((z) => base + SIG * z); });
+  const m = (a) => L.mean(out[a]);
+  const est = m("drug") - m("plac"), se = SIG * Math.sqrt(2 / nUse);
+  const expd = v.delta + (v.bp ? 0 : v.e + v.d) + (v.ba ? 0 : ABIAS);
+  return { out, X, means: { wait: m("wait"), plac: m("plac"), drug: m("drug") }, est, lo: est - 1.96 * se, hi: est + 1.96 * se, expd };
+}
+function draw() {
+  const v = ui.v, k = Math.max(2, Math.min(v.n, shown)), T = trial(v, v.n), Tk = trial(v, k);
+  P.clear().axes({ xlabel: "improvement in pain over the trial (points on a 0–10 scale)", yticks: [], grid: true });
+  ARMS.forEach((a, j) => { const y0 = 2 - j;
+    P.text(a.label, -5, y0 + 0.5, { size: 12, align: "right", baseline: "middle", dx: -6, color: L.col("ink") });
+    Tk.out[a.key].forEach((x, i) => P.dot(L.clamp(x, -4.9, 7.9), y0 + 0.15 + 0.7 * ((i * 0.618) % 1), { r: 2.6, color: L.col(a.c), alpha: 0.75 }));
+    if (k >= v.n) P.line([T.means[a.key], T.means[a.key]], [y0 + 0.05, y0 + 0.95], { color: L.col("ink"), width: 2.6 }); });
+  P.vline(0, { color: L.col("ink2"), width: 1 });
+  // what the estimate is made of
+  const X = T.X.drug, P0 = T.X.plac, parts = [["drug's own effect", X.drug, "s3"], ["expectation (unblinded patients)", X.exp - P0.exp, "s4"], ["demand", X.dem, "s2"], ["assessors' bias", X.ass, "s5"]];
+  P2.clear().axes({ ylabel: "points", xticks: [], yticks: [0, 1, 2, 3, 4], grid: true });
+  let y = 0; parts.forEach(([lab, h, c]) => { if (h > 1e-9) { P2.rect(-0.25, y, 0.25, y + h, { fill: L.col(c), alpha: 0.9, stroke: L.col("surface"), width: 1 }); y += h; } });
+  P2.text("expected estimate " + f2(T.expd), 0, Math.max(T.expd, 0), { size: 11, align: "center", baseline: "bottom", dy: -4, color: L.col("ink") });
+  P2.bars([1], [T.est], 0.5, { color: L.col("ink2") });
+  P2.line([1, 1], [T.lo, T.hi], { color: L.col("ink"), width: 2 }); [T.lo, T.hi].forEach((q) => P2.line([0.92, 1.08], [q, q], { color: L.col("ink"), width: 2 }));
+  P2.text("this trial " + f2(T.est), 1, Math.max(T.hi, 0), { size: 11, align: "center", baseline: "bottom", dy: -4, color: L.col("ink") });
+  P2.hline(v.delta, { color: L.col("s3"), width: 2, dash: [6, 4] }); P2.hline(0, { color: L.col("ink2"), width: 1 });
+  P2.text("what the design lets in", 0, -0.5, { size: 11, align: "center", baseline: "bottom", dy: -3, color: L.col("ink2") });
+  L.readout("#ro", {
+    "improvement: waiting list": f2(T.means.wait), "placebo pill": f2(T.means.plac), "active drug": f2(T.means.drug),
+    "estimated drug effect": f2(T.est) + " [" + f2(T.lo) + ", " + f2(T.hi) + "]", "true drug effect": f2(v.delta),
+    "placebo minus waiting list": f2(T.means.plac - T.means.wait),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", ARMS.map((a) => ({ label: a.label, color: L.col(a.c), kind: "dot" })).concat([{ label: "group average", color: L.col("ink"), kind: "line" }]));
+L.legend("#leg2", [{ label: "drug's own effect", color: L.col("s3"), kind: "box" }, { label: "expectation", color: L.col("s4"), kind: "box" }, { label: "demand", color: L.col("s2"), kind: "box" }, { label: "assessors' bias", color: L.col("s5"), kind: "box" }, { label: "this trial (95 % interval)", color: L.col("ink2"), kind: "box" }, { label: "true effect", color: L.col("s3"), kind: "dash" }]);
+const loop = L.loop((dt) => { if (shown >= ui.v.n) shown = 2; shown = Math.min(ui.v.n, shown + Math.max(1, Math.round(ui.v.n * dt / 3))); draw(); if (shown >= ui.v.n) { shown = NMAX; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Run the trial", "⏸ Pause"]);
+
+// mechanism flow: one patient's improvement in each arm, built from its parts; blinded, then unblinded
+(() => {
+  const v0 = { delta: 0.8, e: 0.6, d: 0.4, bp: true, ba: true }, vU = { ...v0, bp: false, ba: false };
+  const XB = extras(v0), XU = extras(vU);
+  const PARTS = [["nat", "natural course", "ink2"], ["exp", "expectation", "s4"], ["dem", "demand", "s2"], ["ass", "assessor bias", "s5"], ["drug", "drug", "s3"]];
+  const total = (x) => L.sum(PARTS.map(([k]) => x[k]));
+  // stacked columns: arms in X, upto = how many parts are shown
+  const cols = (g, X, upto, labelTop, hlArms) => { const y0 = g.H * 0.8, sc = (g.H * 0.6) / 3.5, w = Math.min(80, g.W * 0.14);
+    ARMS.forEach((a, j) => { const cx = g.W * (0.22 + 0.25 * j), x = X[a.key]; let y = y0;
+      PARTS.slice(0, upto).forEach(([k, , tone]) => { const h = x[k] * sc; if (h > 0.5) { g.box(cx - w / 2, y - h, w, h, { tone, alpha: hlArms && !hlArms.includes(a.key) ? 0.35 : 0.9 }); y -= h; } });
+      g.text(cx, y0 + 16, a.label, { size: 12, bold: true }); if (labelTop) g.text(cx, y - 12, L.sum(PARTS.slice(0, upto).map(([k]) => x[k])).toFixed(1), { size: 12.5, bold: true }); });
+    g.line([[g.W * 0.06, y0], [g.W * 0.94, y0]], { color: "axis", lw: 1 }); };
+  const key = (g, upto) => PARTS.slice(0, upto).forEach(([, lab, tone], i) => g.chip(g.W * (0.12 + 0.19 * i), g.H * 0.08, lab, { tone }));
+  const steps = [
+    { how: 0, title: "Three arms", dur: 3.5, text: "Simulated patients with back pain are randomised to a waiting list, an identical-looking placebo pill or the active drug, and their improvement on a 0–10 pain scale is measured after the trial.",
+      draw(g, p) { ARMS.forEach((a, j) => { const cx = g.W * (0.22 + 0.25 * j), u = g.seg(p, 0.1 + 0.25 * j, 0.4 + 0.25 * j); g.box(cx - 60, g.H * 0.35, 120, 60, { tone: a.c === "ink2" ? null : a.c, fill: a.c === "ink2" ? "grid" : null, alpha: u, text: a.label, sub: j === 0 ? "nothing yet" : j === 1 ? "inert, looks the same" : "real ingredient", size: 12.5 }); }); } },
+    { how: 1, title: "Everyone improves a little", dur: 4, text: "Pain fluctuates and people enrol on bad days, so every arm improves by about 1.0 point without any treatment: natural course and regression to the mean.",
+      draw(g, p) { cols(g, XB, 1, p > 0.5); key(g, 1); } },
+    { how: 2, title: "Expectation adds more", dur: 4.5, text: "Both pill groups think they may be on the drug, so both gain the placebo response of 0.6 points. The waiting list does not: the difference placebo minus waiting list measures it.",
+      draw(g, p) { cols(g, XB, 2, p > 0.5); key(g, 2); } },
+    { how: 4, title: "Blinded: the extras cancel", dur: 4.5, text: "With patients and assessors blinded, the drug group differs from the placebo group only by the drug: 2.4 against 1.6 points, a difference of 0.8, the drug's own effect.",
+      draw(g, p) { cols(g, XB, 5, true, ["plac", "drug"]); key(g, 5); g.chip(g.W * 0.4, g.H * 0.3, "difference 0.8 = drug only", { tone: "s3", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 3, title: "Unblinded: demand and assessor bias", dur: 5, text: "Now everyone knows. The placebo group knows its pill is inert and loses the 0.6 points; the drug group reports 0.4 extra to please, and the assessors rate it 0.46 better.",
+      draw(g, p) { cols(g, XU, 2 + Math.floor(3.99 * g.seg(p, 0, 0.8)), true); key(g, 5); } },
+    { how: 5, title: "An inflated estimate", dur: 5, text: "Drug minus placebo is now " + (total(XU.drug) - total(XU.plac)).toFixed(2) + " points: the true 0.8 plus 0.6 expectation, 0.4 demand and 0.46 assessor bias. Blinding would have kept it at 0.8.",
+      draw(g, p) { cols(g, XU, 5, true, ["plac", "drug"]); key(g, 5); g.chip(g.W * 0.4, g.H * 0.3, "difference " + (total(XU.drug) - total(XU.plac)).toFixed(2) + ", truth 0.8", { tone: "s8", alpha: g.seg(p, 0.3, 0.7) }); } },
+  ];
+  L.flow({ title: "Watch expectations enter a trial", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

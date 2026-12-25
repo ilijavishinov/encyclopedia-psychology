@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theories, hypotheses and operational definitions</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="operational-definitions">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>"Anxious people cope worse with public speaking" sounds like a claim, but it cannot yet be tested. Anxious how, measured how? Cope worse by whose judgement? Before a study can begin, every word has to be turned into a procedure that produces a number: a questionnaire score, a heart rate, the seconds someone hesitates before starting a talk. That procedure is an <b>operational definition</b>. It is a choice, and different choices can give different answers to the same question. A heart rate also tracks fitness and coffee. A questionnaire also tracks how willing someone is to tick "very much" on any questionnaire, and if the outcome is a questionnaire too, that habit alone makes the two correlate. Good research picks measures carefully, says how far they reach, and checks whether several different measures agree.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Start from a vague idea: anxious people cope worse with public speaking.</li>
+    <li>Turn it into a falsifiable hypothesis: higher trait anxiety goes with more stress on the day of a talk, and a correlation of zero or below in a large sample would count against it.</li>
+    <li>Give each concept an operational definition: a questionnaire score, a resting heart rate, the seconds of hesitation before a practice talk; the outcome is a stress rating on the day.</li>
+    <li>Each number contains part of the concept and also other things: measurement noise, fitness, a habit of answering questionnaires in a certain way.</li>
+    <li>Collect the data and compute the correlation with the outcome for each measure: the same people give different answers depending on the measure.</li>
+    <li>Look for converging operations: if very different measures agree, the conclusion is about anxiety and not about one instrument.</li>
+  </ol>
+</div>
+<h2>From an idea to a test</h2>
+<p>A <b>theory</b> is a general account of why something happens (anxiety narrows attention onto threat); a <b>hypothesis</b> is a specific, testable consequence of it (people higher in trait anxiety report more stress before a talk); a prediction says what result a particular study should give. The philosopher Karl Popper argued in <i>Logik der Forschung</i> (1934; English 1959) that what makes a claim scientific is not that evidence supports it, but that some possible observation could contradict it: it must be <b>falsifiable</b>. His own targets included theories of personality that, in his view, could explain any behaviour and its opposite. A hypothesis that survives a serious attempt to refute it earns more trust than one that was never at risk.</p>
+<p>Falsifiable is not the same as false: it means the claim says something definite enough to be wrong. "Self-control relies on a limited resource that runs down with use" became testable only once researchers agreed on what to do (a demanding first task), what to measure (persistence on a second task) and what result would count against it. The <b>ego depletion</b> effect then failed a large pre-registered replication (see <a href="../../02-statistics-measurement/replication-crisis/index.html">the replication crisis</a>).</p>
+<h2>Operational definitions</h2>
+<p>The physicist Percy Bridgman proposed in <i>The Logic of Modern Physics</i> (1927) that a concept means nothing more than the set of operations used to measure it. S. S. Stevens brought the idea into psychology in 1935, and "define your variables operationally" became a rule of every methods course. Taken literally, though, it would make "anxiety measured by questionnaire" and "anxiety measured by heart rate" two different things with nothing in common. Lee Cronbach and Paul Meehl (1955) offered the view most researchers hold today: anxiety is a <b>construct</b>, an unobserved quality that a theory links to many observable signs, and each measure is an imperfect window on it. How well a measure reflects its construct is its <b>construct validity</b>, and it has to be shown with evidence, not assumed.</p>
+<p>Two problems recur. The first is noise: every measure scatters around the true value, and the scatter weakens any correlation it takes part in (Charles Spearman described this <b>attenuation of correlations</b> in 1904). The second is contamination: a measure also picks up other constructs. Donald Campbell and Donald Fiske (1959) showed that measures using the same method, two questionnaires for example, often correlate partly because they share the method; they called this <b>method variance</b>. The psychologist Peter Lang (1968) described fear as three loosely coupled systems, what people say, what their bodies do and what they do, and found that the three often disagree.</p>
+$$ r_{XY} = \rho\, v_X + c_X, \qquad v_X = \frac{\lambda_X}{\sqrt{\lambda_X^2 + \sigma_{\text{other}}^2 + \sigma_X^2}} $$
+<span class="fx"><b>In words:</b> the correlation a study finds between a measure and the outcome is the true link between the construct and the outcome, shrunk by how valid the measure is, plus any correlation the measure and the outcome share for other reasons. Validity is the share of the measure's spread that comes from the construct: noise and contaminating influences in the denominator pull it below 1. With $v_X = 0.5$, a true link of 0.6 shows up as 0.3. If the measure and the outcome share a method, $c_X$ adds a correlation even when the true link is zero.<span class="sym">$r_{XY}$ — correlation between measure $X$ and outcome $Y$; $\rho$ — true correlation between the construct (anxiety) and the outcome; $v_X$ — validity: the correlation between the measure and the construct; $\lambda_X$ — how strongly the construct drives the measure; $\sigma_{\text{other}}$ — spread due to other influences (fitness, answering style); $\sigma_X$ — measurement noise; $c_X$ — correlation added by a shared method</span></span>
+<h2>Evidence check</h2>
+<ul>
+  <li><b>Same task, many scores.</b> The competitive reaction time task, in which participants set the loudness and length of noise blasts for an opponent, is a common laboratory measure of aggression. Malte Elson and colleagues (2014) found that published studies used many different versions and many different ways of turning the blasts into an aggression score; when they applied the published scorings to the same data sets, both the significance and the size of the effects changed considerably. An operational definition that varies from paper to paper gives researchers room to find what they hoped for (see <a href="../../02-statistics-measurement/replication-crisis/index.html">p-hacking</a>).</li>
+  <li><b>Same data, many answers.</b> When 29 teams of analysts were given one data set and one question (do football referees give more red cards to players with darker skin?), they chose different definitions and models and reported odds ratios from 0.89 to 2.93; 20 teams found a significant positive effect and 9 did not (Raphael Silberzahn and colleagues, 2018).</li>
+  <li><b>A precise definition makes a theory testable.</b> Ego depletion was operationalised with one standard pair of tasks for a pre-registered test in 23 laboratories with 2,141 participants; the effect was $d = 0.04$, close to zero, against $d = 0.62$ in an earlier meta-analysis of looser studies (Martin Hagger and colleagues, 2016).</li>
+  <li><b>Measures of fear disagree.</b> Following Lang, Stanley Rachman and Ray Hodgson (1974) described the "desynchrony" of fear: what people report, their physiology and their avoidance often change at different times during treatment. A study that measures only one of them can reach a different conclusion from one that measures another.</li>
+</ul>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"An operational definition is what the concept really is."</b> It is one way of measuring it, chosen for a study; other reasonable choices exist and may give other results.</li>
+  <li><b>"A questionnaire that correlates with the outcome must be valid."</b> If the outcome is also a questionnaire, part of the correlation can come from the shared method. In the lab the questionnaire keeps correlating with the outcome after the true link is set to zero.</li>
+  <li><b>"Physiological measures are objective, so they are better."</b> A heart rate is measured precisely, but it reflects arousal from many sources; its validity as a measure of anxiety can be lower than that of a good questionnaire.</li>
+  <li><b>"A weak correlation means a weak effect."</b> Noisy measures shrink correlations. A small observed correlation can come from a strong link measured badly.</li>
+</ul></div>
+<p><b>About the model.</b> The 200 participants are simulated. Each has a true trait anxiety $A$, an answering style $S$ (how readily they report strong feelings on any questionnaire) and a fitness and caffeine level $F$, all independent standard normal values. The questionnaire is $A + mS$ plus noise; the heart rate is $72 + 8\,(0.6A + 0.8F + \text{noise})$ beats per minute; hesitation before the practice talk is $20 + 8\,(A + \text{noise})$ seconds; the outcome, a self-rated stress score on the day, is $\rho A + mS$ plus independent noise, scaled to a spread of 1. Correlations are computed on these numbers, and each is shown with its 95 % confidence interval. Real measures also have floors and ceilings, change with the testing situation and can drift over time.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (true link 0.50, shared answering style 0.30, noise 0.5, 0.7 and 1.0): the questionnaire finds the strongest correlation, $r = 0.48$, then hesitation 0.36 and heart rate 0.24. Same people, same true link, three different answers.</li>
+  <li>Set the true link to 0: anxiety now has no effect on stress, and heart rate and hesitation drop to about zero (0.04 each, both intervals include 0), and the questionnaire still finds $r = 0.08$. Raise the shared style to 0.50: the questionnaire's correlation grows to 0.20, its interval (0.06 to 0.33) no longer includes zero, and a study using only questionnaires would report an effect that does not exist.</li>
+  <li>Back at the defaults, set the hesitation noise to 0: hesitation, a measure with no answering style and no fitness mixed in, now shows $r = 0.48$, close to the true 0.50, and as strong as the questionnaire without any help from a shared method.</li>
+  <li>Press ▶ to recruit the participants one by one: with the first 20 people heart rate shows $r = 0.53$, more than twice its final value; by 200 people all three settle near the dashed expected values.</li>
+</ul></div>
+<div class="refs">References: C. Spearman, "The proof and measurement of association between two things", American Journal of Psychology 15, 72–101 (1904); P. W. Bridgman, "The Logic of Modern Physics" (Macmillan, 1927); K. R. Popper, "Logik der Forschung" (Springer, 1934; English "The Logic of Scientific Discovery", Hutchinson, 1959); S. S. Stevens, "The operational definition of psychological concepts", Psychological Review 42, 517–527 (1935); L. J. Cronbach and P. E. Meehl, "Construct validity in psychological tests", Psychological Bulletin 52, 281–302 (1955); D. T. Campbell and D. W. Fiske, "Convergent and discriminant validation by the multitrait-multimethod matrix", Psychological Bulletin 56, 81–105 (1959); P. J. Lang, "Fear reduction and fear behavior: problems in treating a construct", in J. M. Shlien (ed.), "Research in Psychotherapy" vol. 3 (APA, 1968); S. Rachman and R. Hodgson, "Synchrony and desynchrony in fear and avoidance", Behaviour Research and Therapy 12, 311–318 (1974); C. D. Spielberger, "Manual for the State-Trait Anxiety Inventory" (Consulting Psychologists Press, 1983); M. Elson, M. R. Mohseni, J. Breuer, M. Scharkow and T. Quandt, "Press CRTT to measure aggressive behavior: the unstandardized use of the competitive reaction time task in aggression research", Psychological Assessment 26, 419–432 (2014); M. S. Hagger, N. L. D. Chatzisarantis and others, "A multilab preregistered replication of the ego-depletion effect", Perspectives on Psychological Science 11, 546–573 (2016); R. Silberzahn and others, "Many analysts, one data set", Advances in Methods and Practices in Psychological Science 1, 337–356 (2018); J. K. Flake and E. I. Fried, "Measurement schmeasurement: questionable measurement practices and how to avoid them", Advances in Methods and Practices in Psychological Science 3, 456–465 (2020).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+const N = 200;
+const MEAS = [{ key: "Q", label: "questionnaire", c: "s1" }, { key: "H", label: "heart rate", c: "s2" }, { key: "B", label: "hesitation (s)", c: "s3" }];
+let seed = 3, raw = {}, nShown = N;
+const P = new L.Plot("#c", { height: 240, xlim: [-0.6, 2.6], ylim: [-0.3, 1], pad: { l: 50, b: 26, r: 10, t: 8 } });
+const P2 = new L.Plot("#c2", { height: 200, xlim: [0, 3], ylim: [-3.3, 3.3], pad: { l: 50, b: 30, r: 10, t: 20 } });
+const f2 = (v) => v.toFixed(2);
+const ui = L.controls("#ctl", {
+  rho: { label: "true link: anxiety → stress on the day ρ", min: 0, max: 0.8, step: 0.05, value: 0.5, fmt: f2 },
+  m: { label: "shared answering style in both questionnaires m", min: 0, max: 0.5, step: 0.05, value: 0.3, fmt: f2 },
+  sQ: { label: "questionnaire noise", min: 0, max: 2, step: 0.1, value: 0.5, fmt: (v) => v.toFixed(1) },
+  sH: { label: "heart-rate noise", min: 0, max: 2, step: 0.1, value: 0.7, fmt: (v) => v.toFixed(1) },
+  sB: { label: "hesitation noise", min: 0, max: 2, step: 0.1, value: 1.0, fmt: (v) => v.toFixed(1) },
+  btns: { type: "buttons", items: [{ label: "▶ Recruit participants", primary: true, id: "play" }, { label: "New sample", onClick: () => { seed++; init(); nShown = N; draw(); } }] },
+}, () => { nShown = N; draw(); });
+function init() {
+  const R = L.Random(seed), g = () => L.range(N).map(() => R.n());
+  raw = { A: g(), S: g(), F: g(), eQ: g(), eH: g(), eB: g(), eY: g() };
+}
+function measures() {
+  const { rho, m, sQ, sH, sB } = ui.v, c = Math.sqrt(Math.max(0, 1 - rho * rho - m * m));
+  const Q = [], H = [], B = [], Y = [];
+  for (let i = 0; i < N; i++) {
+    const A = raw.A[i], S = raw.S[i];
+    Q.push(A + m * S + sQ * raw.eQ[i]);
+    H.push(72 + 8 * (0.6 * A + 0.8 * raw.F[i] + sH * raw.eH[i]));
+    B.push(20 + 8 * (A + sB * raw.eB[i]));
+    Y.push(rho * A + m * S + c * raw.eY[i]);
+  }
+  return { Q, H, B, Y };
+}
+function expected() {
+  const { rho, m, sQ, sH, sB } = ui.v;
+  return { Q: (rho + m * m) / Math.sqrt(1 + m * m + sQ * sQ), H: 0.6 * rho / Math.sqrt(1 + sH * sH), B: rho / Math.sqrt(1 + sB * sB),
+    vQ: 1 / Math.sqrt(1 + m * m + sQ * sQ), vH: 0.6 / Math.sqrt(1 + sH * sH), vB: 1 / Math.sqrt(1 + sB * sB) };
+}
+function corr(x, y, n) {
+  const mx = L.mean(x.slice(0, n)), my = L.mean(y.slice(0, n)); let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { const a = x[i] - mx, b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+  return sxy / Math.sqrt(sxx * syy);
+}
+const ci = (r, n) => { const z = Math.atanh(r), h = 1.96 / Math.sqrt(Math.max(1, n - 3)); return [Math.tanh(z - h), Math.tanh(z + h)]; };
+function draw() {
+  const D = measures(), E = expected(), n = Math.max(4, nShown);
+  const rs = MEAS.map((md) => corr(D[md.key], D.Y, n)), cis = rs.map((r) => ci(r, n));
+  P.clear().axes({ ylabel: "correlation with outcome r", xticks: [], yticks: [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1], grid: true });
+  P.hline(0, { color: L.col("ink2"), width: 1 });
+  P.hline(ui.v.rho, { color: L.col("ink"), width: 1.8, dash: [6, 4] });
+  P.text("true link ρ = " + f2(ui.v.rho), 2.6, ui.v.rho, { size: 11, align: "right", baseline: "bottom", dy: -3, color: L.col("ink") });
+  MEAS.forEach((md, i) => {
+    P.bars([i], [rs[i]], 0.5, { color: L.col(md.c) });
+    P.line([i, i], cis[i], { color: L.col("ink"), width: 1.8 });
+    P.line([i - 0.08, i + 0.08], [cis[i][0], cis[i][0]], { color: L.col("ink"), width: 1.8 }); P.line([i - 0.08, i + 0.08], [cis[i][1], cis[i][1]], { color: L.col("ink"), width: 1.8 });
+    P.line([i - 0.3, i + 0.3], [E[md.key], E[md.key]], { color: L.col("ink2"), width: 2, dash: [3, 3] });
+    P.text(md.label, i, -0.3, { size: 11.5, align: "center", baseline: "top", dy: 5, color: L.col("ink") });
+  });
+  // three scatter panels: each measure (standardised) against the outcome
+  P2.clear().axes({ xticks: [], yticks: [-2, 0, 2], ylabel: "stress on the day (SD)", grid: false });
+  MEAS.forEach((md, i) => {
+    const x = D[md.key].slice(0, n), mx = L.mean(D[md.key]), sx = L.std(D[md.key]) || 1;
+    if (i > 0) P2.vline(i, { color: L.col("grid") });
+    const px = (v) => i + 0.5 + 0.44 * L.clamp((v - mx) / sx / 3, -1, 1);
+    P2.points(x.map((v, k) => [px(v), L.clamp(D.Y[k], -3.2, 3.2)]), { r: 2.4, color: L.col(md.c), alpha: 0.6, ring: false });
+    const b = rs[i] * L.std(D.Y);   // slope in outcome units per SD of the measure
+    P2.line([px(mx - 3 * sx), px(mx + 3 * sx)], [-3 * b, 3 * b].map((v) => L.clamp(v, -3.3, 3.3)), { color: L.col("ink"), width: 2 });
+    P2.text(md.label + ": r = " + f2(rs[i]), i + 0.5, 3.3, { size: 11, align: "center", baseline: "bottom", dy: -3, color: L.col("ink") });
+  });
+  P2.text("each measure of anxiety, standardised (low → high)", 1.5, -3.3, { size: 10.5, align: "center", baseline: "top", dy: 6, color: L.col("ink2") });
+  const ro = { "participants": n };
+  MEAS.forEach((md, i) => (ro[md.label + " r"] = f2(rs[i]) + " [" + f2(cis[i][0]) + ", " + f2(cis[i][1]) + "]"));
+  ro["validity (corr. with true anxiety)"] = "Q " + f2(E.vQ) + ", HR " + f2(E.vH) + ", hes. " + f2(E.vB);
+  L.readout("#ro", ro);
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "measured r (200 simulated people)", color: L.col("s1"), kind: "box" }, { label: "95 % interval", color: L.col("ink"), kind: "line" }, { label: "expected r", color: L.col("ink2"), kind: "dash" }, { label: "true link ρ", color: L.col("ink"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "one simulated person", color: L.col("ink2"), kind: "dot" }, { label: "best-fit line", color: L.col("ink"), kind: "line" }]);
+const loop = L.loop((dt) => { if (nShown >= N) nShown = 8; nShown = Math.min(N, nShown + Math.max(1, Math.round(50 * dt))); draw(); if (nShown >= N) return false; });
+L.playButton(ui.els.play, loop, ["▶ Recruit participants", "⏸ Pause"]);
+
+// mechanism flow: from a vague idea to three measured correlations
+(() => {
+  init();
+  const D = measures(), E = expected(), rs = MEAS.map((md) => corr(D[md.key], D.Y, N));
+  const ex = 0, qScore = Math.round(L.clamp(45 + 10 * D.Q[ex], 20, 80)), hr = Math.round(D.H[ex]), hes = Math.round(Math.max(0, D.B[ex])), yScore = Math.round(L.clamp(5 + 1.5 * D.Y[ex], 0, 10));
+  const { rho, m, sQ, sH, sB } = ui.v;
+  // variance shares of each measure: construct, other influence, noise
+  const shares = [[1, m * m, sQ * sQ], [0.36, 0.64, sH * sH], [1, 0, sB * sB]].map((a) => { const t = a[0] + a[1] + a[2]; return a.map((v) => v / t); });
+  const m5 = 0.5, E0 = { Q: (m5 * m5) / Math.sqrt(1 + m5 * m5 + sQ * sQ), H: 0, B: 0 };
+  const col3 = (g, i) => g.W * (0.18 + 0.32 * i);
+  const card = (g, i, title, sub, al = 1, hl) => { const w = Math.min(170, g.W * 0.29); g.box(col3(g, i) - w / 2, g.H * 0.34, w, 62, { tone: MEAS[i].c, alpha: al, text: title, sub, size: 12, glow: hl ? 1 : 0 }); };
+  const steps = [
+    { how: 0, title: "A vague idea", dur: 3.5, text: "\"Anxious people cope worse with public speaking.\" It sounds testable, but nothing in it says what to measure or what result would prove it wrong.",
+      draw(g, p) { g.box(g.W * 0.15, g.H * 0.3, g.W * 0.7, 70, { tone: "s4", alpha: g.seg(p, 0, 0.4), text: "\"Anxious people cope worse with public speaking\"", size: 13 });
+        ["anxious how?", "measured how?", "worse by whose judgement?"].forEach((q, i) => g.chip(g.W * (0.25 + 0.25 * i), g.H * 0.72, q, { tone: "ink2", alpha: g.seg(p, 0.4 + 0.15 * i, 0.6 + 0.15 * i) })); } },
+    { how: 1, title: "A falsifiable hypothesis", dur: 4, text: "Hypothesis: higher trait anxiety goes with more self-rated stress on the day of a talk ($r > 0$). A correlation of zero or below in a large sample would count against it.",
+      draw(g, p) { g.box(g.W * 0.1, g.H * 0.22, g.W * 0.8, 56, { tone: "s7", alpha: 0.9, text: "higher trait anxiety → more stress on the day", sub: "prediction: r > 0", size: 13 });
+        g.box(g.W * 0.25, g.H * 0.6, g.W * 0.5, 44, { tone: "s8", alpha: g.seg(p, 0.4, 0.8), text: "refuted if r ≤ 0 in a large sample", size: 12 }); g.arrow(g.W * 0.5, g.H * 0.22 + 58, g.W * 0.5, g.H * 0.6 - 2, { p: g.seg(p, 0.3, 0.6), color: "ink2" }); } },
+    { how: 2, title: "Operational definitions", dur: 5, text: "Three procedures for the same construct. Simulated participant 1: questionnaire score " + qScore + " (range 20 to 80), resting heart rate " + hr + " beats per minute, " + hes + " s of hesitation; stress on the day " + yScore + " out of 10.",
+      draw(g, p) { g.text(g.W / 2, g.H * 0.18, "trait anxiety (a construct: not observed directly)", { size: 12.5, bold: true });
+        [["questionnaire", qScore + " / 80"], ["heart rate", hr + " bpm"], ["hesitation", hes + " s"]].forEach(([t, v], i) => { const u = g.seg(p, 0.1 + 0.25 * i, 0.35 + 0.25 * i); g.arrow(g.W / 2, g.H * 0.22, col3(g, i), g.H * 0.34 - 4, { p: u, color: MEAS[i].c, lw: 2 }); card(g, i, t, v, u); });
+        g.chip(g.W / 2, g.H * 0.82, "outcome: stress on the day " + yScore + " / 10", { tone: "s4", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 3, title: "What each number contains", dur: 5, text: "Share of each measure's spread: questionnaire " + Math.round(100 * shares[0][0]) + " % anxiety, " + Math.round(100 * shares[0][1]) + " % answering style; heart rate " + Math.round(100 * shares[1][0]) + " % anxiety, " + Math.round(100 * shares[1][1]) + " % fitness and coffee; hesitation " + Math.round(100 * shares[2][0]) + " % anxiety. The rest is noise.",
+      draw(g, p) { const w = Math.min(70, g.W * 0.12), y0 = g.H * 0.16, h = g.H * 0.6, tones = ["s7", "s4", "grid"];
+        MEAS.forEach((md, i) => { let y = y0; const u = g.seg(p, 0.1 + 0.2 * i, 0.4 + 0.2 * i); shares[i].forEach((s, k) => { g.box(col3(g, i) - w / 2, y, w, h * s * u, { tone: tones[k] === "grid" ? null : tones[k], fill: tones[k] === "grid" ? "grid" : null, alpha: 0.9 }); y += h * s * u; }); g.text(col3(g, i), y0 + h + 16, md.label, { size: 12, bold: true }); });
+        [["anxiety", "s7"], ["other influence", "s4"], ["noise", "ink2"]].forEach(([t, tone], k) => g.chip(g.W * (0.25 + 0.25 * k), g.H * 0.95, t, { tone })); } },
+    { how: 4, title: "Same people, three answers", dur: 5, text: "Across 200 simulated people with a true link of 0.50: questionnaire $r = " + f2(rs[0]) + "$, heart rate $r = " + f2(rs[1]) + "$, hesitation $r = " + f2(rs[2]) + "$. Noise shrinks the correlations; the shared answering style inflates the questionnaire's.",
+      draw(g, p) { const y0 = g.H * 0.82, h = g.H * 0.6, w = Math.min(70, g.W * 0.12); g.line([[g.W * 0.06, y0 - h * 0.5], [g.W * 0.94, y0 - h * 0.5]], { color: "ink", dash: [6, 4], lw: 1.5 }); g.text(g.W * 0.94, y0 - h * 0.5 - 10, "true link 0.50", { size: 11, align: "right" });
+        MEAS.forEach((md, i) => { const v = rs[i] * g.seg(p, 0.1 + 0.2 * i, 0.45 + 0.2 * i); g.box(col3(g, i) - w / 2, y0 - h * v, w, h * v, { tone: md.c, alpha: 0.9 }); g.text(col3(g, i), y0 - h * v - 12, f2(v), { size: 12.5, bold: true }); g.text(col3(g, i), y0 + 14, md.label, { size: 12, color: "ink2" }); }); } },
+    { how: 5, title: "Converging operations", dur: 5, text: "Suppose the true link were zero and the answering style stronger (0.50): heart rate and hesitation would be expected to show $r = 0$, but the questionnaire still about $r = " + f2(E0.Q) + "$ from the shared answering style. Only when different methods agree is the conclusion about anxiety itself.",
+      draw(g, p) { const y0 = g.H * 0.78, h = g.H * 0.6, w = Math.min(70, g.W * 0.12); g.line([[g.W * 0.06, y0], [g.W * 0.94, y0]], { color: "ink", lw: 1.5 }); g.text(g.W * 0.94, y0 - 10, "true link 0", { size: 11, align: "right" });
+        [E0.Q, E0.H, E0.B].forEach((v, i) => { const u = g.seg(p, 0.1, 0.5); g.box(col3(g, i) - w / 2, y0 - h * v * u, w, Math.max(2, h * v * u), { tone: MEAS[i].c, alpha: 0.9 }); g.text(col3(g, i), y0 - h * v * u - 12, f2(v * u), { size: 12.5, bold: true }); g.text(col3(g, i), y0 + 14, MEAS[i].label, { size: 12, color: "ink2" }); });
+        g.chip(g.W / 2, g.H * 0.18, "only the questionnaire 'finds' an effect", { tone: "s8", alpha: g.seg(p, 0.55, 0.85) }); } },
+  ];
+  L.flow({ title: "Watch an idea become a measurement", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); nShown = N; draw();
+</script>
+</body></html>

@@ -12,10 +12,10 @@
   G("biopsychosocial model|biopsychosocial", "George Engel's 1977 view that health and behaviour arise from biological, psychological and social factors acting together, not from one of them alone.", "what-is-psychology");
   G("availability heuristic", "Judging how common or likely something is by how easily examples come to mind; vivid or recent cases make events seem more frequent than they are.", "availability-representativeness");
   G("hindsight bias|knew-it-all-along effect", "After learning an outcome, people overestimate how predictable it was (\"I knew it all along\"); one of the best-replicated biases in judgment.", "what-is-psychology");
-  G("behaviourism|behaviorism", "The school of psychology, founded by John B. Watson in 1913, that studies only observable behaviour and how it is shaped by the environment, not inner mental states.", "what-is-psychology");
-  G("cognitive revolution", "The shift in the 1950s and 1960s back to studying the mind (memory, attention, language, reasoning) as information processing that can be tested with experiments.", "what-is-psychology");
+  G("behaviourism|behaviorism", "The school of psychology, founded by John B. Watson in 1913, that studies only observable behaviour and how it is shaped by the environment, not inner mental states.", "schools-perspectives");
+  G("cognitive revolution", "The shift in the 1950s and 1960s back to studying the mind (memory, attention, language, reasoning) as information processing that can be tested with experiments.", "schools-perspectives");
   G("anecdotal evidence", "Evidence from individual stories or cases that happened to be noticed or remembered; even when every story is true, the selection can give a badly distorted picture.", "what-is-psychology");
-  G("random sample|random sampling", "A sample in which every member of the population has the same chance of being chosen, so that its averages are unbiased estimates of the population's.", "what-is-psychology");
+  G("random sample|random sampling", "A sample in which every member of the population has the same chance of being chosen, so that its averages are unbiased estimates of the population's.", "surveys-sampling");
   G("standard error|SE", "How far an estimate (such as an average or a difference) typically lands from the true value by chance alone; it shrinks with the square root of the sample size.", "what-is-psychology");
   G("standard deviation|SD", "The usual measure of spread: roughly the typical distance of a score from the average. Psychology often expresses effects in SD units so that different scales can be compared.", "effect-size-power");
   G("informed consent", "Agreement to take part in research given freely by a person who has been told what will happen, its risks and benefits, and that they may stop at any time.", "experiments");
@@ -35,13 +35,13 @@
   G("control group", "The group in an experiment that does not receive the treatment (or receives a comparison activity), giving a baseline to compare with.", "experiments");
   G("random assignment|randomisation|randomization", "Allocating participants to conditions by chance (coin, shuffle, computer), so that all their other characteristics are balanced between groups on average.", "experiments");
   G("selection bias", "A distortion that arises when the people in the groups being compared differ systematically, for example because they chose their group themselves.", "experiments");
-  G("double-blind", "A design in which neither the participants nor the people running or scoring the study know who is in which condition.", "experiments");
-  G("demand characteristics", "Cues in a study that tell participants what the researcher expects, which can change their behaviour (Martin Orne, 1962).", "experiments");
+  G("double-blind", "A design in which neither the participants nor the people running or scoring the study know who is in which condition.", "blinding-placebo-demand");
+  G("demand characteristics", "Cues in a study that tell participants what the researcher expects, which can change their behaviour (Martin Orne, 1962).", "blinding-placebo-demand");
   G("active control group|active control", "A control group that receives a comparable activity (same time and attention, without the active ingredient), so that only the ingredient differs.", "experiments");
   G("quasi-experiment|quasi-experimental", "A comparison of a treated and an untreated group in which the groups were not formed by random assignment.", "experiments");
   G("randomised controlled trial|randomized controlled trial|RCT|randomised trial|randomized trial", "An experiment that compares a treatment with a control condition in groups formed by random assignment; the standard test of therapies and interventions.", "experiments");
   G("Stanford Prison Experiment", "Philip Zimbardo's 1971 role-play study of student \"guards\" and \"prisoners\", stopped after six days; it lacked controls, the guards were coached, and it is now regarded as a demonstration rather than evidence.", "experiments");
-  G("placebo", "An inactive treatment given so that the comparison group has the same expectations and attention as the treated group.", "experiments");
+  G("placebo", "An inactive treatment given so that the comparison group has the same expectations and attention as the treated group.", "blinding-placebo-demand");
   G("effect size", "A measure of how big an effect is, rather than only whether it exists, for example Cohen's d or a correlation r.", "effect-size-power");
   G("Cohen's d|standardised mean difference|standardized mean difference", "The difference between two group averages divided by the spread of scores within the groups; 0.2, 0.5 and 0.8 are Cohen's rough \"small, medium, large\".", "effect-size-power");
   G("statistical power|power analysis", "The probability that a study detects an effect that is really there; it grows with the effect size and the sample size.", "effect-size-power");
@@ -269,7 +269,7 @@
   G("ICD-11", "The eleventh edition of the World Health Organization's International Classification of Diseases, which includes mental disorders.", "what-is-disorder");
   G("DSM-5-TR|DSM-5", "The current diagnostic manual of the American Psychiatric Association for mental disorders (DSM-5 from 2013, text revision from 2022).", "what-is-disorder");
   G("prevalence", "The share of a population that has a condition at a point in time or during a period, for example within a year. It depends on where the diagnostic line is drawn.", "what-is-disorder");
-  G("Cohen's kappa|kappa", "A measure of how well two judges agree beyond what chance alone would give: 1 is perfect agreement, 0 is chance level.", "what-is-disorder");
+  G("Cohen's kappa|kappa", "A measure of how well two judges agree beyond what chance alone would give: 1 is perfect agreement, 0 is chance level.", "observation-methods");
   G("stigma", "Negative attitudes towards a group, such as people with a mental disorder, that lead to shame, distance and discrimination.", "what-is-disorder");
   G("HiTOP", "Hierarchical Taxonomy of Psychopathology: a model that describes mental problems by scales and broader dimensions instead of yes-or-no categories.", "what-is-disorder");
   G("anxiety disorder|anxiety disorders", "A group of disorders in which fear or worry is out of proportion, lasts, and causes marked distress or gets in the way of life.", "anxiety-disorders");
@@ -309,6 +309,48 @@
   G("personal equation", "The steady difference between two observers who time the same event, first noticed by astronomers.", "history-first-lab");
   G("subtraction method|subtractive method", "Measuring the duration of a mental step by comparing reaction times in a task with that step and one without it.", "history-first-lab");
   G("complication experiment|complication clock", "Wundt's task of naming the place of a moving pointer at the moment a bell sounds.", "history-first-lab");
+
+  G("psychoanalysis|psychoanalytic", "Sigmund Freud's school, from about 1900: behaviour is driven by wishes and conflicts outside awareness, and early childhood shapes adult life; studied through interpreted clinical cases.", "schools-perspectives");
+  G("Gestalt psychology|Gestalt", "The school founded around 1912 by Max Wertheimer, Wolfgang Köhler and Kurt Koffka: we perceive organised wholes and groups, not sums of separate sensations.", "schools-perspectives");
+  G("humanistic psychology", "The \"third force\" of the 1950s and 1960s (Carl Rogers, Abraham Maslow): people strive to grow, and their own experience, choices and relationships are central.", "schools-perspectives");
+  G("cognitive psychology", "The study of the mind as an information-processing system: perception, attention, memory, language and reasoning, inferred from behaviour in experiments.", "schools-perspectives");
+  G("evolutionary psychology", "The perspective that asks why mental mechanisms exist: which problems of survival and reproduction they helped our ancestors solve.", "schools-perspectives");
+  G("sociocultural perspective|sociocultural psychology", "The perspective that thinking and feeling are shaped by other people, language and culture (from Lev Vygotsky to cross-cultural research).", "schools-perspectives");
+  G("behavioural inhibition|behavioral inhibition|behaviourally inhibited|behaviorally inhibited", "A temperament seen in about 15 to 20 % of toddlers: consistent shyness and wariness towards unfamiliar people, places and things; it raises the risk of later anxiety.", "schools-perspectives");
+  G("generalisation gradient|generalization gradient|stimulus generalisation|stimulus generalization", "The way a learned response spreads to new stimuli: strongest for the original stimulus and weaker the less a new one resembles it.", "schools-perspectives");
+
+  G("operational definition|operational definitions|operationalisation|operationalization|operationalised|operationalized", "The exact procedure that turns a concept into a number in a study, such as \"anxiety = total score on a 20-item questionnaire\".", "operational-definitions");
+  G("falsifiable|falsifiability", "Karl Popper's test of a scientific claim: some possible observation could show it to be wrong.", "operational-definitions");
+  G("construct validity", "How well a measure reflects the unobserved quality (the construct) it is meant to measure, shown by how it relates to other measures and outcomes.", "operational-definitions");
+  G("method variance|common method variance|shared method variance", "Correlation between measures that comes from sharing a method (two questionnaires, one rater) rather than from the qualities being measured.", "operational-definitions");
+  G("attenuation of correlations|correction for attenuation", "Measurement noise weakens a correlation: the observed correlation is the true one times the square root of the two measures' reliabilities (Spearman, 1904).", "operational-definitions");
+  G("converging operations", "Testing one idea with several different kinds of measure; a conclusion that holds across them is about the construct, not about one instrument.", "operational-definitions");
+  G("desynchrony", "The observation that what people say about their fear, their bodily reactions and their avoidance often change at different times.", "operational-definitions");
+
+  G("coding scheme|coding schemes", "The written rules observers use to turn behaviour into data: each category defined in observable terms, with examples of what counts and what does not.", "observation-methods");
+  G("interval recording|interval sampling", "Dividing an observation session into short intervals and noting for each one whether the behaviour occurred.", "observation-methods");
+  G("naturalistic observation", "Recording behaviour in its usual setting (a playground, a forest, a classroom) without interfering.", "observation-methods");
+  G("inter-observer agreement|interobserver agreement|inter-rater reliability|interrater reliability|inter-rater agreement", "How closely two observers or raters who judge the same behaviour independently give the same codes or scores.", "observation-methods");
+  G("observer drift", "A gradual change in how an observer applies a coding scheme over time, so that the same behaviour is coded differently later.", "observation-methods");
+  G("case study|case studies", "An in-depth description of one person or a few; good for raising hypotheses and refuting \"never\", weak for showing how common something is or what causes it.", "observation-methods");
+
+  G("margin of error|MOE", "The ± range around a survey estimate that chance alone could produce, usually at 95 %; about 3 percentage points for 1,000 randomly chosen people. It does not cover bias.", "surveys-sampling");
+  G("convenience sample|convenience samples|convenience sampling", "A sample of whoever is easy to reach or volunteers, such as students in a course; its errors cannot be calculated and its bias does not shrink with size.", "surveys-sampling");
+  G("nonresponse bias|nonresponse", "The error that arises when the people who answer a survey differ from those who were asked but did not answer.", "surveys-sampling");
+  G("probability sampling|probability sample", "Choosing a sample by chance with known probabilities of selection for every member of the population, so that the error of the estimates can be calculated.", "surveys-sampling");
+  G("WEIRD", "Western, educated, industrialised, rich and democratic: the kind of participant most psychology studies use, though they are a small and in some ways unusual part of humanity.", "surveys-sampling");
+  G("opt-in panel|opt-in panels|opt-in samples", "An online survey panel whose members sign themselves up, often for rewards, rather than being chosen at random.", "surveys-sampling");
+  G("bogus respondents|bogus respondent", "Survey takers who answer carelessly or dishonestly, often to collect rewards quickly; a known problem of opt-in online panels.", "surveys-sampling");
+
+  G("placebo response|placebo effect|placebo effects", "The extra improvement people show when they believe they are being treated; distinct from natural recovery and regression to the mean, which a no-treatment group reveals.", "blinding-placebo-demand");
+  G("nocebo|nocebo effect", "The reverse of a placebo effect: expecting harm or side effects produces or worsens symptoms.", "blinding-placebo-demand");
+  G("Hawthorne effect", "The idea that people change their behaviour because they are being studied; named after 1920s factory studies whose own evidence for it turned out to be weak.", "blinding-placebo-demand");
+  G("experimenter expectancy effect|experimenter expectancy|experimenter bias|observer-expectancy effect", "Results drifting towards what the researcher expects, through unintended cues to participants or biased recording and rating.", "blinding-placebo-demand");
+  G("regression to the mean", "People selected because of an extreme score (a bad day, a high symptom level) tend to score closer to average next time, with or without treatment.", "blinding-placebo-demand");
+  G("single-blind", "A design in which the participants do not know which condition they are in, but the researchers do.", "blinding-placebo-demand");
+  G("Clever Hans|Clever Hans effect", "A horse in Berlin around 1904 that seemed to do arithmetic but was reading his questioner's unintended cues; the classic case for blind testing.", "blinding-placebo-demand");
+  G("Pygmalion effect", "Rosenthal and Jacobson's 1968 claim that teachers' expectations raise pupils' test scores; later meta-analyses found the effect small on average.", "blinding-placebo-demand");
+  G("open-label placebo|open-label placebos", "A placebo given with the patient told that it is a placebo; small trials report benefits, but expectation and reporting effects are hard to separate.", "blinding-placebo-demand");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surveys and sampling</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="surveys-sampling">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A cook tastes one spoonful of soup to judge the whole pot, and it works because the pot has been stirred: every spoonful is like every other. A survey is a spoonful of a population. If every person has the same chance of being asked, a sample of about a thousand people estimates the opinion of millions to within about three percentage points, and the error is known. If the spoon only reaches the top of the pot (people who are easy to reach, who volunteer, who are students in the researcher's own course), no number of spoonfuls tells you about the bottom. A bigger biased sample only makes you more confident of the wrong answer. That is also why psychology's habit of studying mostly Western university students, the "WEIRD" sample problem, matters.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Define the population and the question: all adults of a country, and whether they support a policy.</li>
+    <li>Choose how people get into the sample: at random, so that everyone has the same chance, or by convenience (whoever is at hand or volunteers).</li>
+    <li>Contact them: some do not answer, and the ones who do are not a random subset of the ones asked.</li>
+    <li>Ask the question in neutral words: the wording and the answer scale can change the answers.</li>
+    <li>Estimate the share and its margin of error, which says how far chance alone could move it.</li>
+    <li>Compare who answered with the population and weight the groups back to their true shares; the margin of error does not cover the bias that remains.</li>
+  </ol>
+</div>
+<h2>Two million postcards against fifty thousand interviews</h2>
+<p>In 1936 the magazine <i>Literary Digest</i> mailed about ten million ballots for the American presidential election, using lists such as its own subscribers, telephone directories and car registrations, and received more than two million back. It predicted that Alf Landon would win with about 57 % of the vote. Franklin D. Roosevelt won with about 61 %. George Gallup, with a far smaller sample of around 50,000 chosen to match the electorate, correctly predicted a Roosevelt victory. A survey taken after the election showed that both the lists and the people who chose to mail the card back leaned towards Landon (Peverill Squire, 1988). Two years earlier the statistician Jerzy Neyman had shown why samples chosen by chance, with known probabilities of selection, give estimates whose error can be calculated, and probability sampling became the standard of opinion research.</p>
+$$ \text{MOE} = 1.96\,\sqrt{\frac{\hat p\,(1-\hat p)}{n}} $$
+<span class="fx"><b>In words:</b> in a random sample, the share who say yes scatters around the true share by an amount that shrinks with the square root of the sample size. 1,000 people give a 95 % margin of error of about 3 percentage points when the true share is near one half; four times as many people halve it. Nothing in the formula depends on the size of the population: a thousand people describe a city or a whole country equally well, provided they are chosen at random.<span class="sym">MOE — 95 % margin of error (share, or percentage points); $\hat p$ — share of the sample who answered yes; $n$ — number of people who answered</span></span>
+<p>The margin of error only covers chance. When some kinds of people are more likely to end up in the sample, the estimate is shifted by a bias that does not shrink with $n$:</p>
+$$ \text{bias} \approx \frac{\operatorname{Cov}(\pi_i,\, y_i)}{\bar\pi} $$
+<span class="fx"><b>In words:</b> the bias of the respondents' average is the covariance between each person's chance of ending up among the respondents and their answer, divided by the average chance. If supporters and opponents are equally likely to take part, there is no bias, however low the response rate. If the people who take part differ in their answers from those who do not, there is a bias even with a high response rate. This is why the response rate alone says little about how wrong a survey is.<span class="sym">$\pi_i$ — chance that person $i$ is sampled and answers; $y_i$ — their answer (1 = yes, 0 = no); $\bar\pi$ — average of these chances over the population</span></span>
+<h2>Fewer answers, opt-in panels and the wording of questions</h2>
+<p>Response rates have fallen steeply: for a typical telephone survey by the Pew Research Center they went from 36 % in 1997 to 9 % in 2012 and 6 % in 2018. Yet in a meta-analysis of 59 studies that had measured the bias directly, Robert Groves and Emilia Peytcheva (2008) found that the response rate explained little of how biased the estimates were: what matters is whether the people who answer differ from those who do not, in the way the formula above says. Many polls now use online panels whose members sign up themselves. Pew (2024) found that such opt-in samples can contain "bogus respondents" who answer quickly for rewards: in one test, 12 % of opt-in respondents under 30 said they were licensed to operate a nuclear submarine, against almost none in a panel recruited at random.</p>
+<p>The same people give different answers to differently worded questions. Donald Rugg (1941) reported a split-ballot experiment in which Americans were asked whether the United States should "forbid" public speeches against democracy, or should "allow" them: 46 % would forbid them, but 62 % would not allow them. Norbert Schwarz and colleagues (1991) asked how successful people had been in life on an 11-point scale. When the scale was numbered from 0 to 10, 34 % chose one of the lower six values; when the same scale was numbered from −5 to +5, only 13 % chose the equivalent values, apparently because negative numbers suggest failure, not merely a lack of success. Good surveys test their questions in advance and keep wording, order and scales fixed when they compare groups or years.</p>
+<h2>The WEIRD sample problem</h2>
+<p>Psychology experiments rarely use random samples of anyone. Jeffrey Arnett (2008) counted the samples in six leading journals from 2003 to 2007: 68 % of participants came from the United States and 96 % from Western industrialised countries, which hold about 12 % of the world's population. In the <i>Journal of Personality and Social Psychology</i>, 67 % of the American samples consisted only of psychology undergraduates. Joseph Henrich, Steven Heine and Ara Norenzayan (2010) called such participants <b>WEIRD</b>, from Western, educated, industrialised, rich and democratic, and reviewed findings in which they are unusual compared with other populations: the size of visual illusions such as the Müller-Lyer illusion, fairness in economic games, and ways of thinking about the self. A randomly chosen American, they estimated, was about 300 times more likely to be a participant in these journals than a randomly chosen person from outside the West.</p>
+<p>How much this matters depends on the effect. In the Many Labs 2 project (Richard Klein and colleagues, 2018), 28 classic findings were tested in about 125 samples from 36 countries; effects that replicated mostly appeared in most samples, and the variation between samples was smaller than many had expected. A finding about basic perception or memory may travel well; a finding about social norms or the self needs to be checked in other cultures before it is called human nature.</p>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"A sample must be a big share of the population."</b> The margin of error depends on the number of people asked, not on the population size; 1,000 random people describe 300 million about as well as 30,000.</li>
+  <li><b>"A big enough sample fixes the problem."</b> The Literary Digest had two million answers and was wrong by about 20 points. In the lab a convenience sample of 5,000 misses the truth in every one of 100 surveys, with a tiny error bar.</li>
+  <li><b>"The margin of error is the total error."</b> It covers chance only. Coverage, nonresponse and wording errors come on top and are not in the ± figure.</li>
+  <li><b>"Weighting removes the bias."</b> Weighting fixes the groups you weight on, such as age; it cannot fix differences within those groups, such as volunteers who differ from other people of the same age.</li>
+</ul></div>
+<p><b>About the model.</b> The population is simulated: a very large set of adults in four groups, with the shares and the support for a policy set by us: university students 5 % (72 % support), other adults aged 18 to 34 23 % (60 %), adults aged 35 to 64 48 % (48 %) and adults aged 65 and over 24 % (34 %), so the true support is 48.6 %. A random sample gives everyone the same chance. The convenience sample is recruited around a campus: a student is 60 times as likely to be included as in a random sample, another young adult twice, a middle-aged adult 0.4 times and an older adult 0.1 times. The opt-in panel includes young adults about twice as often and older adults a third as often; we also assume that panel members, in every group, support the policy 6 points more than others of their age. Nonresponse is set as the share of people asked who do not answer; young people refuse more often and older people less often (in the model, a group's response rate is the overall rate raised to a power of 1.3, 1.3, 1.0 and 0.6). "Weight by age" counts each of the three age groups at its true share. Each panel shows 100 independent surveys; the population is taken as so large that sampling without replacement does not matter.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (random sample, 1,000 answers, no nonresponse): each survey's margin of error is about ±3.1 points, and 93 of the 100 error bars cover the true 48.6 % (95 % in the long run).</li>
+  <li>Switch to the convenience sample: the estimates average 69 % and none of the 100 error bars covers the truth. Raise the sample to 5,000: the error bars shrink to about ±1.3 points, and still none covers it.</li>
+  <li>Back to the random sample with 1,000 answers, set nonresponse to 90 %: older people are now over-represented, the estimates average 43 % and only 4 of the 100 error bars cover the truth. Tick "weight by age": the average returns to 48.8 % and 93 bars cover it again.</li>
+  <li>Choose the opt-in panel with weighting: the age mix is corrected, but the estimates still average 54 % and only 11 error bars cover the truth, because the volunteers differ from other people of their own age. (Weighting the convenience sample brings it to 51 %, but with so few older people its margin of error swells to about ±10 points.)</li>
+</ul></div>
+<div class="refs">References: J. Neyman, "On the two different aspects of the representative method", Journal of the Royal Statistical Society 97, 558–625 (1934); D. Rugg, "Experiments in wording questions: II", Public Opinion Quarterly 5, 91–92 (1941); H. Schuman and S. Presser, "Questions and Answers in Attitude Surveys" (Academic Press, 1981); P. Squire, "Why the 1936 Literary Digest poll failed", Public Opinion Quarterly 52, 125–133 (1988); J. Bethlehem, "Reduction of nonresponse bias through regression estimation", Journal of Official Statistics 4, 251–260 (1988); N. Schwarz, B. Knäuper, H.-J. Hippler, E. Noelle-Neumann and L. Clark, "Rating scales: numeric values may change the meaning of scale labels", Public Opinion Quarterly 55, 570–582 (1991); R. M. Groves and E. Peytcheva, "The impact of nonresponse rates on nonresponse bias: a meta-analysis", Public Opinion Quarterly 72, 167–189 (2008); J. J. Arnett, "The neglected 95 %: why American psychology needs to become less American", American Psychologist 63, 602–614 (2008); J. Henrich, S. J. Heine and A. Norenzayan, "The weirdest people in the world?", Behavioral and Brain Sciences 33, 61–83 (2010); D. Lusinchi, "'President' Landon and the 1936 Literary Digest poll", Social Science History 36, 23–54 (2012); R. A. Klein and others, "Many Labs 2: investigating variation in replicability across samples and settings", Advances in Methods and Practices in Psychological Science 1, 443–490 (2018); Pew Research Center, "Response rates in telephone surveys have resumed their decline" (2019) and "Online opt-in polls can produce misleading results, especially for young people and Hispanic adults" (2024).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// simulated population: four groups (share, support), age cell for weighting
+const G = [
+  { name: "students", share: 0.05, sup: 0.72, cell: 0, k: 1.3, c: "s5" },
+  { name: "other 18–34", share: 0.23, sup: 0.60, cell: 0, k: 1.3, c: "s1" },
+  { name: "35–64", share: 0.48, sup: 0.48, cell: 1, k: 1.0, c: "s3" },
+  { name: "65 and over", share: 0.24, sup: 0.34, cell: 2, k: 0.6, c: "s4" },
+];
+const CELLS = [0.28, 0.48, 0.24];   // true shares of the three age groups
+const TRUE = L.sum(G.map((g) => g.share * g.sup));
+const SEL = { rand: [1, 1, 1, 1], conv: [60, 2, 0.4, 0.1], optin: [1.5, 2, 1, 0.35] };
+const SHIFT = { rand: 0, conv: 0, optin: 0.06 };   // assumed: opt-in volunteers support the policy more than others of their age
+const NS = 100;
+let seed = 7, surveys = [], shown = NS;
+const P = new L.Plot("#c", { height: 300, xlim: [0.2, 0.8], ylim: [0, NS + 1], pad: { l: 40, b: 34, r: 10, t: 6 } });
+const P2 = new L.Plot("#c2", { height: 170, xlim: [-0.5, 3.5], ylim: [0, 1], pad: { l: 50, b: 30, r: 10, t: 8 } });
+const ui = L.controls("#ctl", {
+  method: { type: "select", label: "how people get into the sample", options: { rand: "random sample", conv: "convenience (around a campus)", optin: "online opt-in panel" }, value: "rand" },
+  n: { label: "people who answer n", min: 50, max: 5000, step: 50, value: 1000 },
+  nr: { label: "nonresponse (share of people asked who do not answer)", min: 0, max: 0.95, step: 0.05, value: 0, fmt: (v) => Math.round(100 * v) + " %" },
+  wt: { type: "check", label: "weight by age group", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Run 100 surveys", primary: true, id: "play" }, { label: "New surveys", onClick: () => { seed++; compute(); shown = NS; draw(); } }] },
+}, () => { compute(); shown = NS; draw(); });
+// probability that a respondent comes from each group, given method and nonresponse
+function groupProbs(method, nr) {
+  const w = G.map((g, i) => g.share * SEL[method][i] * Math.pow(1 - nr, g.k));
+  const s = L.sum(w); return w.map((v) => v / s);
+}
+function runSurvey(R, probs, n, method, wt) {
+  const cnt = [0, 0, 0, 0], yes = [0, 0, 0, 0];
+  for (let j = 0; j < n; j++) { const g = R.categorical(probs); cnt[g]++; if (R.u() < Math.min(1, G[g].sup + SHIFT[method])) yes[g]++; }
+  const N = L.sum(cnt);
+  if (!wt) { const p = L.sum(yes) / N; return { p, moe: 1.96 * Math.sqrt(p * (1 - p) / N), cnt }; }
+  let p = 0, v = 0;
+  for (let c = 0; c < 3; c++) { let nc = 0, yc = 0; G.forEach((g, i) => { if (g.cell === c) { nc += cnt[i]; yc += yes[i]; } });
+    const pc = nc ? yc / nc : 0.5; p += CELLS[c] * pc; v += CELLS[c] * CELLS[c] * pc * (1 - pc) / Math.max(1, nc); }
+  return { p, moe: 1.96 * Math.sqrt(v), cnt };
+}
+function compute() {
+  const R = L.Random(100 + seed), { method, n, nr, wt } = ui.v, probs = groupProbs(method, nr);
+  surveys = L.range(NS).map(() => runSurvey(R, probs, n, method, wt));
+}
+function draw() {
+  const k = Math.max(1, shown), S = surveys.slice(0, k);
+  P.clear().axes({ xlabel: "estimated support (share saying yes)", xfmt: (v) => Math.round(100 * v) + " %", yticks: [], grid: true });
+  P.text("survey", 0.2, NS / 2, { size: 11, align: "right", dx: -6, color: L.col("ink2") });
+  S.forEach((s, i) => { const hit = Math.abs(s.p - TRUE) <= s.moe, col = L.col(hit ? "s3" : "s8"), y = NS - i;
+    P.line([L.clamp(s.p - s.moe, 0.2, 0.8), L.clamp(s.p + s.moe, 0.2, 0.8)], [y, y], { color: col, width: 1.6 }); P.dot(L.clamp(s.p, 0.2, 0.8), y, { r: 2.2, color: col }); });
+  P.vline(TRUE, { color: L.col("ink"), width: 2, dash: [6, 4] });
+  P.text("truth " + L.pct(TRUE, 1), TRUE, NS + 1, { size: 11, align: "left", baseline: "top", dx: 5, dy: 2, color: L.col("ink") });
+  // who answered, against the population
+  const probs = groupProbs(ui.v.method, ui.v.nr), tot = [0, 0, 0, 0]; S.forEach((s) => s.cnt.forEach((c, i) => (tot[i] += c))); const T = L.sum(tot);
+  P2.clear().axes({ ylabel: "share", xticks: [], yticks: [0, 0.5, 1], yfmt: (v) => Math.round(100 * v) + " %", grid: true });
+  G.forEach((g, i) => { P2.bars([i - 0.18], [g.share], 0.34, { color: L.col("ink2") }); P2.bars([i + 0.18], [tot[i] / T], 0.34, { color: L.col(g.c) });
+    P2.text(g.name, i, 0, { size: 11, align: "center", baseline: "top", dy: 5, color: L.col("ink") }); });
+  const covered = S.filter((s) => Math.abs(s.p - TRUE) <= s.moe).length, mean = L.mean(S.map((s) => s.p)), moe = L.mean(S.map((s) => s.moe));
+  const respRate = L.sum(G.map((g, i) => g.share * Math.pow(1 - ui.v.nr, g.k)));
+  L.readout("#ro", {
+    "true support": L.pct(TRUE, 1), ["average of " + k + " estimates"]: L.pct(mean, 1),
+    "typical margin of error": "± " + (100 * moe).toFixed(1) + " points",
+    "error bars covering the truth": covered + " of " + k,
+    "people asked per survey (random sample)": Math.round(ui.v.n / respRate).toLocaleString("en-US"),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "covers the truth", color: L.col("s3"), kind: "line" }, { label: "misses the truth", color: L.col("s8"), kind: "line" }, { label: "true support", color: L.col("ink"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "share in the population", color: L.col("ink2"), kind: "box" }].concat(G.map((g) => ({ label: "in the samples: " + g.name, color: L.col(g.c), kind: "box" }))));
+const loop = L.loop((dt) => { if (shown >= NS) shown = 0; shown = Math.min(NS, shown + Math.max(1, Math.round(25 * dt))); draw(); if (shown >= NS) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run 100 surveys", "⏸ Pause"]);
+
+// mechanism flow: a 200-person picture of the population, one random and one convenience sample of 20
+(() => {
+  const R = L.Random(21), pop = [];
+  G.forEach((g, i) => { const m = Math.round(g.share * 200); for (let j = 0; j < m; j++) pop.push({ g: i, yes: j < Math.round(g.sup * m) }); });
+  const order = R.shuffle(L.range(pop.length)), P0 = order.map((i) => pop[i]);
+  const randIdx = R.shuffle(L.range(P0.length)).slice(0, 20);
+  const wConv = P0.map((q) => SEL.conv[q.g]); const convIdx = []; const used = new Set();
+  while (convIdx.length < 20) { const s = L.sum(wConv.map((w, i) => (used.has(i) ? 0 : w))); let u = R.u() * s, j = 0; for (; j < P0.length; j++) { if (used.has(j)) continue; u -= wConv[j]; if (u <= 0) break; } used.add(j); convIdx.push(j); }
+  const share = (idx) => idx.filter((i) => P0[i].yes).length / idx.length;
+  const pR = share(randIdx), pC = share(convIdx);
+  // nonresponse among 20 asked at random, at 80 % nonresponse: group-wise answer chances
+  const ans = randIdx.filter((i) => R.u() < Math.pow(0.5, G[P0[i].g].k));   // the lab's nonresponse rule at 50 %: older people answer more often
+  const old = (idx) => idx.filter((i) => P0[i].g === 3).length;
+  const layout = (g, i) => { const cols = 20, cw = Math.min(26, (g.W * 0.9) / cols), x0 = (g.W - cw * cols) / 2; return [x0 + (i % cols) * cw + cw / 2, g.H * 0.12 + Math.floor(i / cols) * cw * 0.92 + cw / 2, cw]; };
+  const person = (g, i, al = 1, ring) => { const [x, y, cw] = layout(g, i), q = P0[i]; g.dot(x, y, cw * 0.34, { tone: G[q.g].c, alpha: q.yes ? al : al * 0.28 }); if (ring) g.ring(x, y, cw * 0.46, { tone: "ink", lw: 1.8 }); };
+  const popAll = (g, al, ringSet) => { for (let i = 0; i < P0.length; i++) person(g, i, al, ringSet && ringSet.has(i)); };
+  const keyLine = (g) => G.forEach((q, i) => g.chip(g.W * (0.14 + 0.24 * i), g.H * 0.93, q.name, { tone: q.c }));
+  const MOE = 1.96 * Math.sqrt(pR * (1 - pR) / 20);
+  const cellC = [0, 1, 2].map((c) => convIdx.filter((i) => G[P0[i].g].cell === c).length / 20);
+  const studInYoung = convIdx.filter((i) => P0[i].g === 0).length / Math.max(1, convIdx.filter((i) => G[P0[i].g].cell === 0).length);
+  const steps = [
+    { how: 0, title: "The population", dur: 4, text: "200 dots stand for the simulated population: colour is the group, a solid dot says yes to the policy, a faint one no. True support " + L.pct(TRUE, 1) + ".",
+      draw(g, p) { for (let i = 0; i < P0.length; i++) person(g, i, g.seg(p, i / P0.length * 0.7, i / P0.length * 0.7 + 0.3)); keyLine(g); } },
+    { how: 1, title: "A random sample of 20", dur: 4.5, text: "Every dot has the same chance. The 20 chosen (ringed) say yes in " + Math.round(20 * pR) + " cases: " + L.pct(pR, 0) + ".",
+      draw(g, p) { const k = Math.floor(20 * g.seg(p, 0, 0.8)); popAll(g, 0.45, new Set(randIdx.slice(0, k))); keyLine(g); } },
+    { how: 1, title: "A convenience sample of 20", dur: 4.5, text: "Recruited around a campus: " + convIdx.filter((i) => P0[i].g === 0).length + " of the 20 are students, though students are 5 % of the population. Support in this sample: " + L.pct(pC, 0) + ".",
+      draw(g, p) { const k = Math.floor(20 * g.seg(p, 0, 0.8)); popAll(g, 0.45, new Set(convIdx.slice(0, k))); keyLine(g); } },
+    { how: 2, title: "Not everyone answers", dur: 4.5, text: "At 50 % nonresponse, " + ans.length + " of the 20 asked at random answer, " + old(ans) + " of them aged 65 and over (" + old(randIdx) + " among the 20 asked). Older people answer more often, so they are over-represented.",
+      draw(g, p) { popAll(g, 0.3, new Set(randIdx)); const u = g.seg(p, 0.3, 0.8); randIdx.forEach((i) => { if (!ans.includes(i)) { const [x, y, cw] = layout(g, i); g.line([[x - cw * 0.4, y - cw * 0.4], [x + cw * 0.4, y + cw * 0.4]], { color: "bad", lw: 2.2 * u }); } }); keyLine(g); } },
+    { how: 3, title: "The wording matters", dur: 4.5, text: "Rugg (1941): 46 % said the USA should \"forbid\" speeches against democracy, but 62 % said it should \"not allow\" them. Same policy, different words.",
+      draw(g, p) { const w = g.W * 0.36, y = g.H * 0.24, h = g.H * 0.45; [["\"forbid\"", 0.46, "s1"], ["\"not allow\"", 0.62, "s2"]].forEach(([t, v, tone], i) => { const x = g.W * (0.12 + 0.42 * i), u = g.seg(p, 0.15 + 0.3 * i, 0.5 + 0.3 * i);
+        g.box(x, y, w, h, { fill: "grid", alpha: 0.4 }); g.box(x, y + h * (1 - v * u), w, h * v * u, { tone, alpha: 0.9 }); g.text(x + w / 2, y + h + 16, t, { size: 13, bold: true }); g.text(x + w / 2, y + h * (1 - v * u) - 12, Math.round(100 * v * u) + " %", { size: 13, bold: true }); }); } },
+    { how: 4, title: "Estimate ± margin of error", dur: 4.5, text: "The random sample says " + L.pct(pR, 0) + " ± " + Math.round(100 * MOE) + " points with 20 people, $1.96\\sqrt{p(1-p)/20}$. With 1,000 people the margin would be about ±3 points.",
+      draw(g, p) { const X = (v) => g.W * 0.1 + g.W * 0.8 * v, y = g.H * 0.45, u = g.seg(p, 0.2, 0.7);
+        g.line([[X(0), y + 30], [X(1), y + 30]], { color: "axis", lw: 1 }); [0, 0.25, 0.5, 0.75, 1].forEach((v) => g.text(X(v), y + 46, Math.round(100 * v) + " %", { size: 11, color: "ink2" }));
+        g.line([[X(Math.max(0, pR - MOE * u)), y], [X(Math.min(1, pR + MOE * u)), y]], { color: "s3", lw: 6 }); g.dot(X(pR), y, 7, { tone: "s3" });
+        g.line([[X(TRUE), y - 40], [X(TRUE), y + 30]], { color: "ink", lw: 2, dash: [6, 4] }); g.text(X(TRUE), y - 52, "truth " + L.pct(TRUE, 1), { size: 11.5 }); } },
+    { how: 5, title: "Weighting, and what it cannot fix", dur: 5, text: "Weighting counts each age group at its true share: the convenience sample's " + Math.round(100 * cellC[0]) + " % young people count as 28 %. But " + Math.round(100 * studInYoung) + " % of its young people are students (18 % in the population), and no age weight can fix that.",
+      draw(g, p) { const u = g.seg(p, 0.25, 0.75), names = ["18–34", "35–64", "65 and over"], y = g.H * 0.72, H = g.H * 0.55;
+        CELLS.forEach((v, c) => { const x = g.W * (0.16 + 0.22 * c), hs = H * g.lerp(cellC[c], v, u);
+          g.box(x - 26, y - H * v, 22, H * v, { tone: "ink2", alpha: 0.6 }); g.box(x + 4, y - hs, 22, hs, { tone: ["s1", "s3", "s4"][c], alpha: 0.9 }); g.text(x, y + 16, names[c], { size: 11.5 }); });
+        g.chip(g.W * 0.38, g.H * 0.1, "grey: population   colour: sample, then weighted", { tone: "ink2", alpha: g.seg(p, 0, 0.3) });
+        g.box(g.W * 0.72, g.H * 0.3, g.W * 0.24, 64, { tone: "s5", alpha: g.seg(p, 0.6, 0.9), text: "students among the young", sub: "sample " + Math.round(100 * studInYoung) + " %, population 18 %", size: 11.5 }); } },
+  ];
+  L.flow({ title: "Watch a survey sample a population", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+compute(); shown = NS; draw();
+</script>
+</body></html>
