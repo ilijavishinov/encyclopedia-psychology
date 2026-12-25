@@ -12,13 +12,13 @@ Correlation is not causation | correlational designs, third variables, reverse c
 The experiment | independent and dependent variables, control groups, random assignment and confounds: the one design that licenses causal claims | experiments
 Expectations in research: placebo, demand and blinding | how participants' and researchers' expectations change results, and what single- and double-blind designs fix (with the Hawthorne effect's shaky original evidence) | blinding-placebo-demand
 Within-subject designs and counterbalancing | testing the same people in every condition, order effects from practice and fatigue, and how counterbalancing cancels them
-Research ethics | informed consent, deception and debriefing, ethics review after Tuskegee and the Belmont Report, the cases of Little Albert and Milgram, animal research and participant privacy
+Research ethics | informed consent, deception and debriefing, ethics review after Tuskegee and the Belmont Report, the cases of Little Albert and Milgram, animal research and participant privacy | research-ethics
 
 ## Statistics, measurement and replication
-Describing data | distributions, mean, median, mode, spread and standard deviation, and why outliers and skew matter
-The normal curve and z-scores | why many measures pile up in a bell shape, and how z-scores and percentiles place one score in its population
-The correlation coefficient | what r measures, what it misses (curves, outliers) and why restricted range shrinks it
-Sampling error and confidence intervals | why every sample is off, how the error shrinks with sample size, and what a 95 percent interval does and does not mean
+Describing data | distributions, mean, median, mode, spread and standard deviation, and why outliers and skew matter | describing-data
+The normal curve and z-scores | why many measures pile up in a bell shape, and how z-scores and percentiles place one score in its population | normal-z-scores
+The correlation coefficient | what r measures, what it misses (curves, outliers) and why restricted range shrinks it | correlation-coefficient
+Sampling error and confidence intervals | why every sample is off, how the error shrinks with sample size, and what a 95 percent interval does and does not mean | sampling-confidence
 Significance tests and p-values | null hypotheses, p-values, Type I and Type II errors, and the common misreadings of p
 Effect sizes and statistical power | Cohen's d and r as "how big", power as the chance to detect a real effect, and why small studies mislead | effect-size-power
 Regression to the mean | why extreme scores tend to be followed by less extreme ones, and how this fakes treatment effects and "sophomore slumps"

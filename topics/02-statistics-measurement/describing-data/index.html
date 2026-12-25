@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Describing data: centre, spread and shape</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="describing-data">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A study produces a pile of numbers: a hundred reaction times, the questionnaire scores of a class, the number of words each child remembered. Nobody can read a hundred numbers at once, so we summarise them with a few: where the middle is, how widely they spread, and what shape the pile has. Each summary answers a slightly different question. The mean is the balance point: if every score were a weight on a ruler, the ruler would balance there. The median is the middle score: half lie below, half above. A single very large value moves the balance point a long way but the middle hardly at all, which is why the shape must be looked at before any summary is trusted. The lab uses simulated reaction times, a measure that is almost always skewed.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Draw the scores first: a histogram stacks them in bins and shows the shape (symmetric, skewed, two peaks, odd values).</li>
+    <li>The mean $\bar x$: add up all scores and divide by their number $n$; it is the balance point of the pile.</li>
+    <li>The median: sort the scores and take the middle one. The mode: the most common value, the tallest bar.</li>
+    <li>The standard deviation $s$: take each score's distance from the mean, square it, average the squares (dividing by $n-1$) and take the square root.</li>
+    <li>Robust spread: the interquartile range covers the middle half of the sorted scores; the median absolute deviation is the typical distance from the median.</li>
+    <li>Move one extreme score: the mean and the standard deviation follow it, the median and the interquartile range barely move.</li>
+  </ol>
+</div>
+<h2>From the "average man" to the box plot</h2>
+<p>Averages are old, but describing people with them is a nineteenth-century idea. The Belgian astronomer Adolphe Quetelet put soldiers' chest sizes and conscripts' heights into tables in the 1840s and spoke of the "average man". Karl Pearson gave the standard deviation its name and its symbol $\sigma$ in the early 1890s (in print in 1894), replacing older measures such as the "probable error". In 1946 the psychologist S. S. Stevens sorted measurements into four levels: nominal (categories, such as a diagnosis), ordinal (an order without equal steps, such as a ranking), interval (equal steps, no true zero) and ratio (with a true zero, such as reaction time in milliseconds). His rule of thumb, still taught, is to match the summary to the level: the mode for categories, the median for ranks, the mean for interval and ratio data. In 1977 John Tukey's <i>Exploratory Data Analysis</i> made the case for looking at data before testing them, and introduced the box plot, which draws the median, the quartiles and any unusual values in one small picture.</p>
+$$ \bar x = \frac{1}{n}\sum_{i=1}^{n} x_i $$
+<span class="fx"><b>In words:</b> add up the scores and share the total out equally. Because every score counts with its full size, a score far from the rest pulls the mean towards it: adding one new score $x_{\text{new}}$ moves the mean by $(x_{\text{new}} - \bar x)/(n+1)$, so a single slow trial matters a lot in a small sample and little in a large one.<span class="sym">$x_i$ — the $i$-th score (here milliseconds); $n$ — number of scores; $\bar x$ — the mean (same unit as the scores)</span></span>
+$$ s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n} \left(x_i - \bar x\right)^2} $$
+<span class="fx"><b>In words:</b> the typical distance of a score from the mean. Squaring makes all distances positive and gives large distances extra weight, so a single outlier can double $s$. Dividing by $n-1$ instead of $n$ (Bessel's correction) makes up for the fact that scores lie a little closer to their own sample mean than to the unknown population mean. Its square, $s^2$, is the sample variance.<span class="sym">$s$ — standard deviation (same unit as the scores); $x_i - \bar x$ — deviation of one score from the mean</span></span>
+$$ \text{IQR} = Q_3 - Q_1, \qquad \text{MAD} = 1.4826 \cdot \operatorname{median}\left|x_i - \tilde x\right| $$
+<span class="fx"><b>In words:</b> two measures of spread that ignore the extremes. The interquartile range is the width of the middle half of the sorted scores. The median absolute deviation is the median distance from the median $\tilde x$; the factor 1.4826 makes it equal to the standard deviation when the data are normal, so the two can be compared. For normal data the IQR is about 1.35 standard deviations.<span class="sym">$Q_1, Q_3$ — first and third quartiles: a quarter and three quarters of the scores lie below them; $\tilde x$ — the median; units as the scores</span></span>
+<h2>Shape first: skew, reaction times and rating scales</h2>
+<p>Many psychological measures are not symmetric. Reaction times have a floor (nobody responds in 50 ms to a choice) but no ceiling: an occasional slow, distracted trial produces a long right tail. Their distribution is often described as an ex-Gaussian, a normal bell for the typical trials plus an exponential tail for the slow ones (Roger Ratcliff, 1979). In a right-skewed distribution the mean lies above the median, and the mode below both. Counts (symptoms, errors) and incomes are skewed too. Questionnaire scores can pile up at the top or bottom of the scale (ceiling and floor effects). Theodore Micceri (1989) examined 440 large sets of achievement and psychometric scores and found that every one departed significantly from the normal curve.</p>
+<p>Rating scales raise a second question: are the steps between "agree" and "strongly agree" equal? Stevens's rule would allow only the median for such ordinal answers. In practice psychologists average Likert items and sums of items all the time, and for sums of many items this usually works; for single items, Torrin Liddell and John Kruschke (2018) showed that treating them as numbers can produce false and even reversed conclusions. See <a href="../../01-foundations-methods/operational-definitions/index.html">operational definitions and measurement</a> for how such scales are built.</p>
+<h2>Outliers: decide the rule before seeing the data</h2>
+<p>An outlier is a score far from the rest. It may be a real, rare value, or an error: a key pressed by accident, a lapse of attention, a typo in data entry. Removing it can change a result, which makes outlier rules a classic way of fooling oneself: try several rules and keep the one that gives the nicest $p$-value. Joseph Simmons, Leif Nelson and Uri Simonsohn (2011) showed how such flexible choices, combined, multiply false-positive findings. The remedy is to fix the rule in advance (preregistration; see <a href="../../02-statistics-measurement/replication-crisis/index.html">the replication crisis</a>) and to report results with and without exclusions.</p>
+<p>The popular rule "more than 3 standard deviations from the mean" has a weakness: the outlier itself inflates the mean and the standard deviation, and can hide behind them. Christophe Leys and colleagues (2013) therefore recommend the median plus or minus 2.5 MAD as a default. For reaction times, Ratcliff (1993) found that no single cut-off or transformation is best in every situation; which rule keeps the most statistical power depends on the shape of the distribution and how many outliers there are, so the choice should be made, and justified, before the data are in.</p>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"The average is the typical value."</b> In a skewed distribution most scores lie below the mean: in the lab's default sample, 60 % of the simulated trials are faster than the mean.</li>
+  <li><b>"The standard deviation tells you the range of the data."</b> It is a typical distance, not a limit. In skewed data with an outlier, the band of mean ± 2 SD can even reach impossible values: with the lab's 3000-ms outlier its lower end is −13 ms.</li>
+  <li><b>"Outliers are errors and should be deleted."</b> Some are, some are real; the rule must be set in advance and the decision reported.</li>
+  <li><b>"Large samples make outliers harmless."</b> They dilute an outlier's effect on the mean, but much less on the standard deviation: one 3000-ms trial among 100 moves the mean by 5 % but multiplies $s$ by 2.6 in the lab.</li>
+</ul></div>
+<p><b>About the model.</b> The lab's reaction times are simulated, one simulated person doing $n$ trials of a choice task: each trial is a normal value with mean 400 ms and standard deviation 40 ms plus an exponential delay with mean $\tau$ (an ex-Gaussian distribution, so the true mean is $400 + \tau$ ms and the true standard deviation $\sqrt{40^2 + \tau^2}$ ms). The extra outlier is one added trial at the chosen time. The mode is the centre of the tallest 25-ms bin, so it depends on the bins. Quartiles are interpolated (the default of R and most spreadsheets). You can drag any dot in the strip below the histogram.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (100 trials, tail $\tau$ = 100 ms, no outlier): the mean is 501 ms, the median 480 ms and the mode 463 ms (the 450–475 ms bin), in the order typical of right skew; the standard deviation is 104 ms, the IQR 107 ms and the scaled MAD 83 ms.</li>
+  <li>Set the tail to 0 ms: the distribution becomes a symmetric bell, and mean (399 ms) and median (401 ms) almost coincide; the standard deviation (39 ms) and the scaled MAD (40 ms) now agree too, as they should for normal data.</li>
+  <li>Back at $\tau$ = 100 ms, put one outlier at 3000 ms: the mean rises by 25 ms to 526 ms, exactly $(3000 - 501.4)/101$; the median moves by 2 ms; the standard deviation jumps from 104 to 269 ms. The 3-SD rule flags only that trial; the median ± 2.5 MAD rule flags 6 trials, because it also catches the long but genuine slow tail (without the outlier it flags 5).</li>
+  <li>With the same outlier, cut the sample to 10 trials: the one slow trial now lifts the mean from 498 to 725 ms, by $(3000 - 497.5)/11 \approx 228$ ms, while the median moves from 470 to 473 ms.</li>
+</ul></div>
+<div class="refs">References: K. Pearson, "Contributions to the mathematical theory of evolution", Philosophical Transactions of the Royal Society A 185, 71–110 (1894); S. S. Stevens, "On the theory of scales of measurement", Science 103, 677–680 (1946); J. W. Tukey, "Exploratory Data Analysis" (Addison-Wesley, 1977); R. Ratcliff, "Group reaction time distributions and an analysis of distribution statistics", Psychological Bulletin 86, 446–461 (1979); R. Ratcliff, "Methods for dealing with reaction time outliers", Psychological Bulletin 114, 510–532 (1993); T. Micceri, "The unicorn, the normal curve, and other improbable creatures", Psychological Bulletin 105, 156–166 (1989); J. P. Simmons, L. D. Nelson and U. Simonsohn, "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant", Psychological Science 22, 1359–1366 (2011); C. Leys, C. Ley, O. Klein, P. Bernard and L. Licata, "Detecting outliers: do not use standard deviation around the mean, use absolute deviation around the median", Journal of Experimental Social Psychology 49, 764–766 (2013); T. M. Liddell and J. K. Kruschke, "Analyzing ordinal data with metric models: what could possibly go wrong?", Journal of Experimental Social Psychology 79, 328–348 (2018); D. C. Howell, "Statistical Methods for Psychology", 8th edition (Wadsworth, 2013).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const MU = 400, SIG = 40, MODEBIN = 25;
+let seed = 42, base = [], jit = [], shown = 0, drag = -1, pts = [];
+const P = new L.Plot("#c", { height: 230, xlim: [200, 1200], ylim: [0, 10], pad: { l: 48, b: 34, r: 14 } });
+const P2 = new L.Plot("#c2", { height: 120, xlim: [200, 1200], ylim: [0, 1], pad: { l: 48, b: 34, r: 14 } });
+const ui = L.controls("#ctl", {
+  tau: { label: "slow tail τ (skew), ms", min: 0, max: 300, step: 10, value: 100, fmt: (v) => v + " ms" },
+  out: { label: "one extra outlier trial at", min: 0, max: 3000, step: 50, value: 0, fmt: (v) => (v ? v + " ms" : "none") },
+  n: { label: "number of trials n", min: 10, max: 500, step: 10, value: 100 },
+  btns: { type: "buttons", items: [{ label: "▶ Add the trials one by one", primary: true, id: "play" }, { label: "New sample", onClick: () => { seed++; gen(); draw(); } }] },
+}, (k) => { if (k !== "out") gen(); draw(); });
+function gen() {
+  const R = L.Random(seed), tau = ui.v.tau;
+  base = L.range(ui.v.n).map(() => R.n(MU, SIG) + (tau > 0 ? R.exp(1 / tau) : 0));
+  jit = L.range(ui.v.n + 1).map(() => 0.08 + 0.42 * R.u());
+  shown = base.length;
+}
+function values() { const v = base.slice(0, shown); if (ui.v.out > 0) v.push(ui.v.out); return v; }
+function desc(v) {
+  const n = v.length, s = v.slice().sort((a, b) => a - b), mean = L.mean(v), med = L.quantile(s, 0.5);
+  const sd = n > 1 ? Math.sqrt(v.reduce((a, x) => a + (x - mean) ** 2, 0) / (n - 1)) : 0;
+  const q1 = L.quantile(s, 0.25), q3 = L.quantile(s, 0.75), ad = v.map((x) => Math.abs(x - med)).sort((a, b) => a - b), mad = 1.4826 * L.quantile(ad, 0.5);
+  const counts = new Map(); v.forEach((x) => { const b = Math.floor(x / MODEBIN); counts.set(b, (counts.get(b) || 0) + 1); });
+  let best = -1, mode = NaN; [...counts.keys()].sort((a, b) => a - b).forEach((b) => { if (counts.get(b) > best) { best = counts.get(b); mode = (b + 0.5) * MODEBIN; } });
+  return { n, s, mean, med, sd, q1, q3, mad, mode, f3: v.filter((x) => Math.abs(x - mean) > 3 * sd).length, fm: v.filter((x) => Math.abs(x - med) > 2.5 * mad).length,
+    below: v.filter((x) => x < mean).length / n };
+}
+function draw() {
+  const v = values(), D = desc(v), ink = L.col("ink");
+  const hiV = Math.max(1200, Math.ceil((Math.max(...v) + 80) / 100) * 100), loV = Math.min(200, Math.floor((Math.min(...v) - 50) / 100) * 100);
+  const bw = hiV - loV > 1600 ? 50 : 25, B = Math.round((hiV - loV) / bw), H = L.histogram(v, loV, hiV, B), top = Math.max(4, ...H.counts) * 1.6;
+  P.setLimits([loV, hiV], [0, top]); P2.setLimits([loV, hiV], [0, 1]);
+  P.clear().axes({ xlabel: "", ylabel: "trials per " + bw + "-ms bin" });
+  if (D.n > 1) P.rect(D.mean - D.sd, 0, D.mean + D.sd, top, { fill: L.col("s2"), alpha: 0.1 });
+  P.bars(H.centers, H.counts, bw * 0.92, { color: L.col("s1") });
+  P.vline(D.mean, { color: L.col("s2"), width: 2.5 }); P.vline(D.med, { color: L.col("s3"), width: 2.5 }); P.vline(D.mode, { color: L.col("s7"), width: 2, dash: [5, 3] });
+  const right = D.mean >= D.med;
+  P.text("mean " + D.mean.toFixed(0), D.mean, top * 0.95, { size: 11.5, align: right ? "left" : "right", dx: right ? 5 : -5, color: ink });
+  P.text("median " + D.med.toFixed(0), D.med, top * 0.95, { size: 11.5, align: right ? "right" : "left", dx: right ? -5 : 5, color: ink });
+  P.text("mode " + D.mode.toFixed(0), D.mode, top * 0.83, { size: 11, align: D.mode <= D.med ? "right" : "left", dx: D.mode <= D.med ? -5 : 5, color: ink });
+  if (D.n > 1) P.text("mean ± 1 SD", D.mean + D.sd, top * 0.72, { size: 10.5, align: "right", dx: -4, color: L.col("ink2") });
+  // strip of single trials and a box plot
+  P2.clear().axes({ xlabel: "reaction time (ms), simulated trials: drag any dot", yticks: [] });
+  const fl = D.q1 - 1.5 * (D.q3 - D.q1), fh = D.q3 + 1.5 * (D.q3 - D.q1), inside = D.s.filter((x) => x >= fl && x <= fh);
+  const wl = inside.length ? inside[0] : D.q1, wh = inside.length ? inside[inside.length - 1] : D.q3, yb = 0.78;
+  P2.line([wl, D.q1], [yb, yb], { color: L.col("ink2"), width: 1.5 }); P2.line([D.q3, wh], [yb, yb], { color: L.col("ink2"), width: 1.5 });
+  P2.line([wl, wl], [yb - 0.06, yb + 0.06], { color: L.col("ink2"), width: 1.5 }); P2.line([wh, wh], [yb - 0.06, yb + 0.06], { color: L.col("ink2"), width: 1.5 });
+  P2.rect(D.q1, yb - 0.1, D.q3, yb + 0.1, { fill: L.col("s3"), alpha: 0.18, stroke: L.col("ink2"), width: 1.5 });
+  P2.line([D.med, D.med], [yb - 0.1, yb + 0.1], { color: L.col("s3"), width: 2.5 });
+  D.s.filter((x) => x < fl || x > fh).forEach((x) => P2.marker(x, yb, { r: 3.5, color: L.col("ink2") }));
+  pts = v.map((x, i) => [x, i < shown ? jit[i] : 0.3]);
+  P2.points(pts.slice(0, shown), { r: 3, color: L.col("s1"), alpha: 0.55, ring: false });
+  if (ui.v.out > 0) P2.dot(ui.v.out, 0.3, { r: 5.5, color: L.col("s8") });
+  L.readout("#ro", {
+    "trials": D.n, "mean": D.mean.toFixed(0) + " ms", "median": D.med.toFixed(0) + " ms", "mode (tallest 25-ms bin)": D.mode.toFixed(0) + " ms",
+    "standard deviation": D.sd.toFixed(0) + " ms", "IQR (Q3 − Q1)": (D.q3 - D.q1).toFixed(0) + " ms", "MAD (scaled)": D.mad.toFixed(0) + " ms",
+    "trials faster than the mean": L.pct(D.below, 0),
+    "beyond mean ± 3 SD": D.f3, "beyond median ± 2.5 MAD": D.fm,
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+P2.interact({
+  down(x, y) { const i = P2.nearest(pts, x, y, 14); if (i < 0) return false; drag = i; return true; },
+  drag(x) { const t = L.clamp(Math.round(x), 150, 3000); if (drag < shown) base[drag] = t; else ui.set("out", Math.round(t / 50) * 50, false); draw(); },
+  up() { drag = -1; },
+});
+L.legend("#leg", [{ label: "trials (histogram)", color: L.col("s1"), kind: "box" }, { label: "mean", color: L.col("s2"), kind: "line" }, { label: "mean ± 1 SD", color: L.rgba(L.col("s2"), 0.35), kind: "box" },
+  { label: "median", color: L.col("s3"), kind: "line" }, { label: "mode", color: L.col("s7"), kind: "dash" }, { label: "box plot: quartiles, whiskers", color: L.col("ink2"), kind: "line" }, { label: "extra outlier", color: L.col("s8"), kind: "dot" }]);
+const loop = L.loop((dt) => { if (shown >= base.length) shown = 0; shown = Math.min(base.length, shown + Math.max(1, Math.round(base.length * dt / 5))); draw(); if (shown >= base.length) return false; });
+L.playButton(ui.els.play, loop, ["▶ Add the trials one by one", "⏸ Pause"]);
+function init() { gen(); }
+
+// mechanism flow: nine simulated reaction times of one person
+(() => {
+  const ARR = [520, 455, 1400, 485, 600, 430, 545, 470, 500], S = ARR.slice().sort((a, b) => a - b), n = S.length;
+  const sum = L.sum(S), mean = sum / n, med = L.quantile(S, 0.5), dev = S.map((x) => x - mean), sq = dev.map((d) => d * d), ssq = L.sum(sq), sd = Math.sqrt(ssq / (n - 1));
+  const q1 = L.quantile(S, 0.25), q3 = L.quantile(S, 0.75), mad = 1.4826 * L.quantile(S.map((x) => Math.abs(x - med)).sort((a, b) => a - b), 0.5);
+  const S2 = S.slice(0, n - 1).concat([3000]), mean2 = L.mean(S2), sd2 = Math.sqrt(S2.reduce((a, x) => a + (x - mean2) ** 2, 0) / (n - 1));
+  const shareBig = sq[n - 1] / ssq;
+  const bins = [400, 500, 600, 1400], CEN = [450, 550, 650, 1450], binOf = (x) => (x < 500 ? 0 : x < 600 ? 1 : x < 700 ? 2 : 3);
+  const axis = (g, lo, hi, y) => { const X = (v) => 40 + (g.W - 80) * (v - lo) / (hi - lo); g.line([[X(lo), y], [X(hi), y]], { color: "axis", lw: 1.2 });
+    for (let t = Math.ceil(lo / 200) * 200; t <= hi; t += 200) { g.line([[X(t), y], [X(t), y + 5]], { color: "axis", lw: 1 }); g.text(X(t), y + 16, String(t), { size: 10.5, color: "ink2" }); }
+    g.text(X(hi), y + 30, "reaction time (ms)", { size: 10.5, color: "ink2", align: "right" }); return X; };
+  const stack = (g, X, y, vals, u, tone = (i) => "s1", alpha = () => 1) => { const h = [0, 0, 0, 0];
+    vals.forEach((x, i) => { if (i >= Math.ceil(u * vals.length - 1e-9)) return; const k = binOf(x), yy = y - 10 - 18 * h[k]++; g.dot(X(k < 3 ? CEN[k] : x), yy, 7, { tone: tone(i), alpha: alpha(i) }); }); };
+  const chip = (g, x, y, s, tone, a = 1) => g.chip(x, y, s, { tone, alpha: a });
+  const steps = [
+    { how: 0, title: "Pile up the scores", dur: 5,
+      text: "Nine simulated reaction times of one person, in ms: " + ARR.join(", ") + ". Stacked in 100-ms bins they show the shape at once: most trials between 400 and 600 ms, one very slow trial at 1400 ms.",
+      draw(g, p) { const y = g.H - 60, X = axis(g, 300, 1500, y), u = g.seg(p, 0, 0.8);
+        stack(g, X, y, ARR, u);
+        bins.forEach((b, k) => { const c = ARR.filter((x) => binOf(x) === k).length; g.text(X(b + 50), y - 30 - 18 * c, c + (c === 1 ? " trial" : " trials"), { size: 11, color: "ink2", alpha: g.seg(p, 0.8, 1) }); }); } },
+    { how: 1, title: "Mean: the balance point", dur: 5,
+      text: "Sum " + sum + " ms, divided by 9: $\\bar x = " + mean.toFixed(1) + "$ ms. The ruler balances there, but 8 of the 9 trials lie below it: the one slow trial pulls the mean up.",
+      draw(g, p) { const y = g.H - 70, X = axis(g, 300, 1500, y); stack(g, X, y, S, 1, (i) => (i === n - 1 ? "s8" : "s1"));
+        const xm = X(L.lerp(900, mean, g.seg(p, 0.2, 0.8))); g.line([[xm, y + 2], [xm - 11, y + 20], [xm + 11, y + 20]], { color: "s2", fill: "s2", close: true, lw: 1 });
+        chip(g, xm, 26, "mean = " + mean.toFixed(1) + " ms", "s2", g.seg(p, 0.6, 0.9)); } },
+    { how: 2, title: "Median and mode", dur: 5,
+      text: "Sorted, the fifth of the nine trials is the middle one: median " + med + " ms. The tallest bin is 400–500 ms (4 trials): that is where the mode lies. Mode < median < mean, the signature of right skew.",
+      draw(g, p) { const w = (g.W - 60) / n, y0 = 34;
+        S.forEach((x, i) => g.box(30 + i * w + 3, y0, w - 6, 34, { tone: i === 4 ? "s3" : binOf(x) === 0 ? "s7" : null, text: String(x), size: 12, glow: i === 4 ? g.seg(p, 0.2, 0.5) : 0, alpha: 1 }));
+        g.text(30 + 4.5 * w, y0 + 52, "middle: 4 below, 4 above", { size: 11.5, color: "s3", alpha: g.seg(p, 0.2, 0.45) });
+        const y = g.H - 60, X = axis(g, 300, 1500, y); stack(g, X, y, S, 1, (i) => (binOf(S[i]) === 0 ? "s7" : "s1"), (i) => (binOf(S[i]) === 0 ? 1 : 0.5));
+        g.line([[X(med), y], [X(med), y - 95]], { color: "s3", lw: 2.5, alpha: g.seg(p, 0.3, 0.6) }); chip(g, X(med), y - 106, "median " + med, "s3", g.seg(p, 0.3, 0.6));
+        chip(g, X(450), y - 132, "mode: 400–500 ms", "s7", g.seg(p, 0.6, 0.9)); } },
+    { how: 3, title: "Standard deviation", dur: 5.5,
+      text: "Distances from the mean, squared and added: " + Math.round(ssq).toLocaleString("en") + " ms²; divided by $n - 1 = 8$ and square-rooted: $s = " + sd.toFixed(1) + "$ ms. The 1400-ms trial alone supplies " + Math.round(100 * shareBig) + " % of the sum.",
+      draw(g, p) { const y = g.H - 46, X = axis(g, 300, 1500, y), u = g.seg(p, 0, 0.7);
+        g.line([[X(mean), y], [X(mean), 44]], { color: "s2", lw: 2 }); g.text(X(mean) + 6, 44, "mean " + mean.toFixed(0), { size: 11, color: "s2", align: "left" });
+        S.forEach((x, i) => { const yy = 64 + i * ((y - 80) / n); g.arrow(X(mean), yy, X(x), yy, { p: u, color: i === n - 1 ? "s8" : "ink2", lw: i === n - 1 ? 2.4 : 1.5, head: 6 }); g.dot(X(x), yy, 4.5, { tone: i === n - 1 ? "s8" : "s1", alpha: u });
+          g.text(X(Math.max(x, mean)) + 10, yy, (dev[i] > 0 ? "+" : "") + dev[i].toFixed(0) + "  (² = " + Math.round(sq[i]).toLocaleString("en") + ")", { size: 10.5, align: "left", alpha: g.seg(p, 0.5, 0.8), color: i === n - 1 ? "s8" : "ink2" }); });
+        chip(g, g.W / 2, 16, "s = √(" + Math.round(ssq).toLocaleString("en") + " / 8) = " + sd.toFixed(1) + " ms", "s2", g.seg(p, 0.75, 1)); } },
+    { how: 4, title: "Robust spread", dur: 5,
+      text: "The middle half of the sorted trials runs from $Q_1 = " + q1 + "$ to $Q_3 = " + q3 + "$ ms: IQR " + (q3 - q1) + " ms. The median distance from the median is 45 ms, times 1.4826: MAD " + mad.toFixed(1) + " ms. Neither looks at the slow trial's size.",
+      draw(g, p) { const y = g.H - 60, X = axis(g, 300, 1500, y); stack(g, X, y, S, 1, (i) => (S[i] >= q1 && S[i] <= q3 ? "s3" : "s1"), (i) => (S[i] >= q1 && S[i] <= q3 ? 1 : 0.45));
+        const yb = Math.max(70, g.H * 0.4), u = g.seg(p, 0.1, 0.6);
+        g.box(X(q1), yb - 16, (X(q3) - X(q1)) * u, 32, { tone: "s3" }); g.line([[X(med), yb - 16], [X(med), yb + 16]], { color: "s3", lw: 2.5, alpha: u });
+        g.line([[X(S[0]), yb], [X(q1), yb]], { color: "ink2", alpha: u }); g.line([[X(q3), yb], [X(600), yb]], { color: "ink2", alpha: u }); g.ring(X(1400), yb, 5, { tone: "ink2", alpha: u });
+        chip(g, X(q3) + 60, yb - 30, "IQR " + (q3 - q1) + " ms", "s3", g.seg(p, 0.5, 0.8)); chip(g, X(1000), yb + 34, "box plot: 1400 is drawn as an outlier", "ink2", g.seg(p, 0.65, 0.95)); } },
+    { how: 5, title: "Drag the slow trial", dur: 6,
+      text: "Move the slowest trial from 1400 to 3000 ms: the mean jumps from " + mean.toFixed(1) + " to " + mean2.toFixed(1) + " ms and $s$ from " + sd.toFixed(0) + " to " + sd2.toFixed(0) + " ms; the median stays at " + med + " ms and the IQR at " + (q3 - q1) + " ms.",
+      draw(g, p) { const y = g.H - 60, X = axis(g, 300, 3100, y), u = g.seg(p, 0.15, 0.75), xo = L.lerp(1400, 3000, u);
+        const vals = S.slice(0, n - 1).concat([xo]), m = L.mean(vals), s = Math.sqrt(vals.reduce((a, x) => a + (x - m) ** 2, 0) / (n - 1));
+        stack(g, X, y, vals, 1, (i) => (i === n - 1 ? "s8" : "s1"));
+        g.line([[X(m), y], [X(m), 56]], { color: "s2", lw: 2.5 }); g.line([[X(med), y], [X(med), 56]], { color: "s3", lw: 2.5 });
+        g.chip(X(m) + 8, 46, "mean " + m.toFixed(0), { tone: "s2", align: "left" }); g.chip(X(med) - 8, 46, "median " + med, { tone: "s3", align: "right" });
+        g.text(g.W - 40, 86, "SD " + s.toFixed(0) + " ms   IQR " + (q3 - q1) + " ms", { size: 12, bold: true, align: "right" }); } },
+  ];
+  L.flow({ title: "Watch nine reaction times get summarised", steps, height: (w) => Math.max(300, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

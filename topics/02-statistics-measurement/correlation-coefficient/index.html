@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The correlation coefficient</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="correlation-coefficient">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Do students who score well on an entrance test also do well in their first exams? Draw every student as a dot: test score across, exam result up. If the cloud of dots leans upwards, the two go together; if it is a round blob, they do not. The correlation coefficient $r$ turns the lean of the cloud into one number between −1 and +1. The trick behind it is simple: for each person ask whether they are above or below average on both measures. People who are above average on both, or below on both, push $r$ up; people who are above on one and below on the other push it down. Because $r$ only looks for a straight-line lean, it can miss a curved relation completely, be created or destroyed by one odd person, and shrink when only a narrow range of people is studied. The lab's students are simulated.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Turn each person's two scores into z-scores: distance from the average in standard deviations.</li>
+    <li>Multiply the two z-scores of each person. The product is positive when the person is on the same side of both averages, negative when on opposite sides.</li>
+    <li>Add up the products and divide by $n - 1$: that average product is $r$, between −1 and +1.</li>
+    <li>Square it: $r^2$ is the share of the differences in one measure that go along with the other.</li>
+    <li>Check what $r$ cannot see: a curve can give $r \approx 0$, one outlier can make or break it, and studying only a narrow range of people shrinks it.</li>
+  </ol>
+</div>
+<h2>Galton's "co-relation" and Pearson's formula</h2>
+<p>Francis Galton noticed that tall parents tend to have tall children, but less extremely tall than themselves, and that the length of a man's forearm goes with his height. In 1888 he described "co-relations and their measurement": the slope of the relation once both measures are expressed in units of their own spread. Karl Pearson gave the measure its exact form in 1896, the product-moment correlation still used today (the French physicist Auguste Bravais had written down a similar formula in 1846). Charles Spearman, a psychologist, added the rank correlation in 1904, and used correlations between mental tests to argue for a general factor of intelligence (see <a href="../../12-personality-intelligence/intelligence-g/index.html">intelligence and g</a>). Since then $r$ has been psychology's most used number: test reliability, validity, twin similarity and the link between a trait and an outcome are all correlations.</p>
+$$ r = \frac{\sum_{i=1}^{n} (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_{i}(x_i - \bar x)^2}\,\sqrt{\sum_{i}(y_i - \bar y)^2}} = \frac{1}{n-1}\sum_{i=1}^{n} z_{x,i}\, z_{y,i} $$
+<span class="fx"><b>In words:</b> the average product of the two z-scores. It is +1 only if all points lie exactly on a rising straight line, −1 on a falling one, and 0 when above-average $x$ goes with above- and below-average $y$ equally often. It has no unit, and it does not change if either measure is shifted or stretched (centimetres or inches, points or percent).<span class="sym">$x_i, y_i$ — the two scores of person $i$; $\bar x, \bar y$ — the averages; $z_{x,i} = (x_i - \bar x)/s_x$ — z-score of $x_i$ (and likewise for $y$); $n$ — number of people; $r$ — correlation (no unit)</span></span>
+$$ r^2 = \text{share of variance in } y \text{ that goes with } x $$
+<span class="fx"><b>In words:</b> if you predict each person's $y$ from their $x$ with the best straight line, the spread of the remaining errors is smaller by the factor $1 - r^2$. With $r = 0.3$, a typical correlation in psychology, the line accounts for 9 % of the variance. That sounds tiny, but it can still matter a lot when applied to many people or to important outcomes.<span class="sym">$r^2$ — coefficient of determination (share, 0 to 1)</span></span>
+<h2>What $r$ misses</h2>
+<p><b>Curves.</b> $r$ measures the straight-line part of a relation. An inverted U, such as the classic (and much-debated) idea that performance is best at medium arousal, can be strong and still give $r$ close to 0. Francis Anscombe (1973) built four data sets with the same means, standard deviations and correlation, $r = 0.816$: one a straight cloud, one a perfect curve, one a line with a single outlier, one with all the correlation produced by one extreme point. The lesson he drew: always plot the data.</p>
+<p><b>Outliers.</b> Because $r$ multiplies z-scores, one person far from the rest on both measures contributes a huge product. A single point can create a correlation in data that have none, or wipe out one that is there. Spearman's rank correlation, which uses only the order of the scores, is much less affected.</p>
+<p><b>Restricted range.</b> If only people with high entrance-test scores are admitted, the test can only be checked against exam results among the admitted, and there it predicts worse: the range of test scores is narrower, so the shared variation is smaller, although the relation in the whole population is the same. This is why admission and personnel-selection tests often look weak in the very people they selected. When the relation is linear and the selection is on $x$, the full-range correlation can be estimated (Thorndike's "case II" correction):</p>
+$$ r_{\text{full}} = \frac{r\,u}{\sqrt{1 - r^2 + r^2 u^2}}, \qquad u = \frac{S_x}{s_x} $$
+<span class="fx"><b>In words:</b> stretch the correlation back by the ratio of the full spread of test scores to the spread among the selected. If the selected group spreads only half as widely ($u = 2$), an observed $r = 0.25$ corresponds to about 0.46 in the full group. The correction assumes a straight-line relation with even scatter, and it cannot fix a sample selected on something else as well.<span class="sym">$r$ — correlation in the selected group; $S_x$ — standard deviation of $x$ in the full population; $s_x$ — standard deviation of $x$ among the selected; $r_{\text{full}}$ — estimated correlation in the full population</span></span>
+<p>Measurement error weakens correlations too (Spearman's attenuation, see <a href="../../01-foundations-methods/operational-definitions/index.html">operational definitions and measurement</a>), and a correlation alone never shows which way the causes run or whether a third variable produces it (see <a href="../../01-foundations-methods/correlation-causation/index.html">correlation and causation</a>).</p>
+<h2>How big are correlations in psychology?</h2>
+<p>Jacob Cohen called $r = 0.1$, 0.3 and 0.5 small, medium and large. Real findings are usually smaller. Gilles Gignac and Eva Szodorai (2016) collected 708 correlations from meta-analyses of individual differences: the median was 0.19, the 25th and 75th percentiles 0.11 and 0.29, so they suggest 0.10, 0.20 and 0.30 as relatively small, typical and relatively large. Walter Mischel's (1968) remark that personality traits rarely predict behaviour beyond $r = 0.30$ fits this picture. Small samples make correlations unreliable: Felix Schönbrodt and Marco Perugini (2013) found by simulation that, in typical situations, estimates do not settle to within ±0.1 of the true value until about 250 people. The 95 % interval below makes the same point: with 30 people, an observed $r = 0.30$ is compatible with anything from about −0.07 to 0.60.</p>
+$$ z' = \tfrac{1}{2}\ln\frac{1 + r}{1 - r}, \qquad z' \pm \frac{1.96}{\sqrt{n - 3}} $$
+<span class="fx"><b>In words:</b> Ronald Fisher's transformation stretches $r$ so that its sampling error becomes roughly normal with a known size, $1/\sqrt{n-3}$. Add and subtract 1.96 of these errors, then turn both ends back into correlations: that is the 95 % confidence interval for $r$ (see <a href="../../02-statistics-measurement/sampling-confidence/index.html">sampling error and confidence intervals</a>).<span class="sym">$z'$ — Fisher's $z$ of the correlation; $\ln$ — natural logarithm; $n$ — number of people</span></span>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"r = 0 means the two are unrelated."</b> It means no straight-line relation; a strong curve can hide behind it.</li>
+  <li><b>"r = 0.5 means half of y is explained."</b> $r^2 = 0.25$: a quarter of the variance, and "explained" only in the statistical sense.</li>
+  <li><b>"A weak correlation among the selected shows the test is useless."</b> Selection on the test itself restricts its range and shrinks $r$.</li>
+  <li><b>"A correlation of 0.3 is negligible."</b> It is typical for psychology and can matter when applied to many people.</li>
+</ul></div>
+<p><b>About the model.</b> The lab's students are simulated: entrance-test and exam scores are drawn as z-scores from a bivariate normal distribution with the chosen true correlation, or, for the curve, the exam result is an inverted U of the test score (a U when the knob is negative) plus noise, with the knob setting the share of the curve. "Admit only the top" keeps the students with the highest test scores; the correlation is then computed among them, and Thorndike's correction is applied as if the relation were linear. The extra outlier is one student you can drag.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (true correlation 0.5, 200 simulated students, everyone admitted): the sample gives $r = 0.50$, $r^2 = 0.25$, with a 95 % interval from 0.38 to 0.59; the circles overlap by a quarter.</li>
+  <li>Admit only the top 30 % by test score (60 students): among them $r$ falls to 0.31, although the relation is the same (theory for this selection: 0.29). Thorndike's correction ($u = 2.1$) brings it back to 0.57. At the top 10 % only 20 students remain: $r = 0.28$, with an interval from −0.19 to 0.64.</li>
+  <li>Back at everyone, switch the shape to the inverted U with strength 0.8: the exam result clearly depends on the test, yet $r = -0.01$. Spearman's rank correlation, which also looks only for a rising or falling trend, gives −0.11.</li>
+  <li>Set the true correlation to 0 and 30 students: chance alone gives $r = -0.17$. Add the outlier and drag it to the top right corner (about 3.3, 3.3): this one student moves $r$ by 0.28, to 0.12; the rank correlation moves less, from −0.18 to −0.07.</li>
+</ul></div>
+<div class="refs">References: F. Galton, "Co-relations and their measurement, chiefly from anthropometric data", Proceedings of the Royal Society of London 45, 135–145 (1888); K. Pearson, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", Philosophical Transactions of the Royal Society A 187, 253–318 (1896); C. Spearman, "The proof and measurement of association between two things", American Journal of Psychology 15, 72–101 (1904); R. A. Fisher, "On the 'probable error' of a coefficient of correlation deduced from a small sample", Metron 1, 3–32 (1921); R. L. Thorndike, "Personnel Selection: Test and Measurement Techniques" (Wiley, 1949); W. Mischel, "Personality and Assessment" (Wiley, 1968); F. J. Anscombe, "Graphs in statistical analysis", The American Statistician 27, 17–21 (1973); J. Cohen, "Statistical Power Analysis for the Behavioral Sciences", 2nd edition (Lawrence Erlbaum, 1988); F. D. Schönbrodt and M. Perugini, "At what sample size do correlations stabilize?", Journal of Research in Personality 47, 609–612 (2013); G. E. Gignac and E. T. Szodorai, "Effect size guidelines for individual differences researchers", Personality and Individual Differences 102, 74–78 (2016); S. M. Stigler, "Francis Galton's account of the invention of correlation", Statistical Science 4, 73–79 (1989).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+let seed = 116, base = [], outP = [3.0, -2.8], drag = false;
+const P = new L.Plot("#c", { height: 330, xlim: [-3.6, 3.6], ylim: [-3.6, 3.6], pad: { l: 52, b: 36, r: 14 } });
+const P2 = new L.Plot("#c2", { height: 120, xlim: [-1.6, 1.6], ylim: [-0.74, 0.6], pad: { l: 14, b: 8, r: 14 }, equal: true });
+const ui = L.controls("#ctl", {
+  rho: { label: "true correlation (or curve strength)", min: -1, max: 1, step: 0.05, value: 0.5, fmt: (v) => v.toFixed(2) },
+  n: { label: "simulated students n", min: 10, max: 500, step: 10, value: 200 },
+  shape: { type: "select", label: "shape of the relation", options: { lin: "straight line", curve: "inverted U (U if negative)" }, value: "lin" },
+  keep: { label: "admit only the top … by test score", min: 0.1, max: 1, step: 0.05, value: 1, fmt: (v) => (v >= 1 ? "everyone" : Math.round(v * 100) + " %") },
+  out: { type: "check", label: "add one outlier (drag it)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Lower the admission bar", primary: true, id: "play" }, { label: "New students", onClick: () => { seed++; gen(); draw(); } }] },
+}, (k) => { if (k === "rho" || k === "n" || k === "shape") gen(); draw(); });
+function gen() {
+  const R = L.Random(seed), a = ui.v.rho, n = ui.v.n;
+  base = L.range(n).map(() => { const x = R.n(), e = R.n();
+    const y = ui.v.shape === "lin" ? a * x + Math.sqrt(Math.max(0, 1 - a * a)) * e : a * (1 - x * x) / Math.SQRT2 + Math.sqrt(Math.max(0, 1 - a * a)) * e; return [x, y]; });
+}
+function pearson(pts) {
+  const n = pts.length; if (n < 3) return NaN;
+  const mx = L.mean(pts.map((p) => p[0])), my = L.mean(pts.map((p) => p[1]));
+  let sxy = 0, sxx = 0, syy = 0; pts.forEach(([x, y]) => { sxy += (x - mx) * (y - my); sxx += (x - mx) ** 2; syy += (y - my) ** 2; });
+  return sxy / Math.sqrt(sxx * syy);
+}
+const ranks = (v) => { const idx = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]), r = new Array(v.length); idx.forEach(([, i], k) => (r[i] = k)); return r; };
+const spearman = (pts) => { const rx = ranks(pts.map((p) => p[0])), ry = ranks(pts.map((p) => p[1])); return pearson(rx.map((x, i) => [x, ry[i]])); };
+const sdx = (pts) => Math.sqrt(L.variance(pts.map((p) => p[0]), 1));
+const fisherCI = (r, n) => { const z = Math.atanh(r), h = 1.96 / Math.sqrt(n - 3); return [Math.tanh(z - h), Math.tanh(z + h)]; };
+const thorndike = (r, u) => (r * u) / Math.sqrt(1 - r * r + r * r * u * u);
+function overlapDist(f) { // distance of two circles of radius 0.5 whose overlap is the share f of each
+  const R = 0.5, A = (d) => (2 * R * R * Math.acos(d / (2 * R)) - (d / 2) * Math.sqrt(4 * R * R - d * d)) / (Math.PI * R * R);
+  let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (A(m) > f) lo = m; else hi = m; } return (lo + hi) / 2;
+}
+function state() {
+  const all = base.concat(ui.v.out ? [outP] : []), xs = base.map((p) => p[0]).sort((a, b) => a - b);
+  const cut = ui.v.keep >= 1 ? -Infinity : L.quantile(xs, 1 - ui.v.keep), sel = all.filter((p) => p[0] >= cut);
+  const rAll = pearson(all), rSel = pearson(sel), u = sdx(all) / sdx(sel);
+  return { all, sel, cut, rAll, rSel, u, rCorr: ui.v.keep < 1 ? thorndike(rSel, u) : rSel, rs: spearman(sel), ci: fisherCI(rSel, sel.length) };
+}
+function draw() {
+  const S = state(), ink = L.col("ink"), restricted = ui.v.keep < 1;
+  P.clear().axes({ xlabel: "entrance test (z)", ylabel: "first-year exam (z)", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [-3, -2, -1, 0, 1, 2, 3] });
+  P.hline(0, { color: L.col("ink2"), width: 1, dash: [3, 3] }); P.vline(0, { color: L.col("ink2"), width: 1, dash: [3, 3] });
+  if (restricted) { P.rect(-3.6, -3.6, S.cut, 3.6, { fill: L.col("ink2"), alpha: 0.08 }); P.vline(S.cut, { color: L.col("s4"), width: 2, dash: [6, 4] });
+    P.text("admitted: top " + Math.round(ui.v.keep * 100) + " %", S.cut, 3.35, { size: 11.5, align: "left", dx: 6, color: ink }); }
+  P.clip(true);
+  const outside = S.all.filter((p) => p[0] < S.cut && p !== outP), inside = S.sel.filter((p) => p !== outP);
+  P.points(outside, { r: 3.2, color: L.col("ink2"), alpha: 0.35, ring: false });
+  P.points(inside, { r: 3.4, color: L.col("s1"), alpha: 0.75, ring: false });
+  if (S.sel.length > 2) { const mx = L.mean(S.sel.map((p) => p[0])), my = L.mean(S.sel.map((p) => p[1])), b = S.rSel * Math.sqrt(L.variance(S.sel.map((p) => p[1]), 1)) / sdx(S.sel);
+    const x0 = restricted ? Math.max(S.cut, -3.5) : -3.5; P.line([x0, 3.5], [my + b * (x0 - mx), my + b * (3.5 - mx)], { color: L.col("s2"), width: 2.2 }); }
+  P.clip(false);
+  if (ui.v.out) { P.dot(outP[0], outP[1], { r: 6.5, color: L.col("s8") }); P.text("drag me", outP[0], outP[1], { size: 10.5, dy: -14, align: "center", color: ink }); }
+  P.text("r = " + S.rSel.toFixed(2) + (restricted ? " among the admitted" : ""), -3.45, 3.35, { size: 13, weight: "bold", align: "left", color: ink });
+  // r squared as the overlap of two circles
+  const d = overlapDist(Math.min(0.999, S.rSel * S.rSel || 0));
+  P2.clear();
+  const circ = (cx, col) => { const xs = L.linspace(cx - 0.5, cx + 0.5, 90), h = xs.map((x) => Math.sqrt(Math.max(0, 0.25 - (x - cx) ** 2)));
+    P2.band(xs, h.map((v) => -v), h, { color: col, alpha: 0.28 }); P2.line(xs, h, { color: col, width: 1.8 }); P2.line(xs, h.map((v) => -v), { color: col, width: 1.8 }); };
+  circ(-d / 2, L.col("s1")); circ(d / 2, L.col("s2"));
+  P2.text("test", -d / 2 - 0.62, 0, { size: 11.5, align: "right", baseline: "middle", color: ink });
+  P2.text("exam", d / 2 + 0.62, 0, { size: 11.5, align: "left", baseline: "middle", color: ink });
+  P2.text("shared: r² = " + (S.rSel * S.rSel).toFixed(2), 0, -0.66, { size: 11.5, align: "center", color: ink });
+  L.readout("#ro", {
+    "students in the sample": S.sel.length + (restricted ? " of " + S.all.length : ""),
+    "r (Pearson)": S.rSel.toFixed(2), "r² (shared variance)": (S.rSel * S.rSel).toFixed(2),
+    "95 % interval for r": S.ci[0].toFixed(2) + " to " + S.ci[1].toFixed(2),
+    "rank correlation (Spearman)": S.rs.toFixed(2),
+    "r in everyone": S.rAll.toFixed(2),
+    "Thorndike-corrected r": restricted ? S.rCorr.toFixed(2) + " (u = " + S.u.toFixed(2) + ")" : "–",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+P.interact({
+  down(x, y) { if (!ui.v.out) return false; if (P.nearest([outP], x, y, 16) < 0) return false; drag = true; return true; },
+  drag(x, y) { outP = [L.clamp(x, -3.5, 3.5), L.clamp(y, -3.5, 3.5)]; draw(); },
+  up() { drag = false; },
+});
+L.legend("#leg", [{ label: "admitted students (simulated)", color: L.col("s1"), kind: "dot" }, { label: "not admitted", color: L.col("ink2"), kind: "dot" }, { label: "best straight line", color: L.col("s2"), kind: "line" },
+  { label: "admission cut-off", color: L.col("s4"), kind: "dash" }, { label: "outlier", color: L.col("s8"), kind: "dot" }, { label: "variance of test / exam", color: L.col("s1"), kind: "box" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt; if (acc < 0.12) return; acc = 0; const k = ui.v.keep >= 1 ? 0.1 : Math.round((ui.v.keep + 0.05) * 100) / 100; ui.set("keep", Math.min(1, k), false); draw(); if (k >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Lower the admission bar", "⏸ Pause"]);
+function init() { gen(); }
+
+// mechanism flow: ten simulated students, from z-scores to r
+(() => {
+  const R = L.Random(11), N = 10, RHO = 0.6;
+  const zr = L.range(N).map(() => { const x = R.n(), e = R.n(); return [x, RHO * x + Math.sqrt(1 - RHO * RHO) * e]; });
+  const raw = zr.map(([x, y]) => [Math.round(50 + 10 * x), Math.round((6.5 + 1.2 * y) * 10) / 10]);
+  const mx = L.mean(raw.map((p) => p[0])), my = L.mean(raw.map((p) => p[1])), sx = Math.sqrt(L.variance(raw.map((p) => p[0]), 1)), sy = Math.sqrt(L.variance(raw.map((p) => p[1]), 1));
+  const Z = raw.map(([x, y]) => [(x - mx) / sx, (y - my) / sy]), prod = Z.map(([a, b]) => a * b), S = L.sum(prod), r = S / (N - 1);
+  const order = L.range(N).sort((i, j) => Z[j][0] - Z[i][0]), top = order.slice(0, 5), rTop = pearson(top.map((i) => Z[i]));
+  const OUT = [2.4, -2.2], rOut = pearson(Z.concat([OUT]));
+  const best = L.argmax(prod);
+  const frame = (g) => { const s = Math.min((g.W - 80) / 5.6, (g.H - 60) / 5.6), cx = g.W / 2, cy = g.H / 2 + 4; const X = (v) => cx + v * s, Y = (v) => cy - v * s;
+    g.line([[X(-2.8), Y(0)], [X(2.8), Y(0)]], { color: "axis", lw: 1, dash: [4, 4] }); g.line([[X(0), Y(-2.8)], [X(0), Y(2.8)]], { color: "axis", lw: 1, dash: [4, 4] });
+    g.text(X(2.8), Y(0) + 14, "test z", { size: 10.5, color: "ink2", align: "right" }); g.text(X(0) + 6, Y(2.8), "exam z", { size: 10.5, color: "ink2", align: "left" }); return { X, Y, s }; };
+  const steps = [
+    { how: 0, title: "Standardise both scores", dur: 5,
+      text: "Ten simulated students. The orange one scored " + raw[best][0] + " test points (average " + mx.toFixed(1) + ", SD " + sx.toFixed(1) + "): $z = " + Z[best][0].toFixed(2) + "$. Their exam grade " + raw[best][1] + " (average " + my.toFixed(2) + ", SD " + sy.toFixed(2) + ") gives $z = " + Z[best][1].toFixed(2) + "$.",
+      draw(g, p) { const F = frame(g), u = g.seg(p, 0.15, 0.8), xr = (v) => (v - 50) / 10, yr = (v) => (v - 6.5) / 1.2;
+        raw.forEach(([x, y], i) => { const a = [xr(x), yr(y)], b = Z[i]; g.dot(F.X(g.lerp(a[0], b[0], u)), F.Y(g.lerp(a[1], b[1], u)), 6, { tone: i === best ? "s2" : "s1" }); });
+        g.chip(F.X(Z[best][0]), F.Y(Z[best][1]) - 18, "(" + raw[best][0] + ", " + raw[best][1] + ") → (" + Z[best][0].toFixed(2) + ", " + Z[best][1].toFixed(2) + ")", { tone: "s2", alpha: g.seg(p, 0.6, 0.9), align: Z[best][0] > 1 ? "right" : "center" }); } },
+    { how: 1, title: "Multiply the z-scores", dur: 5,
+      text: "Each student's two z-scores make a rectangle with the centre. Same side of both averages (blue): positive product. Opposite sides (red): negative. Here " + prod.filter((v) => v > 0).length + " of 10 products are positive.",
+      draw(g, p) { const F = frame(g);
+        Z.forEach(([a, b], i) => { const u = g.seg(p, 0.05 * i, 0.05 * i + 0.4), pos = a * b > 0, x0 = Math.min(F.X(0), F.X(a)), y0 = Math.min(F.Y(0), F.Y(b));
+          g.ctx.save(); g.ctx.globalAlpha = 0.16 * u; g.ctx.fillStyle = g.c(pos ? "s1" : "s8"); g.ctx.fillRect(x0, y0, Math.abs(F.X(a) - F.X(0)), Math.abs(F.Y(b) - F.Y(0))); g.ctx.restore();
+          g.dot(F.X(a), F.Y(b), 6, { tone: pos ? "s1" : "s8" });
+          g.text(F.X(a) + (a > 0 ? 9 : -9), F.Y(b), (prod[i] > 0 ? "+" : "") + prod[i].toFixed(2), { size: 10.5, align: a > 0 ? "left" : "right", alpha: g.seg(p, 0.6, 0.9), color: pos ? "s1" : "s8" }); }); } },
+    { how: 2, title: "Average the products", dur: 5,
+      text: "The ten products add up to " + S.toFixed(2) + ". Divided by $n - 1 = 9$: $r = " + r.toFixed(2) + "$. Large products of students far from both averages count most.",
+      draw(g, p) { const vals = prod.slice().sort((a, b) => b - a), w = g.W - 80, h = g.H - 110, mxv = Math.max(...vals.map(Math.abs)), y0 = 40 + h * (Math.max(...vals) / (Math.max(...vals) - Math.min(0, ...vals)));
+        const bw = w / N; vals.forEach((v, i) => { const u = g.seg(p, 0.04 * i, 0.04 * i + 0.4), hh = (h * Math.abs(v) / (Math.max(...vals) - Math.min(0, ...vals))) * u;
+          g.box(40 + i * bw + 4, v > 0 ? y0 - hh : y0, bw - 8, Math.max(1, hh), { tone: v > 0 ? "s1" : "s8", r: 3 }); g.text(40 + (i + 0.5) * bw, v > 0 ? y0 - hh - 9 : y0 + hh + 10, v.toFixed(2), { size: 10.5, alpha: u, color: "ink2" }); });
+        g.line([[36, y0], [g.W - 36, y0]], { color: "axis" });
+        g.chip(g.W / 2, 22, "sum " + S.toFixed(2) + " / 9 = r = " + r.toFixed(2), { tone: "s2", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 3, title: "Square it: shared variance", dur: 4.5,
+      text: "$r^2 = " + r.toFixed(2) + "^2 = " + (r * r).toFixed(2) + "$: " + Math.round(100 * r * r) + " % of the differences in exam results go along with the test. Drawn as overlapping circles of equal area.",
+      draw(g, p) { const rad = Math.min(g.H * 0.32, g.W * 0.18), d = overlapDist(r * r * g.seg(p, 0.1, 0.8)) * 2 * rad, cx = g.W / 2, cy = g.H / 2 + 6;
+        g.dot(cx - d / 2, cy, rad, { tone: "s1", alpha: 0.28 }); g.ring(cx - d / 2, cy, rad, { tone: "s1" }); g.dot(cx + d / 2, cy, rad, { tone: "s2", alpha: 0.28 }); g.ring(cx + d / 2, cy, rad, { tone: "s2" });
+        g.text(cx - d / 2 - rad - 10, cy, "test", { size: 12, bold: true, align: "right" }); g.text(cx + d / 2 + rad + 10, cy, "exam", { size: 12, bold: true, align: "left" });
+        g.chip(cx, cy - rad - 14, "overlap r² = " + (r * r).toFixed(2), { tone: "s7", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 4, title: "Restrict the range", dur: 5,
+      text: "Admit only the 5 best by test score and compute $r$ among them: " + rTop.toFixed(2) + " instead of " + r.toFixed(2) + ". The relation is the same; the narrower range hides it.",
+      draw(g, p) { const F = frame(g), u = g.seg(p, 0.1, 0.5), cut = (Z[order[4]][0] + Z[order[5]][0]) / 2;
+        g.ctx.save(); g.ctx.globalAlpha = 0.08 * u; g.ctx.fillStyle = g.c("ink2"); g.ctx.fillRect(F.X(-2.8), F.Y(2.8), F.X(cut) - F.X(-2.8), F.Y(-2.8) - F.Y(2.8)); g.ctx.restore();
+        g.line([[F.X(cut), F.Y(-2.8)], [F.X(cut), F.Y(2.8)]], { color: "s4", lw: 2, dash: [6, 4], alpha: u });
+        Z.forEach(([a, b], i) => g.dot(F.X(a), F.Y(b), 6, { tone: top.includes(i) ? "s1" : "ink2", alpha: top.includes(i) ? 1 : 1 - 0.6 * u }));
+        g.chip(F.X(cut) + 8, F.Y(2.6), "top 5: r = " + rTop.toFixed(2), { tone: "s4", align: "left", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 4, title: "One outlier", dur: 5,
+      text: "Back to all ten, plus one student at test $z = 2.4$ and exam $z = -2.2$. That one point drags $r$ from " + r.toFixed(2) + " to " + rOut.toFixed(2) + ".",
+      draw(g, p) { const F = frame(g), u = g.seg(p, 0.1, 0.6);
+        Z.forEach(([a, b]) => g.dot(F.X(a), F.Y(b), 6, { tone: "s1" }));
+        g.dot(F.X(OUT[0] * u + 2.8 * (1 - u)), F.Y(OUT[1] * u + 2.8 * (1 - u)), 7.5, { tone: "s8", alpha: u });
+        g.chip(F.X(0.9), F.Y(-2.55), "r: " + r.toFixed(2) + " → " + rOut.toFixed(2), { tone: "s8", align: "right", alpha: g.seg(p, 0.6, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch r being computed for ten students", steps, height: (w) => Math.max(320, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

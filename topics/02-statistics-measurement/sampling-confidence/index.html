@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling error and confidence intervals</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="sampling-confidence">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A study can never measure everyone, so it measures a sample and hopes that the sample's average is close to the population's. It never is exactly: which people happened to be chosen moves the average up or down a little. This sampling error cannot be avoided, but it can be measured, because it follows rules: it is larger when people differ a lot and smaller when the sample is large, shrinking with the square root of the number of people. A confidence interval turns that rule into a range around the sample's average. Its promise is about the method, not about one interval: if the study were repeated many times, 95 % of the intervals built this way would contain the true value. The lab draws one simulated sample after another and shows the intervals "dancing" around the truth.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The population has a true mean $\mu$ that the researcher does not know.</li>
+    <li>Draw a random sample of $n$ people and compute its mean $\bar x$; it misses $\mu$ by some amount, the sampling error.</li>
+    <li>The typical size of that error is the standard error $\sigma/\sqrt n$: four times as many people halve it.</li>
+    <li>Build the interval $\bar x \pm t \cdot s/\sqrt n$ from the sample's own mean and standard deviation.</li>
+    <li>Repeat the study: about 95 % of such intervals contain $\mu$ and about 5 % miss it, but each single interval either contains $\mu$ or does not.</li>
+  </ol>
+</div>
+<h2>From a brewery to Neyman's intervals</h2>
+<p>Early statisticians worked with large samples, where the sample's standard deviation is a good stand-in for the population's. William Sealy Gosset, a chemist at the Guinness brewery in Dublin, had to judge barley and yeast from a handful of measurements. Writing as "Student" (Guinness did not let staff publish under their own names), he worked out in 1908 how much wider the uncertainty must be when the spread itself is estimated from a small sample: the $t$ distribution. In 1937 Jerzy Neyman gave the confidence interval its modern meaning, a procedure that captures the true value in a stated share of repeated samples. Psychology long reported only whether $p$ was below 0.05; the American Psychological Association's Task Force on Statistical Inference (Leland Wilkinson and colleagues, 1999) urged researchers always to report effect sizes with interval estimates, and Geoff Cumming's "new statistics" (2012, 2014) made the interval the centre of the analysis.</p>
+$$ SE = \frac{\sigma}{\sqrt n} $$
+<span class="fx"><b>In words:</b> the standard deviation of the sample means you would get over many repetitions. It grows with the spread between people and shrinks with the square root of the sample size, so precision is expensive: halving the error needs four times as many people, a tenth of the error a hundred times.<span class="sym">$SE$ — standard error of the mean (units of the score); $\sigma$ — standard deviation of the scores in the population (same units); $n$ — sample size (people)</span></span>
+$$ \bar x \pm t_{n-1,\,1-\alpha/2} \cdot \frac{s}{\sqrt n} $$
+<span class="fx"><b>In words:</b> the confidence interval: the sample's mean plus and minus a margin of error. The unknown $\sigma$ is replaced by the sample's standard deviation $s$, and to make up for the extra uncertainty the multiplier comes from Student's $t$ distribution rather than the normal curve: 2.09 for 95 % with 20 people (against 1.96), 2.78 with 5 people, 12.7 with 2. The confidence level $1 - \alpha$ trades width for coverage: a 99 % interval is wider than a 95 % one.<span class="sym">$\bar x$ — sample mean; $s$ — sample standard deviation; $t_{n-1,\,1-\alpha/2}$ — critical value of the $t$ distribution with $n-1$ degrees of freedom; $1-\alpha$ — confidence level (0.95 for 95 %); the term after $\pm$ is the margin of error</span></span>
+<h2>What 95 % does and does not mean</h2>
+<p>The 95 % belongs to the procedure. Before the data are in, there is a 95 % chance that the interval about to be computed will contain $\mu$. Once a particular interval has been computed, say 46.1 to 54.8, the true mean either lies inside it or not; the interval does not wobble, $\mu$ does not either, and in strict frequentist terms "a 95 % probability that $\mu$ is between 46.1 and 54.8" is not what the method gives. (Bayesian credible intervals do make such statements, at the price of a prior.) In practice an interval is read as the range of values that are reasonably compatible with the data, values near its centre more so than values near its ends.</p>
+<p>Two other consequences surprise many researchers. First, a 95 % interval does not capture the mean of the next replication 95 % of the time: since both studies have sampling error, the next mean falls inside only about 83 % of the time on average (Geoff Cumming and Robert Maillardet, 2006). Second, two intervals may overlap and the difference still be significant: for two independent means with equal errors, when the intervals overlap by half of one arm, $p$ is about 0.04, and when they just touch, about 0.006 (Cumming and Sue Finch, 2005, give the rules of eye "about 0.05" and "about 0.01"). Surveys of researchers and students (Sarah Belia and colleagues, 2005; Rink Hoekstra and colleagues, 2014) found these points widely misunderstood, by researchers about as often as by students.</p>
+<p>The interval covers only sampling error. A sample that is not random, people who drop out, a biased question or an unreliable measure can move every interval in the same direction, and no sample size cures that (see <a href="../../01-foundations-methods/surveys-sampling/index.html">surveys and sampling</a>). Small studies give wide intervals, and if only the "significant" ones are published, the literature exaggerates (see <a href="../../02-statistics-measurement/effect-size-power/index.html">effect sizes and power</a> and <a href="../../02-statistics-measurement/replication-crisis/index.html">the replication crisis</a>).</p>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"There is a 95 % chance that the true value is in this interval."</b> The 95 % describes how often the method succeeds over many samples; any one interval either contains the value or not.</li>
+  <li><b>"A larger sample makes the estimate correct."</b> It makes the sampling error smaller, by $1/\sqrt n$; bias stays.</li>
+  <li><b>"Overlapping intervals mean no significant difference."</b> Intervals can overlap by up to about half an arm with $p$ below 0.05.</li>
+  <li><b>"The next study will land inside my interval 95 % of the time."</b> About 83 % on average.</li>
+</ul></div>
+<p><b>About the model.</b> The population is simulated: well-being scores, normally distributed with true mean 50 and the chosen standard deviation. Each sample draws $n$ independent scores; the interval uses the sample's own standard deviation with Student's $t$ (or, if you tick the box, the normal value 1.96 and its relatives, a common mistake with small samples). The lab draws up to 1,000 samples; the upper panel shows the population and the newest sample, the middle panel the 40 newest intervals, the lower panel the means of all samples drawn so far.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (20 people per sample, SD 10, 95 %): run all 1,000 samples. 94.5 % of the intervals capture the true mean of 50, close to the promised 95 %; the standard error is $10/\sqrt{20} = 2.24$, and the 1,000 sample means indeed have a standard deviation of 2.27. The next sample's mean fell inside the previous interval only 82.8 % of the time.</li>
+  <li>Raise $n$ to 80: the intervals become half as wide (average margin from 4.6 to 2.2 points), but the share that captures 50 stays near 95 % (95.4 %).</li>
+  <li>Set $n$ to 5 and tick "use the normal value instead of t": now only 86.8 % of the intervals capture the truth (the exact long-run value is 87.8 %). Untick it: with $t = 2.78$ the coverage is 95.7 %, but the margins grow to an average of 11.7 points.</li>
+  <li>Switch to 80 % confidence at $n = 20$: the multiplier drops to 1.33, the intervals narrow, and about one in five misses (77.9 % capture).</li>
+</ul></div>
+<div class="refs">References: Student (W. S. Gosset), "The probable error of a mean", Biometrika 6, 1–25 (1908); J. Neyman, "Outline of a theory of statistical estimation based on the classical theory of probability", Philosophical Transactions of the Royal Society A 236, 333–380 (1937); L. Wilkinson and the Task Force on Statistical Inference, "Statistical methods in psychology journals: guidelines and explanations", American Psychologist 54, 594–604 (1999); G. Cumming and S. Finch, "Inference by eye: confidence intervals and how to read pictures of data", American Psychologist 60, 170–180 (2005); S. Belia, F. Fidler, J. Williams and G. Cumming, "Researchers misunderstand confidence intervals and standard error bars", Psychological Methods 10, 389–396 (2005); G. Cumming and R. Maillardet, "Confidence intervals and replication: where will the next mean fall?", Psychological Methods 11, 217–227 (2006); G. Cumming, "Understanding the New Statistics" (Routledge, 2012); G. Cumming, "The new statistics: why and how", Psychological Science 25, 7–29 (2014); R. Hoekstra, R. D. Morey, J. N. Rouder and E.-J. Wagenmakers, "Robust misinterpretation of confidence intervals", Psychonomic Bulletin &amp; Review 21, 1157–1164 (2014).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><canvas id="c2"></canvas><canvas id="c3"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const MU = 50, KMAX = 1000, SHOW = 40;
+let seed = 8, smp = [], shownK = 100;
+const P = new L.Plot("#c", { height: 110, xlim: [15, 85], ylim: [0, 1], pad: { l: 52, b: 30, r: 14 } });
+const P2 = new L.Plot("#c2", { height: 280, xlim: [15, 85], ylim: [0, SHOW + 1], pad: { l: 52, b: 32, r: 14 } });
+const P3 = new L.Plot("#c3", { height: 150, xlim: [15, 85], ylim: [0, 1], pad: { l: 52, b: 32, r: 14 } });
+const ui = L.controls("#ctl", {
+  n: { label: "people per sample n", min: 2, max: 200, step: 1, value: 20 },
+  sig: { label: "spread between people σ", min: 2, max: 30, step: 1, value: 10 },
+  conf: { type: "select", label: "confidence level", options: { "0.8": "80 %", "0.9": "90 %", "0.95": "95 %", "0.99": "99 %" }, value: "0.95" },
+  useZ: { type: "check", label: "use the normal value instead of t (a mistake)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Draw 1000 samples", primary: true, id: "play" }, { label: "New run", onClick: () => { seed++; gen(); shownK = 100; draw(); } }] },
+}, (k) => { if (k === "n" || k === "sig") gen(); draw(); });
+function gen() {
+  const R = L.Random(seed), n = ui.v.n, s = ui.v.sig;
+  smp = L.range(KMAX).map(() => { const x = L.range(n).map(() => R.n(MU, s)); const m = L.mean(x); return { x, m, s: Math.sqrt(L.variance(x, 1)) }; });
+}
+const crit = () => { const a = 1 - +ui.v.conf; return ui.v.useZ ? L.normInv(1 - a / 2) : L.tInv(1 - a / 2, ui.v.n - 1); };
+function summary(K) {
+  const c = crit(), n = ui.v.n; let hit = 0, hw = 0, next = 0, sm = 0, sq = 0;
+  for (let k = 0; k < K; k++) { const h = c * smp[k].s / Math.sqrt(n); hw += h; if (Math.abs(smp[k].m - MU) <= h) hit++; if (k + 1 < K && Math.abs(smp[k + 1].m - smp[k].m) <= h) next++; sm += smp[k].m; sq += smp[k].m ** 2; }
+  const mm = sm / K;
+  return { c, cover: hit / K, hw: hw / K, next: K > 1 ? next / (K - 1) : NaN, sdm: Math.sqrt(Math.max(0, (sq - K * mm * mm) / Math.max(1, K - 1))) };
+}
+function draw() {
+  const n = ui.v.n, sig = ui.v.sig, K = Math.max(1, Math.min(shownK, KMAX)), S = summary(K), se = sig / Math.sqrt(n), lo = MU - 3.5 * sig, hi = MU + 3.5 * sig, ink = L.col("ink");
+  [P, P2, P3].forEach((Q) => Q.setLimits([lo, hi], Q === P2 ? [0, SHOW + 3] : [0, 1]));
+  // 1. the population and the newest sample
+  const top = L.normPdf(MU, MU, sig) * 1.15; P.setLimits([lo, hi], [0, top]);
+  P.clear().axes({ xlabel: "", ylabel: "population", yticks: [] });
+  P.fnArea((v) => L.normPdf(v, MU, sig), lo, hi, { color: L.col("s3"), alpha: 0.18 }); P.fn((v) => L.normPdf(v, MU, sig), { from: lo, to: hi, color: L.col("s3"), width: 1.8 });
+  const last = smp[K - 1];
+  P.points(last.x.map((v, i) => [v, top * (0.12 + 0.5 * ((i * 0.618) % 1))]), { r: 3, color: L.col("ink2"), alpha: 0.7, ring: false });
+  P.vline(last.m, { color: L.col("s1"), width: 2 }); P.vline(MU, { color: ink, width: 1.5, dash: [4, 3] });
+  P.text("sample no. " + K + ": mean " + last.m.toFixed(1), last.m, top * 0.9, { size: 11, align: last.m > MU ? "left" : "right", dx: last.m > MU ? 6 : -6, color: ink });
+  // 2. the dance of the 40 newest intervals
+  P2.clear().axes({ xlabel: "", ylabel: "newest " + SHOW + " samples", yticks: [] });
+  P2.vline(MU, { color: ink, width: 2 }); P2.text("true mean μ = 50", MU, SHOW + 1.9, { size: 11, align: "left", dx: 5, color: ink });
+  P2.clip(true);
+  for (let j = 0; j < SHOW && K - 1 - j >= 0; j++) { const s = smp[K - 1 - j], h = S.c * s.s / Math.sqrt(n), y = SHOW - j, miss = Math.abs(s.m - MU) > h, col = L.col(miss ? "s8" : "s1");
+    P2.line([s.m - h, s.m + h], [y, y], { color: col, width: miss ? 2.6 : 1.8, alpha: j === 0 ? 1 : 0.85 }); P2.dot(s.m, y, { r: j === 0 ? 4.5 : 3, color: col }); }
+  P2.clip(false);
+  // 3. the sampling distribution of the means drawn so far
+  const B = 50, w = (hi - lo) / B, cnt = new Array(B).fill(0); for (let k = 0; k < K; k++) { const b = Math.floor((smp[k].m - lo) / w); if (b >= 0 && b < B) cnt[b]++; }
+  const dens = cnt.map((c) => c / (K * w)), pk = L.normPdf(MU, MU, se), ytop = Math.max(pk, ...dens) * 1.15;
+  P3.setLimits([lo, hi], [0, ytop]);
+  P3.clear().axes({ xlabel: "well-being score (simulated)", ylabel: "sample means", yticks: [] });
+  dens.forEach((d, b) => { if (d > 0) P3.rect(lo + b * w + w * 0.06, 0, lo + (b + 1) * w - w * 0.06, d, { fill: L.col("s1"), alpha: 0.6 }); });
+  P3.fn((v) => L.normPdf(v, MU, se), { from: lo, to: hi, n: 300, color: L.col("s2"), width: 2 });
+  P3.text("SE = σ/√n = " + se.toFixed(2), MU + 2.2 * se, pk * 0.75, { size: 11, align: "left", dx: 8, color: ink });
+  L.readout("#ro", {
+    "samples drawn": K, ["intervals that contain μ (promised " + Math.round(100 * +ui.v.conf) + " %)"]: L.pct(S.cover, 1),
+    "standard error σ/√n": se.toFixed(2), "SD of the sample means so far": S.sdm.toFixed(2),
+    "multiplier": S.c.toFixed(2) + (ui.v.useZ ? " (normal)" : " (t, " + (n - 1) + " df)"), "average margin of error ±": S.hw.toFixed(1),
+    "next sample's mean inside the interval": L.pct(S.next, 1),
+    ["sample no. " + K]: last.m.toFixed(1) + " ± " + (S.c * last.s / Math.sqrt(n)).toFixed(1),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw; P3.ondraw = draw;
+L.legend("#leg", [{ label: "population (simulated)", color: L.col("s3"), kind: "line" }, { label: "newest sample", color: L.col("ink2"), kind: "dot" }, { label: "true mean μ", color: L.col("ink"), kind: "line" },
+  { label: "interval contains μ", color: L.col("s1"), kind: "line" }, { label: "interval misses μ", color: L.col("s8"), kind: "line" }, { label: "sample means", color: L.col("s1"), kind: "box" }, { label: "normal curve with SD = SE", color: L.col("s2"), kind: "line" }]);
+const loop = L.loop((dt) => { if (shownK >= KMAX) shownK = 0; shownK = Math.min(KMAX, shownK + Math.max(1, Math.round(80 * dt))); draw(); if (shownK >= KMAX) return false; });
+L.playButton(ui.els.play, loop, ["▶ Draw 1000 samples", "⏸ Pause"]);
+function init() { gen(); shownK = 100; }
+
+// mechanism flow: samples of 20 from a population with mean 50 and SD 10
+(() => {
+  const N = 20, SIG = 10, R = L.Random(23), SEf = SIG / Math.sqrt(N), T = L.tInv(0.975, N - 1);
+  const draws = L.range(60).map(() => { const x = L.range(N).map(() => R.n(MU, SIG)); return { x, m: L.mean(x), s: Math.sqrt(L.variance(x, 1)) }; });
+  const one = draws[0], hw = T * one.s / Math.sqrt(N), miss = draws.slice(0, 20).filter((d) => Math.abs(d.m - MU) > T * d.s / Math.sqrt(N)).length;
+  const axis = (g, y, lo = 20, hi = 80) => { const X = (v) => 40 + (g.W - 80) * (v - lo) / (hi - lo); g.line([[X(lo), y], [X(hi), y]], { color: "axis" });
+    for (let v = lo; v <= hi; v += 10) { g.line([[X(v), y], [X(v), y + 5]], { color: "axis" }); g.text(X(v), y + 15, String(v), { size: 10.5, color: "ink2" }); } return X; };
+  const pop = (g, X, yb, h, a = 1) => { const pts = []; for (let v = 20; v <= 80; v += 0.5) pts.push([X(v), yb - h * Math.exp(-((v - MU) ** 2) / (2 * SIG * SIG))]); g.line(pts, { color: "s3", lw: 2, alpha: a }); };
+  const steps = [
+    { how: 0, title: "An unknown true mean", dur: 4,
+      text: "A simulated population of well-being scores: mean $\\mu = 50$, standard deviation 10. The researcher sees neither number; they can only sample.",
+      draw(g, p) { const yb = g.H - 50, X = axis(g, yb); pop(g, X, yb, g.H - 120);
+        const u = g.seg(p, 0.5, 0.9); g.line([[X(MU), yb], [X(MU), 46]], { color: "ink", lw: 2, dash: [5, 4], alpha: u }); g.chip(X(MU), 34, u < 0.5 ? "μ = ?" : "μ = 50 (hidden from the researcher)", { tone: "ink2" }); } },
+    { how: 1, title: "One sample, one error", dur: 5,
+      text: "Twenty people are drawn at random. Their mean is " + one.m.toFixed(1) + ": " + Math.abs(one.m - MU).toFixed(1) + " points too " + (one.m < MU ? "low" : "high") + ", through nothing but the luck of the draw.",
+      draw(g, p) { const yb = g.H - 50, X = axis(g, yb); pop(g, X, yb, g.H - 120, 0.5);
+        one.x.forEach((v, i) => { const u = g.seg(p, 0.02 * i, 0.02 * i + 0.25); g.dot(X(v), g.lerp(40, yb - 12 - (i % 4) * 11, u), 5, { tone: "s1", alpha: u }); });
+        const u = g.seg(p, 0.6, 0.85); g.line([[X(one.m), yb], [X(one.m), 60]], { color: "s1", lw: 2.6, alpha: u }); g.line([[X(MU), yb], [X(MU), 60]], { color: "ink", lw: 1.5, dash: [5, 4] });
+        g.chip(X(one.m) + (one.m > MU ? 8 : -8), 46, "x̄ = " + one.m.toFixed(1), { tone: "s1", align: one.m > MU ? "left" : "right", alpha: u }); } },
+    { how: 2, title: "The size of the error", dur: 5.5,
+      text: "Repeat with 60 new samples: their means pile up around 50 with a standard deviation near $\\sigma/\\sqrt{n} = 10/\\sqrt{20} = " + SEf.toFixed(2) + "$, the standard error. The scores spread over ±20; the means only over about ±5.",
+      draw(g, p) { const yb = g.H - 50, X = axis(g, yb); pop(g, X, yb, g.H - 120, 0.35); const h = new Map(), k = Math.round(60 * g.seg(p, 0, 0.8));
+        draws.slice(0, k).forEach((d) => { const b = Math.round(d.m); const c = h.get(b) || 0; h.set(b, c + 1); g.dot(X(b), yb - 8 - 11 * c, 4.6, { tone: "s1" }); });
+        g.chip(X(MU), 34, "SE = " + SEf.toFixed(2) + " points", { tone: "s2", alpha: g.seg(p, 0.75, 1) }); } },
+    { how: 3, title: "Build the interval", dur: 5,
+      text: "From the first sample alone: $s = " + one.s.toFixed(1) + "$, so the margin is $t \\cdot s/\\sqrt{n} = " + T.toFixed(2) + " \\times " + one.s.toFixed(1) + "/\\sqrt{20} = " + hw.toFixed(1) + "$. The 95 % interval runs from " + (one.m - hw).toFixed(1) + " to " + (one.m + hw).toFixed(1) + ".",
+      draw(g, p) { const yb = g.H - 50, X = axis(g, yb), y = g.H * 0.45, u = g.seg(p, 0.2, 0.7);
+        g.line([[X(MU), yb], [X(MU), 40]], { color: "ink", lw: 1.5, dash: [5, 4] });
+        g.line([[X(one.m - hw * u), y], [X(one.m + hw * u), y]], { color: "s1", lw: 4 }); g.dot(X(one.m), y, 6.5, { tone: "s1" });
+        [one.m - hw, one.m + hw].forEach((v) => g.line([[X(v), y - 8], [X(v), y + 8]], { color: "s1", lw: 2, alpha: u > 0.95 ? 1 : 0 }));
+        g.chip(X(one.m), y - 26, (one.m - hw).toFixed(1) + " to " + (one.m + hw).toFixed(1), { tone: "s1", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 4, title: "The dance of the intervals", dur: 6,
+      text: "Twenty samples, twenty intervals. They jump around; " + (20 - miss) + " of these 20 contain 50 and " + miss + " " + (miss === 1 ? "misses" : "miss") + " (red). Over many samples about 95 % succeed, but no single interval says whether it is one of them.",
+      draw(g, p) { const yb = g.H - 40, X = axis(g, yb), k = Math.round(20 * g.seg(p, 0, 0.85)), dy = (yb - 40) / 21;
+        g.line([[X(MU), yb], [X(MU), 26]], { color: "ink", lw: 2 });
+        draws.slice(0, k).forEach((d, i) => { const h = T * d.s / Math.sqrt(N), m = Math.abs(d.m - MU) > h, y = yb - 12 - i * dy;
+          g.line([[X(d.m - h), y], [X(d.m + h), y]], { color: m ? "s8" : "s1", lw: m ? 3 : 2 }); g.dot(X(d.m), y, 3.5, { tone: m ? "s8" : "s1" }); });
+        g.chip(X(MU) + 10, 22, "μ = 50", { tone: "ink2", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch samples miss and intervals capture the true mean", steps, height: (w) => Math.max(320, Math.min(390, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

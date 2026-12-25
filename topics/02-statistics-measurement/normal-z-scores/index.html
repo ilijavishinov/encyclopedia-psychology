@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The normal curve and z-scores</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="normal-z-scores">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Picture a board of pegs with balls dropping through it. At every peg a ball is pushed left or right by chance. Hardly any ball gets ten pushes the same way; most get a mix and land near the middle. The pile that grows at the bottom has the shape of a bell. Many psychological measures arise the same way: a test score is the sum of many items, a trait the sum of many small genetic and environmental influences, so their scores often pile up in a bell, the normal curve. Once a measure follows a known bell, any single score can be placed in it: how many standard deviations it lies above or below the average (its z-score), and what share of the population scores lower (its percentile).</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Many small, independent influences add up to each score; their sum piles up in the middle and thins out on both sides: a bell.</li>
+    <li>The bell is fixed by two numbers: its centre, the mean $\mu$, and its width, the standard deviation $\sigma$.</li>
+    <li>A raw score $x$ becomes a z-score: subtract the mean and divide by the standard deviation. $z = 1.5$ means one and a half standard deviations above average.</li>
+    <li>The area under the curve to the left of $z$ is the share of the population below the score: its percentile.</li>
+    <li>The same $z$ can be written on any standard scale: an IQ-style score $100 + 15z$, a T-score $50 + 10z$.</li>
+  </ol>
+</div>
+<h2>From coin tosses to the IQ scale</h2>
+<p>The curve was found by counting coin tosses. In 1733 Abraham de Moivre showed that the number of heads in many tosses follows, to a very good approximation, a smooth bell-shaped curve. Carl Friedrich Gauss (1809) used the same curve for the errors of astronomical measurements, which is why it is also called the Gaussian, and Pierre-Simon Laplace proved (1810) the first version of the central limit theorem: sums of many small independent quantities tend towards it, whatever the shape of each part. Adolphe Quetelet carried the curve over to people in the 1840s, with the chest sizes of 5,738 Scottish soldiers; Francis Galton built a board of pegs to show how the bell arises (described in <i>Natural Inheritance</i>, 1889), and the name "normal curve" spread through Galton and Karl Pearson.</p>
+<p>Psychology adopted the curve for its tests. David Wechsler's adult intelligence scale (1939) replaced the old ratio IQ (mental age divided by age) by a deviation IQ: the score says where a person stands among people of the same age, with the mean set to 100 and the standard deviation to 15. Older editions of the Stanford–Binet used 16; its fifth edition (2003) uses 15 as well. Personality and clinical inventories often report T-scores with mean 50 and standard deviation 10. All are z-scores in disguise. See <a href="../../12-personality-intelligence/intelligence-g/index.html">intelligence and g</a> for what such tests measure.</p>
+$$ f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}} $$
+<span class="fx"><b>In words:</b> the height of the bell at score $x$. The exponent is minus half the squared distance from the mean, counted in standard deviations, so the curve is highest at the mean, symmetric, and falls off very fast: one standard deviation away it is at 61 % of its peak, two away at 14 %, three away at 1 %. The factor in front makes the total area equal to 1, so areas are shares of the population.<span class="sym">$x$ — a score (units of the test); $\mu$ — population mean (same units); $\sigma$ — population standard deviation (same units); $f(x)$ — density: share of people per unit of score</span></span>
+$$ z = \frac{x - \mu}{\sigma}, \qquad x = \mu + z\,\sigma $$
+<span class="fx"><b>In words:</b> the z-score measures a score's distance from the average in standard deviations. It removes the units, so a vocabulary score and a reaction time can be compared, and it can be turned back into any other scale by choosing a new mean and standard deviation: IQ-style $= 100 + 15z$, T-score $= 50 + 10z$.<span class="sym">$z$ — standard score (no unit; positive above the mean, negative below)</span></span>
+$$ \text{percentile} = \Phi(z) = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}}\, e^{-t^2/2}\, dt $$
+<span class="fx"><b>In words:</b> the area under the standard bell to the left of $z$: the share of the population with a lower score. There is no simple formula for it, so it is looked up in a table or computed numerically. Landmarks: $\Phi(0) = 50\,\%$, $\Phi(1) = 84.1\,\%$, $\Phi(2) = 97.7\,\%$, $\Phi(3) = 99.87\,\%$; 68.3 % of scores lie within one standard deviation of the mean, 95.4 % within two and 99.7 % within three.<span class="sym">$\Phi$ — cumulative standard normal distribution; $t$ — integration variable</span></span>
+<h2>Why so many measures look like bells, and when they do not</h2>
+<p>The central limit theorem explains the bell when a score is the sum of many small, roughly independent parts of similar size: the items of a long test, the many genes and experiences behind height or a personality trait. The lab's second panel shows it: even if every single cause is strongly skewed, their sum becomes nearly symmetric. The theorem says nothing about measures built differently. Reaction times have a floor and a long slow tail (see <a href="../../02-statistics-measurement/describing-data/index.html">describing data</a>); counts of symptoms pile up at zero; questionnaires have ceilings; a population may mix two groups. Theodore Micceri (1989) examined 440 large distributions of achievement and psychometric scores and found every one significantly non-normal; even Quetelet's soldiers depart measurably from the bell (Eugene Gallagher, 2020). The normal curve is an excellent approximation in the middle of many distributions and often a poor one in the tails.</p>
+<p>This matters for percentiles. Converting $z$ to a percentile with $\Phi$ is only right if the bell fits; for real tests, percentiles are read from the norm sample instead, a large group of people tested to set the scale. Norms age: average intelligence-test results rose by about 3 IQ points per decade during the twentieth century (the Flynn effect), so tests are renormed, and a percentile is only as good as the sample behind it (see <a href="../../01-foundations-methods/surveys-sampling/index.html">surveys and sampling</a>).</p>
+<h2>Percentiles are not equal steps</h2>
+<p>Because the bell is crowded in the middle and thin in the tails, the same raw difference means very different percentile differences. On an IQ-style scale, 100 to 105 moves a person from the 50th to the 63rd percentile; 140 to 145 moves them from the 99.6th to the 99.87th. Percentiles are good for saying where someone stands and poor for measuring change or differences; averages and differences should be computed on the scores or on $z$, not on percentiles.</p>
+<div class="callout"><b>Misconceptions this page corrects</b><ul>
+  <li><b>"Normal means healthy."</b> "Normal" here is the name of a curve. A score far from the mean is rare, not necessarily a problem, and a problem is not defined by rarity alone (see <a href="../../15-mental-health/what-is-disorder/index.html">what counts as a disorder</a>).</li>
+  <li><b>"Converting to z-scores makes data normal."</b> Subtracting and dividing changes the units, not the shape: a skewed distribution stays skewed in $z$.</li>
+  <li><b>"An IQ of 130 is 30 % more intelligence than 100."</b> IQ is an interval scale with no true zero; 130 says "two standard deviations above the age group's average", nothing more.</li>
+  <li><b>"Nature follows the bell curve."</b> Many measures approximately do in the middle; few exactly do, and the tails are where they differ most.</li>
+</ul></div>
+<p><b>About the model.</b> The upper panel is the exact normal curve for the mean and standard deviation you choose; the vocabulary test is a made-up example. The lab converts any score you enter; it is not a test, and none of its numbers describe you. The lower panel simulates 4,000 people whose score is the sum of $k$ independent small causes: either test items answered right or wrong with probability one half, or skewed exponential delays with mean 1. Sums are shown as z-scores, so their shape can be compared with the standard bell (black line); values beyond $\pm 4$ are not drawn.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Defaults (simulated vocabulary test, mean 60, SD 12): a score of 78 has $z = 1.50$; 93.3 % of the population score lower; on an IQ-style scale it would read 122.5, as a T-score 65.</li>
+  <li>Choose the IQ-style scale and set the score to 130: $z = 2$, 97.7 % below, about 1 person in 44 above. At 145: 99.87 % below, 1 in 741.</li>
+  <li>On the same scale move from 100 to 105, then from 140 to 145: the percentile moves from 50.0 to 63.1, then only from 99.62 to 99.87. Tick the bands to see 68.3 %, 95.4 % and 99.7 % within 1, 2 and 3 standard deviations.</li>
+  <li>Lower panel: with one test item ($k = 1$) there are only two bars; with 12 items the bars already hug the bell. Switch to skewed delays: one delay has skewness 2.0 and 64 % of the simulated people below the average (exactly $1 - e^{-1} = 63\,\%$); add 40 of them and the skewness falls to 0.30 (exactly $2/\sqrt{40} = 0.32$), with 53 % below the average (exactly 52 %).</li>
+</ul></div>
+<div class="refs">References: A. de Moivre, "Approximatio ad summam terminorum binomii (a+b)^n in seriem expansi" (1733), reprinted in "The Doctrine of Chances", 2nd edition (1738); C. F. Gauss, "Theoria motus corporum coelestium" (1809); A. Quetelet, "Lettres sur la théorie des probabilités" (1846); F. Galton, "Natural Inheritance" (Macmillan, 1889); D. Wechsler, "The Measurement of Adult Intelligence" (Williams &amp; Wilkins, 1939); T. Micceri, "The unicorn, the normal curve, and other improbable creatures", Psychological Bulletin 105, 156–166 (1989); E. Gallagher, "Was Quetelet's average man normal?", The American Statistician 74, 301–306 (2020); J. R. Flynn, "The mean IQ of Americans: massive gains 1932 to 1978", Psychological Bulletin 95, 29–51 (1984); G. H. Roid, "Stanford–Binet Intelligence Scales, Fifth Edition: Technical Manual" (Riverside, 2003); S. M. Stigler, "The History of Statistics: The Measurement of Uncertainty before 1900" (Harvard University Press, 1986); D. C. Howell, "Statistical Methods for Psychology", 8th edition (Wadsworth, 2013).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+const PRE = { test: [60, 12, 78], iq: [100, 15, 130], t: [50, 10, 65] }, NSIM = 4000;
+const P = new L.Plot("#c", { height: 240, xlim: [12, 108], ylim: [0, 0.04], pad: { l: 52, b: 34, r: 14 } });
+const P2 = new L.Plot("#c2", { height: 200, xlim: [-4, 4], ylim: [0, 0.62], pad: { l: 52, b: 34, r: 14 } });
+const ui = L.controls("#ctl", {
+  scale: { type: "select", label: "scale", options: { test: "simulated vocabulary test (mean 60, SD 12)", iq: "IQ-style scale (mean 100, SD 15)", t: "T-scores (mean 50, SD 10)" }, value: "test" },
+  mu: { label: "population mean μ", min: 0, max: 150, step: 1, value: 60 },
+  sd: { label: "standard deviation σ", min: 1, max: 30, step: 0.5, value: 12 },
+  x: { label: "one score x", min: 0, max: 200, step: 0.5, value: 78 },
+  bands: { type: "check", label: "show the 68–95–99.7 bands", value: false },
+  kind: { type: "select", label: "lower panel: each small cause is", options: { coin: "a test item, right or wrong (50 : 50)", exp: "a skewed delay (exponential)" }, value: "coin" },
+  k: { label: "number of small causes added k", min: 1, max: 40, step: 1, value: 12 },
+  btns: { type: "buttons", items: [{ label: "▶ Add causes one by one", primary: true, id: "play" }] },
+}, (key, v) => { if (key === "scale") { const [m, s, x] = PRE[v]; ui.set("mu", m, false); ui.set("sd", s, false); ui.set("x", x, false); } draw(); });
+const cache = {};
+function sums(kind, k) {
+  const key = kind + k; if (cache[key]) return cache[key];
+  const R = L.Random(9 + 7 * k + (kind === "exp" ? 1000 : 0)), m = kind === "coin" ? k / 2 : k, s = kind === "coin" ? Math.sqrt(k) / 2 : Math.sqrt(k);
+  const raw = new Array(NSIM);
+  for (let i = 0; i < NSIM; i++) { let t = 0; for (let j = 0; j < k; j++) t += kind === "coin" ? (R.u() < 0.5 ? 1 : 0) : R.exp(1); raw[i] = t; }
+  const z = raw.map((t) => (t - m) / s);
+  let m3 = 0, m2 = 0; const zm = L.mean(z); z.forEach((v) => { m2 += (v - zm) ** 2; m3 += (v - zm) ** 3; }); m2 /= NSIM; m3 /= NSIM;
+  const below = (z.filter((v) => v < -1e-9).length + 0.5 * z.filter((v) => Math.abs(v) <= 1e-9).length) / NSIM;
+  return (cache[key] = { raw, z, m, s, skew: m3 / m2 ** 1.5, below });
+}
+const pctTxt = (v) => (v > 0.999 || v < 0.001 ? (100 * v).toFixed(3) : v > 0.99 || v < 0.01 ? (100 * v).toFixed(2) : (100 * v).toFixed(1)) + " %";
+function draw() {
+  const mu = ui.v.mu, sd = ui.v.sd, x = ui.v.x, z = (x - mu) / sd, pc = L.normCdf(z, 0, 1), ink = L.col("ink");
+  const lo = mu - 4 * sd, hi = mu + 4 * sd, pdf = (v) => L.normPdf(v, mu, sd), top = 0.56 / sd;
+  P.setLimits([lo, hi], [0, top]);
+  P.clear().axes({ xlabel: "score x (raw units)", ylabel: "share per unit", yticks: [] });
+  if (ui.v.bands) [[3, 0.07, "99.7 %"], [2, 0.09, "95.4 %"], [1, 0.12, "68.3 %"]].forEach(([k, a, t]) => {
+    P.fnArea(pdf, mu - k * sd, mu + k * sd, { color: L.col("s3"), alpha: a });
+    P.line([mu - k * sd, mu + k * sd], [0.03 * top + 0.075 * top * (3 - k), 0.03 * top + 0.075 * top * (3 - k)], { color: L.col("s3"), width: 1.2 });
+    P.text(t, mu + k * sd, 0.03 * top + 0.075 * top * (3 - k), { size: 10.5, align: "left", dx: 3, baseline: "middle", color: ink }); });
+  const xe = L.clamp(x, lo, hi);
+  P.fnArea(pdf, lo, xe, { color: L.col("s2"), alpha: 0.35 });
+  P.fn(pdf, { from: lo, to: hi, n: 240, color: L.col("s1"), width: 2.4 });
+  P.line([mu, mu], [0, top * 0.8], { color: L.col("ink2"), dash: [4, 4], width: 1 });
+  for (let k = -3; k <= 3; k++) P.text("z = " + k, mu + k * sd, top * 0.97, { size: 10.5, align: "center", color: L.col("ink2") });
+  P.vline(xe, { color: L.col("s2"), width: 2.2 });
+  P.text("x = " + x + ", z = " + z.toFixed(2), xe, top * 0.88, { size: 12, weight: "bold", align: z > 1.5 ? "right" : "left", dx: z > 1.5 ? -6 : 6, color: ink });
+  if (pc > 0.04) P.text(pctTxt(pc) + " below", Math.min(xe, mu + 0.3 * sd) - 1.25 * sd, top * 0.12, { size: 11.5, align: "center", color: ink });
+  // lower panel: the central limit theorem
+  const kind = ui.v.kind, k = ui.v.k, S = sums(kind, k);
+  let dmax = 0.45; const bars = [];
+  if (kind === "coin") { const cnt = new Array(k + 1).fill(0); S.raw.forEach((t) => cnt[t]++); const w = 1 / S.s; cnt.forEach((c, j) => { const zc = (j - S.m) / S.s; if (Math.abs(zc) <= 4 && c) bars.push([zc - 0.46 * w, zc + 0.46 * w, c / (NSIM * w)]); }); }
+  else { const H = L.histogram(S.z, -4, 4, 32); H.counts.forEach((c, i) => { if (c) bars.push([H.edges[i] + 0.012, H.edges[i + 1] - 0.012, c / (NSIM * H.width)]); }); }
+  bars.forEach((b) => (dmax = Math.max(dmax, b[2])));
+  P2.setLimits([-4, 4], [0, Math.min(1.2, dmax * 1.18)]);
+  P2.clear().axes({ xlabel: "sum of k causes, in z units", ylabel: "density", xticks: [-3, -2, -1, 0, 1, 2, 3], yticks: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+  bars.forEach(([a, b, h]) => P2.rect(a, 0, b, h, { fill: L.col("s7"), alpha: 0.7 }));
+  P2.fn((v) => L.normPdf(v, 0, 1), { from: -4, to: 4, n: 200, color: ink, width: 2 });
+  P2.text("k = " + k + " (" + NSIM + " simulated people)", -3.8, Math.min(1.2, dmax * 1.18) * 0.9, { size: 12, weight: "bold", align: "left", color: ink });
+  L.readout("#ro", {
+    "z-score": z.toFixed(2), "percentile (share below)": pctTxt(pc), "share above": pctTxt(1 - pc),
+    "1 person in … scores higher": z > 0 ? Math.round(1 / (1 - pc)).toLocaleString("en") : "–",
+    "IQ-style 100 + 15z": (100 + 15 * z).toFixed(1), "T-score 50 + 10z": (50 + 10 * z).toFixed(1),
+    "lower panel: skewness of the sums": S.skew.toFixed(2) + (kind === "exp" ? " (exact " + (2 / Math.sqrt(k)).toFixed(2) + ")" : " (exact 0)"),
+    "below the average": L.pct(S.below, 0),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "normal curve", color: L.col("s1"), kind: "line" }, { label: "share below the score", color: L.rgba(L.col("s2"), 0.5), kind: "box" }, { label: "1, 2, 3 SD bands", color: L.rgba(L.col("s3"), 0.4), kind: "box" },
+  { label: "simulated sums", color: L.col("s7"), kind: "box" }, { label: "standard normal", color: L.col("ink"), kind: "line" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt; if (acc < 0.3) return; acc = 0; const k = ui.v.k >= 40 ? 1 : ui.v.k + 1; ui.set("k", k, false); draw(); if (k >= 40) return false; });
+L.playButton(ui.els.play, loop, ["▶ Add causes one by one", "⏸ Pause"]);
+function init() { acc = 0; }
+
+// mechanism flow: from a board of pegs to one score's percentile (mean 60, SD 12, score 78)
+(() => {
+  const ROWS = 10, NB = 80, R = L.Random(5), MU = 60, SD = 12, X0 = 78, Z0 = (X0 - MU) / SD, PC = L.normCdf(Z0, 0, 1);
+  const paths = L.range(NB).map(() => L.range(ROWS).map(() => (R.u() < 0.5 ? 1 : 0)));
+  const bins = paths.map((pth) => L.sum(pth)), mid3 = bins.filter((b) => b >= 4 && b <= 6).length;
+  const curve = (g, x0, x1, yb, h, lo, hi, opts = {}) => { const X = (v) => x0 + (x1 - x0) * (v - lo) / (hi - lo), Y = (d) => yb - h * d / L.normPdf(MU, MU, SD), pts = [];
+    for (let i = 0; i <= 120; i++) { const v = lo + (hi - lo) * i / 120; pts.push([X(v), Y(L.normPdf(v, MU, SD))]); }
+    if (opts.fillTo != null) { const fp = pts.filter(([px]) => px <= X(opts.fillTo)); fp.push([X(opts.fillTo), Y(L.normPdf(opts.fillTo, MU, SD))], [X(opts.fillTo), yb], [X(lo), yb]); g.line(fp, { color: "s2", fill: g.a("s2", 0.3), close: true, lw: 0.1, alpha: opts.fa ?? 1 }); }
+    g.line(pts, { color: "s1", lw: 2.4 }); g.line([[x0, yb], [x1, yb]], { color: "axis", lw: 1 });
+    for (let v = lo; v <= hi; v += SD) { g.line([[X(v), yb], [X(v), yb + 5]], { color: "axis" }); g.text(X(v), yb + 15, String(v), { size: 10.5, color: "ink2" }); }
+    return { X, Y }; };
+  const steps = [
+    { how: 0, title: "Many small pushes", dur: 6.5,
+      text: "Each ball is one simulated person, and each of the 10 rows of pegs is a small cause that pushes it left or right by chance. Few get ten pushes the same way: of " + NB + " balls, " + mid3 + " end in the middle three bins, and a bell grows.",
+      draw(g, p) { const cx = g.W / 2, dx = Math.min(26, (g.W - 60) / 12), dy = (g.H - 150) / ROWS, y0 = 24, t = p * 6.5, h = new Array(ROWS + 1).fill(0);
+        for (let r = 0; r < ROWS; r++) for (let j = 0; j <= r; j++) g.dot(cx + (j - r / 2) * dx, y0 + r * dy, 2.2, { tone: "ink2" });
+        const yb = g.H - 22; for (let b = 0; b <= ROWS; b++) g.line([[cx + (b - ROWS / 2) * dx - dx / 2, yb], [cx + (b - ROWS / 2) * dx - dx / 2, yb - 100]], { color: "grid", lw: 1 });
+        g.line([[cx - (ROWS / 2 + 0.5) * dx, yb], [cx + (ROWS / 2 + 0.5) * dx, yb]], { color: "axis" });
+        paths.forEach((pth, i) => { const u = (t - i * (5.2 / NB)) / 0.55; if (u <= 0) return;
+          if (u >= 1) { const b = bins[i]; g.dot(cx + (b - ROWS / 2) * dx, yb - 5 - 8 * h[b]++, 3.6, { tone: "s7" }); return; }
+          const rr = u * ROWS, r0 = Math.floor(rr), f = rr - r0, s0 = L.sum(pth.slice(0, r0)), s1 = s0 + (pth[r0] ?? 0);
+          const xa = cx + (s0 - r0 / 2) * dx, xb = cx + (s1 - (r0 + 1) / 2) * dx; g.dot(g.lerp(xa, xb, f), y0 + (r0 + f) * dy - 6, 4, { tone: "s2" }); }); } },
+    { how: 1, title: "Two numbers fix the bell", dur: 4.5,
+      text: "A simulated vocabulary test has mean $\\mu = 60$ and standard deviation $\\sigma = 12$. The bell is centred on 60; 68 % of people score within one SD, between 48 and 72.",
+      draw(g, p) { const yb = g.H - 40, C = curve(g, 40, g.W - 40, yb, g.H - 110, 12, 108), u = g.seg(p, 0.2, 0.7);
+        g.line([[C.X(60), yb], [C.X(60), 34]], { color: "ink2", dash: [4, 4] }); g.chip(C.X(60), 26, "μ = 60", { tone: "s1", alpha: g.seg(p, 0, 0.3) });
+        const yy = C.Y(L.normPdf(72, MU, SD)); g.arrow(C.X(60), yy, C.X(60) + (C.X(72) - C.X(60)) * u, yy, { color: "s3", lw: 2.2, alpha: u }); g.arrow(C.X(60), yy, C.X(60) - (C.X(72) - C.X(60)) * u, yy, { color: "s3", lw: 2.2, alpha: u });
+        g.chip(C.X(60), yy + 24, "σ = 12 each side: 68 % inside", { tone: "s3", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 2, title: "Raw score to z", dur: 5,
+      text: "One person scores 78. Subtract the mean and divide by the SD: $z = (78 - 60)/12 = 1.5$, one and a half standard deviations above average.",
+      draw(g, p) { const yb = g.H - 40, C = curve(g, 40, g.W - 40, yb, g.H - 110, 12, 108), u = g.seg(p, 0.15, 0.75), ya = yb - 28;
+        g.line([[C.X(78), yb], [C.X(78), C.Y(L.normPdf(78, MU, SD)) - 8]], { color: "s2", lw: 2.4 });
+        g.arrow(C.X(60), ya, C.X(60) + (C.X(78) - C.X(60)) * u, ya, { color: "s2", lw: 2.4 });
+        [1].forEach(() => g.line([[C.X(72), ya - 6], [C.X(72), ya + 6]], { color: "s2", lw: 2, alpha: u > 0.66 ? 1 : 0 }));
+        g.chip(C.X(80), C.Y(L.normPdf(60, MU, SD)) + 30, "x = 78  →  z = 1.5", { tone: "s2", align: "left", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 3, title: "Area gives the percentile", dur: 5,
+      text: "The area under the bell to the left of $z = 1.5$ is $\\Phi(1.5) = " + PC.toFixed(4) + "$: " + (100 * PC).toFixed(1) + " % of the population score lower, " + (100 * (1 - PC)).toFixed(1) + " % higher, about 1 person in " + Math.round(1 / (1 - PC)) + ".",
+      draw(g, p) { const yb = g.H - 40, u = g.seg(p, 0, 0.7), C = curve(g, 40, g.W - 40, yb, g.H - 110, 12, 108, { fillTo: 12 + (X0 - 12) * u });
+        g.line([[C.X(78), yb], [C.X(78), C.Y(L.normPdf(78, MU, SD)) - 8]], { color: "s2", lw: 2.4 });
+        g.chip(C.X(48), yb - 40, (100 * PC).toFixed(1) + " % below", { tone: "s2", alpha: g.seg(p, 0.6, 0.9) }); g.chip(C.X(90), yb - 70, (100 * (1 - PC)).toFixed(1) + " % above", { tone: "ink2", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 4, title: "Any scale, same z", dur: 5.5,
+      text: "The same position, $z = 1.5$, on other standard scales: IQ-style $100 + 15 \\times 1.5 = 122.5$, T-score $50 + 10 \\times 1.5 = 65$. Only the labels on the ruler change.",
+      draw(g, p) { const sc = [["vocabulary test", 60, 12, "s1"], ["z-score", 0, 1, "ink2"], ["IQ-style", 100, 15, "s7"], ["T-score", 50, 10, "s3"]], x0 = 130, x1 = g.W - 30, X = (z) => x0 + (x1 - x0) * (z + 3) / 6;
+        sc.forEach(([name, m, s, tone], r) => { const y = 40 + r * ((g.H - 70) / 3), a = g.seg(p, 0.1 * r, 0.1 * r + 0.3);
+          g.text(x0 - 12, y, name, { size: 12, bold: true, align: "right", alpha: a }); g.line([[x0, y], [x1, y]], { color: tone, lw: 2, alpha: a });
+          for (let z = -3; z <= 3; z++) { g.line([[X(z), y - 4], [X(z), y + 4]], { color: tone, alpha: a }); g.text(X(z), y + 15, String(+(m + z * s).toFixed(1)), { size: 10.5, color: "ink2", alpha: a }); }
+          g.chip(X(Z0), y - 14, String(+(m + Z0 * s).toFixed(1)), { tone, alpha: g.seg(p, 0.55 + 0.08 * r, 0.7 + 0.08 * r) }); });
+        g.line([[X(Z0), 22], [X(Z0), g.H - 16]], { color: "s2", lw: 1.6, dash: [4, 3], alpha: g.seg(p, 0.45, 0.6) }); } },
+  ];
+  L.flow({ title: "Watch a bell form and one score find its place", steps, height: (w) => Math.max(320, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -16,11 +16,11 @@
   G("cognitive revolution", "The shift in the 1950s and 1960s back to studying the mind (memory, attention, language, reasoning) as information processing that can be tested with experiments.", "schools-perspectives");
   G("anecdotal evidence", "Evidence from individual stories or cases that happened to be noticed or remembered; even when every story is true, the selection can give a badly distorted picture.", "what-is-psychology");
   G("random sample|random sampling", "A sample in which every member of the population has the same chance of being chosen, so that its averages are unbiased estimates of the population's.", "surveys-sampling");
-  G("standard error|SE", "How far an estimate (such as an average or a difference) typically lands from the true value by chance alone; it shrinks with the square root of the sample size.", "what-is-psychology");
-  G("standard deviation|SD", "The usual measure of spread: roughly the typical distance of a score from the average. Psychology often expresses effects in SD units so that different scales can be compared.", "effect-size-power");
-  G("informed consent", "Agreement to take part in research given freely by a person who has been told what will happen, its risks and benefits, and that they may stop at any time.", "experiments");
-  G("debriefing", "Explaining the true purpose of a study to participants afterwards, especially when deception was used, and checking that they leave without lasting harm.", "experiments");
-  G("correlation|correlation coefficient|Pearson's r", "A number from −1 to +1 that measures how closely two variables rise and fall together along a straight line; it says nothing by itself about cause.", "correlation-causation");
+  G("standard error|SE", "How far an estimate (such as an average or a difference) typically lands from the true value by chance alone; it shrinks with the square root of the sample size.", "sampling-confidence");
+  G("standard deviation|SD", "The usual measure of spread: roughly the typical distance of a score from the average. Psychology often expresses effects in SD units so that different scales can be compared.", "describing-data");
+  G("informed consent", "Agreement to take part in research given freely by a person who has been told what will happen, its risks and benefits, and that they may stop at any time.", "research-ethics");
+  G("debriefing", "Explaining the true purpose of a study to participants afterwards, especially when deception was used, and checking that they leave without lasting harm.", "research-ethics");
+  G("correlation|correlation coefficient|Pearson's r", "A number from −1 to +1 that measures how closely two variables rise and fall together along a straight line; it says nothing by itself about cause.", "correlation-coefficient");
   G("confounder|confounding variable|third variable|confound", "A variable that influences both the supposed cause and the outcome, so that the two are correlated even if one does not affect the other.", "correlation-causation");
   G("reverse causation", "When the supposed effect is actually the cause: Y influences X rather than X influencing Y.", "correlation-causation");
   G("partial correlation", "The correlation between two variables that remains when a third variable is held fixed statistically.", "correlation-causation");
@@ -52,7 +52,7 @@
   G("statistically significant|statistical significance", "Unlikely to arise by chance alone if there were no real effect (p below the significance level); it does not mean large or important.", "effect-size-power");
   G("p-value|p value", "The probability of data at least as extreme as those observed if there were no real effect; small p-values count as evidence against \"no effect\".", "effect-size-power");
   G("winner's curse|type M error", "The tendency of results that pass a significance filter, especially in small studies, to overestimate the true size of the effect.", "effect-size-power");
-  G("confidence interval", "A range computed from the data that, with the stated confidence (usually 95 %), is expected to contain the true value; it shows the size and the uncertainty of an estimate together.", "effect-size-power");
+  G("confidence interval", "A range computed from the data by a method that captures the true value in the stated share (usually 95 %) of repeated samples; it shows the size and the uncertainty of an estimate together.", "sampling-confidence");
   G("t-test|t test", "A test that compares averages (two groups, or one group with a value) by dividing the difference by its standard error and checking it against the t distribution.", "effect-size-power");
   G("replication crisis|reproducibility crisis", "The discovery, in the 2010s, that many published findings in psychology and other fields did not come out again when the studies were repeated carefully.", "replication-crisis");
   G("positive predictive value|PPV", "The share of positive (here: significant, published) results that are actually true.", "replication-crisis");
@@ -351,6 +351,57 @@
   G("Clever Hans|Clever Hans effect", "A horse in Berlin around 1904 that seemed to do arithmetic but was reading his questioner's unintended cues; the classic case for blind testing.", "blinding-placebo-demand");
   G("Pygmalion effect", "Rosenthal and Jacobson's 1968 claim that teachers' expectations raise pupils' test scores; later meta-analyses found the effect small on average.", "blinding-placebo-demand");
   G("open-label placebo|open-label placebos", "A placebo given with the patient told that it is a placebo; small trials report benefits, but expectation and reporting effects are hard to separate.", "blinding-placebo-demand");
+
+  G("Belmont Report", "The 1979 US report that set out the three principles of research with people (respect for persons, beneficence, justice) and their applications: informed consent, risk-benefit assessment and fair selection of participants.", "research-ethics");
+  G("Declaration of Helsinki", "The World Medical Association's ethical principles for medical research with people, first adopted in 1964 and last revised in 2024; it requires informed consent and approval by an independent ethics committee.", "research-ethics");
+  G("Nuremberg Code", "Ten principles for experiments on people set out in the 1947 verdict against Nazi doctors; the first is that voluntary consent is absolutely essential.", "research-ethics");
+  G("institutional review board|IRB|research ethics committee|ethics committee", "An independent committee that must approve a study with people before it starts, weighing its risks against its benefits and checking consent and the fair choice of participants.", "research-ethics");
+  G("Tuskegee study|Tuskegee syphilis study", "The US Public Health Service study (1932–1972) that left hundreds of Black men with syphilis untreated to observe the disease; its exposure led to the Belmont Report.", "research-ethics");
+  G("randomized response|randomised response|randomized-response", "A survey method for sensitive questions in which a private random device (such as a coin) decides whether a person answers truthfully or gives a set answer, so no single answer reveals the truth but the group's share can still be estimated.", "research-ethics");
+  G("minimal risk", "A risk no greater than those met in daily life or in routine physical or psychological tests; studies of minimal risk can get a lighter ethics review.", "research-ethics");
+  G("Common Rule", "The US federal regulations for research with people (45 CFR 46), shared by many agencies since 1991 and revised in 2019, which require informed consent and review by an institutional review board.", "research-ethics");
+  G("APA Ethics Code", "The American Psychological Association's Ethical Principles of Psychologists and Code of Conduct (2002, amended 2010 and 2016); section 8 covers consent, deception and debriefing in research.", "research-ethics");
+  G("Tearoom Trade", "Laud Humphreys's 1970 study of sex between men in public toilets, in which he traced the men through their licence plates and interviewed them in disguise; a standard example of research that violates privacy.", "research-ethics");
+  G("three Rs|3Rs", "Russell and Burch's 1959 principles for animal research: replace animals where possible, reduce their number and refine procedures to minimise suffering.", "research-ethics");
+
+  G("arithmetic mean|sample mean", "The sum of the scores divided by their number: the balance point of the data. Every score counts with its full size, so extreme scores pull it towards them.", "describing-data");
+  G("median", "The middle score once the scores are sorted: half lie below and half above. It hardly moves when one score becomes extreme.", "describing-data");
+  G("interquartile range|IQR", "The width of the middle half of the sorted scores, from the first to the third quartile; a measure of spread that ignores the extremes.", "describing-data");
+  G("median absolute deviation|MAD", "The median distance of the scores from their median; multiplied by 1.4826 it equals the standard deviation for normal data but is not inflated by outliers.", "describing-data");
+  G("outlier", "A score far from the rest. It may be a real rare value or an error; rules for excluding outliers should be fixed before the data are seen.", "describing-data");
+  G("histogram", "A bar chart of how many scores fall into each of a row of equal bins; it shows the shape of a distribution.", "describing-data");
+  G("box plot|boxplot|box-and-whisker plot", "Tukey's small picture of a distribution: a box from the first to the third quartile with the median inside, whiskers to the last values within 1.5 IQR, and single points beyond.", "describing-data");
+  G("skewness|right-skewed|left-skewed|skewed distribution", "Lack of symmetry in a distribution: a right-skewed one has a long tail of large values, as reaction times do, and its mean lies above its median.", "describing-data");
+  G("levels of measurement|level of measurement|scales of measurement", "S. S. Stevens's 1946 classes of measurement: nominal (categories), ordinal (order only), interval (equal steps) and ratio (equal steps and a true zero).", "describing-data");
+  G("ex-Gaussian distribution|ex-Gaussian", "A normal distribution plus an exponential delay; a common description of reaction times, with a bell for typical trials and a long right tail for slow ones.", "describing-data");
+  G("Bessel's correction", "Dividing by n − 1 instead of n when computing a variance or standard deviation from a sample, because scores lie a little closer to their own sample mean than to the population mean.", "describing-data");
+  G("sample variance", "The square of the standard deviation: the average squared distance of the scores from their mean (dividing by n − 1).", "describing-data");
+
+  G("normal distribution|normal curve|bell curve|Gaussian distribution|normal distributions", "The symmetric bell-shaped distribution fixed by a mean and a standard deviation; about 68 % of values lie within one standard deviation of the mean and 95 % within two.", "normal-z-scores");
+  G("z-score|z score|standard score|z-scores", "A score expressed as its distance from the mean in standard deviations: z = (x − mean) / SD. It removes the units of the test.", "normal-z-scores");
+  G("percentile|percentile rank", "The share of a reference group that scores below a given score; the 90th percentile is higher than 90 % of the group.", "normal-z-scores");
+  G("central limit theorem", "The result that sums or averages of many independent random quantities are approximately normally distributed, whatever the shape of each part.", "normal-z-scores");
+  G("68–95–99.7 rule|empirical rule", "For a normal distribution, about 68.3 %, 95.4 % and 99.7 % of values lie within one, two and three standard deviations of the mean.", "normal-z-scores");
+  G("T-score|T-scores", "A standard score with mean 50 and standard deviation 10 (T = 50 + 10z), used by many personality and clinical inventories.", "normal-z-scores");
+  G("deviation IQ", "Wechsler's 1939 way of scoring intelligence tests: a person's position among people of the same age, set to mean 100 and standard deviation 15, instead of mental age divided by age.", "normal-z-scores");
+  G("Galton board|quincunx|bean machine", "A board of pegs through which balls fall, each pushed left or right at random at every peg; the balls pile up in a bell shape.", "normal-z-scores");
+  G("norm sample|norm group|test norms", "The large reference group on whom a test is standardised; percentiles and standard scores say where a person stands relative to it.", "normal-z-scores");
+
+  G("Spearman's rank correlation|rank correlation|Spearman's rho", "The correlation of the ranks of two measures rather than their values; it captures any steadily rising or falling relation and is less affected by outliers.", "correlation-coefficient");
+  G("restriction of range|range restriction|restricted range", "Shrinkage of a correlation when only part of the range of a measure is studied, for example only admitted students; Thorndike's formula estimates the full-range value.", "correlation-coefficient");
+  G("coefficient of determination|r-squared|shared variance", "The square of a correlation, r²: the share of the variance in one measure that goes with the other along a straight line.", "correlation-coefficient");
+  G("Fisher's z|Fisher transformation|Fisher z-transformation", "Ronald Fisher's transformation z' = ½ ln((1 + r)/(1 − r)), which makes the sampling error of a correlation roughly normal with size 1/√(n − 3).", "correlation-coefficient");
+  G("Thorndike's correction|correction for range restriction", "A formula that estimates the correlation in a full population from one computed in a group selected on one of the two measures, assuming a straight-line relation.", "correlation-coefficient");
+  G("Anscombe's quartet", "Four small data sets built by Francis Anscombe (1973) with identical means, spreads and correlations but completely different shapes: a reminder to plot data.", "correlation-coefficient");
+  G("scatter plot|scatterplot|scatter diagram", "A graph with one dot per person or case, placed by its values on two measures.", "correlation-coefficient");
+  G("bivariate normal distribution|bivariate normal", "A bell-shaped cloud of two measures, each normal, related by a fixed correlation; the standard model behind Pearson's r.", "correlation-coefficient");
+
+  G("sampling error", "The chance difference between a sample's result and the population's true value, caused only by which people happened to be drawn; it shrinks with larger samples but never vanishes.", "sampling-confidence");
+  G("sampling distribution", "The distribution of a statistic, such as a sample mean, over many repeated samples; its standard deviation is the standard error.", "sampling-confidence");
+  G("t distribution|Student's t|Student's t distribution", "Gosset's 1908 distribution for a mean divided by its estimated standard error; wider than the normal curve for small samples, which makes intervals and tests honest when the spread is estimated.", "sampling-confidence");
+  G("confidence level", "The share of repeated samples in which a confidence interval procedure captures the true value, chosen in advance (often 95 %).", "sampling-confidence");
+  G("degrees of freedom", "The number of independent pieces of information left for estimating spread; for one sample mean it is n − 1, and it sets the shape of the t distribution.", "sampling-confidence");
+  G("credible interval", "The Bayesian counterpart of a confidence interval: a range that contains the true value with a stated probability, given the data and a prior.", "sampling-confidence");
 
   window.GLOSSARY = out;
 })();
